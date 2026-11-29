@@ -128,3 +128,5 @@ footer .bookwell-hours .is-today dt, footer .bookwell-hours .is-today dd { color
 footer .bookwell-hours dl { gap: .15rem; }
 footer .bookwell-hours-status.is-closed { color: #F3B4A8; }
 @media (min-width: 601px) { .bs-nav-book { display: none !important; } }
+.bs-person > * { margin-left: 0 !important; }
+.bs-page-hero + * , .bs-landing-gap { margin-top: 0; }
