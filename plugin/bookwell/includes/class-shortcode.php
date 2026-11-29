@@ -37,23 +37,17 @@ final class Shortcode {
 	public static function render(): string {
 		wp_enqueue_style( 'bookwell' );
 		wp_enqueue_script( 'bookwell' );
-		wp_localize_script(
-			'bookwell',
-			'BOOKWELL',
-			array(
-				'api'   => esc_url_raw( rest_url( Rest::NS ) ),
-				'nonce' => wp_create_nonce( 'wp_rest' ),
-				'today' => wp_date( 'Y-m-d' ),
-				'max'   => wp_date( 'Y-m-d', strtotime( '+' . (int) Plugin::settings()['days_ahead'] . ' days' ) ),
-			)
-		);
 		$services = Plugin::services();
 		if ( ! $services ) {
 			return '<p>' . esc_html__( 'No services yet.', 'bookwell' ) . '</p>';
 		}
 		ob_start();
 		?>
-		<form class="bookwell" novalidate>
+		<form class="bookwell" novalidate
+			data-api="<?php echo esc_url( rest_url( Rest::NS ) ); ?>"
+			data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
+			data-today="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"
+			data-max="<?php echo esc_attr( wp_date( 'Y-m-d', strtotime( '+' . (int) Plugin::settings()['days_ahead'] . ' days' ) ) ); ?>">
 			<label><?php esc_html_e( 'Service', 'bookwell' ); ?>
 				<select name="service_id" required>
 					<?php foreach ( $services as $s ) : ?>

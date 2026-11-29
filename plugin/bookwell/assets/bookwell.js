@@ -1,6 +1,7 @@
 ( function () {
-	const cfg = window.BOOKWELL;
+	// Config comes from data- attributes on each form (no globals, so it survives any script loading order).
 	document.querySelectorAll( 'form.bookwell' ).forEach( ( form ) => {
+		const cfg = form.dataset;
 		const date = form.elements.date;
 		const service = form.elements.service_id;
 		const box = form.querySelector( '.bookwell-slots' );

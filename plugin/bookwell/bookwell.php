@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bookwell Appointments
  * Description:       Services, opening hours and online appointment booking with email confirmations.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            Ahmed Aladdin
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BOOKWELL_VERSION', '0.1.0' );
+define( 'BOOKWELL_VERSION', '0.1.1' );
 define( 'BOOKWELL_FILE', __FILE__ );
 define( 'BOOKWELL_DIR', plugin_dir_path( __FILE__ ) );
 
