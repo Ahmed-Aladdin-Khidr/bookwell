@@ -39,6 +39,22 @@ final class Shortcode {
 						'render_callback' => fn( $attrs ) => self::render_services( array( 'book_url' => $attrs['bookUrl'] ?? '/book/' ) ),
 					)
 				);
+				register_block_type(
+					'bookwell/service-card',
+					array(
+						'api_version'     => 3,
+						'title'           => __( 'Bookwell service booking card', 'bookwell' ),
+						'category'        => 'widgets',
+						'uses_context'    => array( 'postId' ),
+						'attributes'      => array(
+							'bookUrl' => array(
+								'type'    => 'string',
+								'default' => '/book/',
+							),
+						),
+						'render_callback' => fn( $attrs, $content, $block ) => self::render_service_card( (int) ( $block->context['postId'] ?? get_the_ID() ), $attrs['bookUrl'] ?? '/book/' ),
+					)
+				);
 			}
 		);
 		// Register on init: block themes render content (and this shortcode) before wp_enqueue_scripts.
@@ -109,14 +125,37 @@ final class Shortcode {
 		wp_enqueue_style( 'bookwell' );
 		$out = '<ul class="bookwell-services">';
 		foreach ( $services as $s ) {
-			$post = get_post( $s['id'] );
-			$out .= '<li class="bookwell-service">';
-			$out .= '<h3>' . esc_html( $s['name'] ) . '</h3>';
-			$out .= '<p class="bookwell-service-meta">' . esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'bookwell' ), $s['duration'] ) ) . ' · ' . ( $s['price'] ? esc_html( '$' . $s['price'] ) : esc_html__( 'Free', 'bookwell' ) ) . '</p>';
-			$out .= $post && $post->post_content ? '<p>' . esc_html( wp_strip_all_tags( $post->post_content ) ) . '</p>' : '';
-			$out .= '<a class="bookwell-service-link" href="' . esc_url( add_query_arg( 'service', $s['id'], $atts['book_url'] ) ) . '">' . esc_html__( 'Book this', 'bookwell' ) . ' <span aria-hidden="true">→</span></a>';
-			$out .= '</li>';
+			$post  = get_post( $s['id'] );
+			$out  .= '<li class="bookwell-service">';
+			$out  .= '<h3><a href="' . esc_url( get_permalink( $s['id'] ) ) . '">' . esc_html( $s['name'] ) . '</a></h3>';
+			$out  .= '<p class="bookwell-service-meta">' . esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'bookwell' ), $s['duration'] ) ) . ' · ' . ( $s['price'] ? esc_html( '$' . $s['price'] ) : esc_html__( 'Free', 'bookwell' ) ) . '</p>';
+			$intro = $post ? ( $post->post_excerpt ? $post->post_excerpt : wp_trim_words( wp_strip_all_tags( $post->post_content ), 18 ) ) : '';
+			$out  .= $intro ? '<p>' . esc_html( $intro ) . '</p>' : '';
+			$out  .= '<a class="bookwell-service-link" href="' . esc_url( add_query_arg( 'service', $s['id'], $atts['book_url'] ) ) . '">' . esc_html__( 'Book this', 'bookwell' ) . ' <span aria-hidden="true">→</span></a>';
+			$out  .= '</li>';
 		}
 		return $out . '</ul>';
+	}
+
+	/**
+	 * Duration, price and a Book button for one service (used on single service pages).
+	 *
+	 * @param int    $service_id Service post ID.
+	 * @param string $book_url   Booking page URL.
+	 * @return string
+	 */
+	public static function render_service_card( int $service_id, string $book_url ): string {
+		$s = Bookings::service( $service_id );
+		if ( ! $s ) {
+			return '';
+		}
+		wp_enqueue_style( 'bookwell' );
+		$price = $s['price'] ? '$' . $s['price'] : __( 'Free', 'bookwell' );
+		return '<div class="bookwell-card">'
+			. '<dl><div><dt>' . esc_html__( 'Duration', 'bookwell' ) . '</dt><dd>' . esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'bookwell' ), $s['duration'] ) ) . '</dd></div>'
+			. '<div><dt>' . esc_html__( 'Price', 'bookwell' ) . '</dt><dd>' . esc_html( $price ) . '</dd></div></dl>'
+			. '<a class="bookwell-card-button" href="' . esc_url( add_query_arg( 'service', $s['id'], $book_url ) ) . '">' . esc_html__( 'Book this service', 'bookwell' ) . '</a>'
+			. '<p class="bookwell-card-note">' . esc_html__( 'Free cancellation · Instant confirmation', 'bookwell' ) . '</p>'
+			. '</div>';
 	}
 }

@@ -26,7 +26,7 @@ vendor/bin/phpcs     # WordPress Coding Standards
 CI runs lint, WPCS and tests on PHP 8.1 and 8.3 for every PR. `main` is protected; merges auto-deploy the demo (`site/`) to Cloudflare Pages.
 
 ## How the demo works
-`site/blueprint.json` tells WordPress Playground to install this plugin from `booking.aladdinpop.com/bookwell.zip`, add three sample services and a booking page. `site/index.html` embeds it.
+`site/blueprint.json` tells WordPress Playground to install the plugin and the Bright Smile theme from `booking.aladdinpop.com`, then runs `site/demo-content.php` (embedded at build time) to add services and pages. `site/index.html` embeds it.
 
 ## License
 GPL-2.0-or-later
