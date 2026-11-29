@@ -40,6 +40,21 @@ final class Shortcode {
 					)
 				);
 				register_block_type(
+					'bookwell/hours',
+					array(
+						'api_version'     => 3,
+						'title'           => __( 'Bookwell opening hours', 'bookwell' ),
+						'category'        => 'widgets',
+						'attributes'      => array(
+							'compact' => array(
+								'type'    => 'boolean',
+								'default' => false,
+							),
+						),
+						'render_callback' => fn( $attrs ) => self::render_hours( ! empty( $attrs['compact'] ) ),
+					)
+				);
+				register_block_type(
 					'bookwell/service-card',
 					array(
 						'api_version'     => 3,
@@ -168,5 +183,50 @@ final class Shortcode {
 			. '<a class="bookwell-card-button" href="' . esc_url( add_query_arg( 'service', $s['id'], $book_url ) ) . '">' . esc_html__( 'Book this service', 'bookwell' ) . '</a>'
 			. '<p class="bookwell-card-note">' . esc_html__( 'Free cancellation · Instant confirmation', 'bookwell' ) . '</p>'
 			. '</div>';
+	}
+
+	/**
+	 * Opening hours from Bookwell settings, so the site always matches what can be booked.
+	 *
+	 * @param bool $compact Group equal neighbouring days (Mon–Fri) for footers.
+	 * @return string
+	 */
+	public static function render_hours( bool $compact = false ): string {
+		wp_enqueue_style( 'bookwell' );
+		$hours = Plugin::settings()['hours'];
+		$today = (int) wp_date( 'N' );
+		$now   = (int) wp_date( 'G' ) * 60 + (int) wp_date( 'i' );
+		$names = array();
+		foreach ( range( 1, 7 ) as $n ) {
+			// 2024-01-01 was a Monday.
+			$names[ $n ] = wp_date( $compact ? 'D' : 'l', strtotime( '2024-01-0' . $n . ' 12:00' ), new \DateTimeZone( 'UTC' ) );
+		}
+		$label = fn( $n ) => isset( $hours[ $n ] ) ? $hours[ $n ][0] . '–' . $hours[ $n ][1] : __( 'Closed', 'bookwell' );
+
+		$rows = array();
+		if ( $compact ) {
+			$start = 1;
+			for ( $n = 2; $n <= 8; $n++ ) {
+				if ( $n <= 7 && $label( $n ) === $label( $start ) ) {
+					continue;
+				}
+				$rows[] = array( $start === $n - 1 ? $names[ $start ] : $names[ $start ] . '–' . $names[ $n - 1 ], $label( $start ), $today >= $start && $today <= $n - 1 );
+				$start  = $n;
+			}
+		} else {
+			foreach ( range( 1, 7 ) as $n ) {
+				$rows[] = array( $names[ $n ], $label( $n ), $n === $today );
+			}
+		}
+
+		$open = isset( $hours[ $today ] )
+			&& $now >= Slot_Calculator::minutes( $hours[ $today ][0] )
+			&& $now < Slot_Calculator::minutes( $hours[ $today ][1] );
+		$out  = '<div class="bookwell-hours' . ( $compact ? ' is-compact' : '' ) . '">';
+		$out .= '<p class="bookwell-hours-status ' . ( $open ? 'is-open' : 'is-closed' ) . '">' . ( $open ? esc_html__( 'Open now', 'bookwell' ) : esc_html__( 'Closed now', 'bookwell' ) ) . '</p><dl>';
+		foreach ( $rows as $r ) {
+			$out .= '<div' . ( $r[2] ? ' class="is-today"' : '' ) . '><dt>' . esc_html( $r[0] ) . '</dt><dd>' . esc_html( $r[1] ) . '</dd></div>';
+		}
+		return $out . '</dl></div>';
 	}
 }

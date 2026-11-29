@@ -92,5 +92,21 @@ wp_insert_post(
 	)
 );
 
+foreach ( array(
+	array( 'about', 'About us', '<!-- wp:group {"align":"full","className":"bs-hero bs-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group alignfull bs-hero bs-page-hero" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"bs-eyebrow"} --><p class="bs-eyebrow">About us</p><!-- /wp:paragraph --><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Gentle dentistry, since 2014</h1><!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"large"} --><p class="has-muted-color has-text-color has-large-font-size">A small, friendly studio that makes looking after your teeth feel easy.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:pattern {"slug":"brightsmile/about-story"} /--><!-- wp:pattern {"slug":"brightsmile/team"} /--><!-- wp:pattern {"slug":"brightsmile/testimonials"} /--><!-- wp:pattern {"slug":"brightsmile/cta"} /-->' ),
+	array( 'contact', 'Contact', '<!-- wp:group {"align":"full","className":"bs-hero bs-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group alignfull bs-hero bs-page-hero" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"bs-eyebrow"} --><p class="bs-eyebrow">Contact</p><!-- /wp:paragraph --><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Come and say hello</h1><!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"large"} --><p class="has-muted-color has-text-color has-large-font-size">Call, email or book online. We usually reply within one working day.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:pattern {"slug":"brightsmile/contact"} /-->' ),
+) as $page ) {
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_name'    => $page[0],
+			'post_title'   => $page[1],
+			'post_content' => $page[2],
+		)
+	);
+	update_post_meta( $id, '_wp_page_template', 'page-landing' );
+}
+
 update_option( 'permalink_structure', '/%postname%/' );
 flush_rewrite_rules();
