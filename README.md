@@ -13,7 +13,8 @@ A WordPress plugin for small businesses to take appointments online: services wi
 - **`[bookwell]` shortcode**: accessible form, vanilla JS, no jQuery; `?service=<id>` preselects a service
 - **`bookwell/services` block** (or `[bookwell_services book_url="/book/"]`): service cards with duration, price and a Book link
 - **Admin:** bookings list with cancel, settings page; all actions capability- and nonce-checked
-- Emails to the customer and the business via `wp_mail`; `bookwell_booking_created` action for integrations
+- **Booking flow:** three steps, next 14 open days as buttons, confirmation screen with an add-to-calendar (.ics) file
+- **HTML emails** to the customer and the business (plain-text fallback, `bookwell_email_html` filter), with a preview screen in wp-admin; `bookwell_booking_created` action for integrations
 
 ## Development
 ```bash

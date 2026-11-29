@@ -22,3 +22,28 @@
 .bookwell-card dd { margin: 0; font-weight: 700; font-size: 1.2em; }
 .bookwell-card-button { display: block; text-align: center; padding: 10px 18px; border-radius: 6px; background: #2271b1; color: #fff; text-decoration: none; font-weight: 600; }
 .bookwell-card-note { margin: 0; font-size: .85em; opacity: .7; text-align: center; }
+.bookwell-step { display: grid; gap: 10px; }
+.bookwell-step-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05em; }
+.bookwell-step-title span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2271b1; color: #fff; font-size: .8em; }
+.bookwell-days { display: flex; gap: 8px; overflow-x: auto; border: 0; padding: 2px 2px 6px; margin: 0; scroll-snap-type: x mandatory; }
+.bookwell .bookwell-day { flex: 0 0 64px; display: grid; justify-items: center; gap: 0; padding: 8px 4px; border: 1px solid #c3c4c7; border-radius: 10px; cursor: pointer; font-weight: 400; scroll-snap-align: start; }
+.bookwell-day input { position: absolute; opacity: 0; pointer-events: none; }
+.bookwell-day strong { font-size: 1.3em; line-height: 1.2; }
+.bookwell-day .bw-dow, .bookwell-day .bw-mon { font-size: .75em; opacity: .75; }
+.bookwell .bookwell-day:has(input:checked) { background: #2271b1; border-color: #2271b1; color: #fff; }
+.bookwell .bookwell-later { display: flex; align-items: center; gap: 8px; font-weight: 400; font-size: .9em; }
+.bookwell-slots.is-loading { opacity: .5; }
+.bookwell-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
+.bookwell-done { border: 1px solid #dcdcde; border-radius: 12px; padding: 24px; display: grid; gap: 12px; max-width: 640px; }
+.bookwell-done h3 { margin: 0; }
+.bookwell-done p { margin: 0; }
+.bookwell-done-icon { width: 48px; height: 48px; border-radius: 50%; background: #00702a; display: grid; place-items: center; }
+.bookwell-done-icon svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bookwell-done dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bookwell-done dt { font-size: .8em; opacity: .7; }
+.bookwell-done dd { margin: 0; font-weight: 600; }
+.bookwell-done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.bookwell-ics, .bookwell-again { padding: 10px 16px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.bookwell-ics { background: #2271b1; color: #fff; }
+.bookwell-again { background: transparent; border: 1px solid #c3c4c7; }
