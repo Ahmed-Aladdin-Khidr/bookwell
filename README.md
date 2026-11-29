@@ -11,7 +11,7 @@ A WordPress plugin for small businesses to take appointments online: services wi
 - **No double booking:** each booking re-checks the slot inside a per-day MySQL lock (`GET_LOCK`); SQLite falls back to its own write lock
 - **REST API** (`/wp-json/bookwell/v1`): `GET /services`, `GET /slots?service=&date=`, `POST /bookings` (nonce-protected)
 - **`[bookwell]` shortcode**: accessible form, vanilla JS, no jQuery; `?service=<id>` preselects a service
-- **`[bookwell_services book_url="/book/"]`**: service cards with duration, price and a Book link
+- **`bookwell/services` block** (or `[bookwell_services book_url="/book/"]`): service cards with duration, price and a Book link
 - **Admin:** bookings list with cancel, settings page; all actions capability- and nonce-checked
 - Emails to the customer and the business via `wp_mail`; `bookwell_booking_created` action for integrations
 
