@@ -107,3 +107,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .bookwell-ics { background: var(--wp--preset--color--primary); border-radius: 999px; padding: .75rem 1.3rem; }
 .bookwell-ics:hover { background: var(--wp--preset--color--primary-dark); color: #fff; }
 .bookwell-again { border-color: var(--wp--preset--color--line); border-radius: 999px; padding: .75rem 1.3rem; color: var(--wp--preset--color--contrast); }
+
+/* About + contact */
+.bs-values { border-radius: 24px; background-image: radial-gradient(60% 100% at 100% 0%, rgba(58,180,160,.45), transparent 60%); }
+.bs-values ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.bs-person { background: var(--wp--preset--color--base); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); padding: 1.5rem; }
+.bs-person h3 { margin: 1rem 0 0; font-size: var(--wp--preset--font-size--medium); }
+.bs-role { margin: .2rem 0 .4rem; color: var(--wp--preset--color--primary); font-weight: 650; font-size: var(--wp--preset--font-size--small); }
+.bs-avatar { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.3rem; letter-spacing: .02em; background: linear-gradient(135deg, var(--bs-avatar), color-mix(in srgb, var(--bs-avatar) 60%, #fff)); }
+.bs-contact-card { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); padding: 1.6rem; margin-bottom: var(--wp--preset--spacing--40); }
+.bs-contact-card h3 { margin-top: 0; }
+.bs-contact-card p { margin: .4rem 0; }
+.bs-k { display: block; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--muted); }
+.bs-map { margin: 0; border-radius: 24px; overflow: hidden; box-shadow: var(--wp--custom--shadow); }
+.bs-map svg { display: block; width: 100%; height: auto; }
+.bookwell-hours dl > div { border-color: var(--wp--preset--color--line); }
+.bookwell-hours .is-today dt, .bookwell-hours .is-today dd { color: var(--wp--preset--color--primary); }
+.bookwell-hours-status.is-open { color: var(--wp--preset--color--accent); }
+footer .bookwell-hours .is-today dt, footer .bookwell-hours .is-today dd { color: var(--wp--preset--color--surface); }
+footer .bookwell-hours dl { gap: .15rem; }
+footer .bookwell-hours-status.is-closed { color: #F3B4A8; }
+@media (min-width: 601px) { .bs-nav-book { display: none !important; } }

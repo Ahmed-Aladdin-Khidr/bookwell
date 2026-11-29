@@ -50,3 +50,12 @@
 /* Fieldsets default to min-width: min-content, which let the day strip and slots widen the whole form. */
 .bookwell fieldset, .bookwell > *, .bookwell-step > * { min-width: 0; }
 .bookwell-slots { flex-wrap: wrap; }
+.bookwell-hours dl { margin: 0; display: grid; gap: 4px; }
+.bookwell-hours dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,.08); }
+.bookwell-hours dt, .bookwell-hours dd { margin: 0; }
+.bookwell-hours .is-today { font-weight: 700; }
+.bookwell-hours-status { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: .85em; font-weight: 600; }
+.bookwell-hours-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.bookwell-hours-status.is-open { color: #00702a; }
+.bookwell-hours-status.is-closed { color: #b32d2e; }
+.bookwell-hours.is-compact dl > div { border: 0; padding: 0; }
