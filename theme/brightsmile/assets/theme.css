@@ -2,6 +2,7 @@
 .bs-sticky { position: sticky; top: 0; z-index: 20; }
 .admin-bar .bs-sticky { top: 32px; }
 @media (max-width: 782px) { .admin-bar .bs-sticky { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .bs-sticky { top: 0; } } /* admin bar is not fixed on phones */
 .bs-logo { display: inline-flex; }
 .bs-header .wp-block-site-title a { text-decoration: none; }
 .wp-block-navigation a { text-decoration: none; }
