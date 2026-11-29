@@ -19,8 +19,9 @@ final class Shortcode {
 	 */
 	public static function boot(): void {
 		add_shortcode( 'bookwell', array( __CLASS__, 'render' ) );
+		// Register on init: block themes render content (and this shortcode) before wp_enqueue_scripts.
 		add_action(
-			'wp_enqueue_scripts',
+			'init',
 			function () {
 				wp_register_style( 'bookwell', plugins_url( 'assets/bookwell.css', BOOKWELL_FILE ), array(), BOOKWELL_VERSION );
 				wp_register_script( 'bookwell', plugins_url( 'assets/bookwell.js', BOOKWELL_FILE ), array(), BOOKWELL_VERSION, true );
