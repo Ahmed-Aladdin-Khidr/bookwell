@@ -6,7 +6,10 @@
 .bs-header .wp-block-site-title a { text-decoration: none; }
 .wp-block-navigation a { text-decoration: none; }
 .wp-block-navigation a:hover { color: var(--wp--preset--color--primary); }
-@media (max-width: 600px) { .bs-header-cta { display: none; } }
+@media (max-width: 600px) {
+	.bs-header .wp-block-buttons.bs-header-cta { display: none; }
+	.bs-header .wp-block-site-title { font-size: 1.1rem; }
+}
 :where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
 
 /* Bookwell form, themed */
