@@ -42,7 +42,10 @@
 .bs-hero-rating strong { color: var(--wp--preset--color--contrast); font-size: 1.1rem; }
 .bs-stats p { margin: 0; color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
 .bs-stats strong { display: block; color: var(--wp--preset--color--primary); font-size: var(--wp--preset--font-size--x-large); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-@media (max-width: 781px) { .bs-stats { flex-wrap: wrap !important; } .bs-stats > .wp-block-column { flex-basis: 45% !important; } }
+@media (max-width: 781px) {
+	.wp-block-columns.is-not-stacked-on-mobile.bs-stats { flex-wrap: wrap !important; row-gap: 1.5rem; }
+	.wp-block-columns.is-not-stacked-on-mobile.bs-stats > .wp-block-column { flex: 0 0 calc(50% - 1rem) !important; }
+}
 .bookwell-services { gap: 20px; }
 .bookwell-service { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); padding: 1.6rem; gap: .5rem; transition: transform .15s ease, box-shadow .15s ease; }
 .bookwell-service:hover { transform: translateY(-3px); box-shadow: var(--wp--custom--shadow); }
