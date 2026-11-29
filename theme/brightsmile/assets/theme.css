@@ -80,8 +80,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .bs-service-body .wp-block-details { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: 12px; padding: 1rem 1.2rem; margin-top: .75rem; }
 .bs-service-body .wp-block-details summary { font-weight: 650; cursor: pointer; }
 .bs-service-body .wp-block-details[open] summary { margin-bottom: .5rem; }
-.bs-service-aside .bookwell-card { position: sticky; top: 120px; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); box-shadow: var(--wp--custom--shadow); padding: 1.6rem; }
+.bs-service-aside .bookwell-card { position: sticky; top: 150px; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); box-shadow: var(--wp--custom--shadow); padding: 1.6rem; }
 .bookwell-card dt { color: var(--wp--preset--color--muted); opacity: 1; font-size: var(--wp--preset--font-size--small); }
 .bookwell-card dd { color: var(--wp--preset--color--primary); font-size: var(--wp--preset--font-size--x-large); font-weight: 800; letter-spacing: -.02em; }
 .bookwell-card-button { background: var(--wp--preset--color--primary); border-radius: 999px; padding: .85rem 1.5rem; }
 .bookwell-card-button:hover { background: var(--wp--preset--color--primary-dark); color: #fff; }
+@media (max-width: 781px) { .bs-service-layout .bs-service-aside { order: -1; } .bs-service-aside .bookwell-card { position: static; } }
