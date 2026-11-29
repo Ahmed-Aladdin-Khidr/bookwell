@@ -31,12 +31,21 @@ final class Shortcode {
 						'title'           => __( 'Bookwell services', 'bookwell' ),
 						'category'        => 'widgets',
 						'attributes'      => array(
-							'bookUrl' => array(
+							'bookUrl'      => array(
 								'type'    => 'string',
 								'default' => '/book/',
 							),
+							'headingLevel' => array(
+								'type'    => 'integer',
+								'default' => 3,
+							),
 						),
-						'render_callback' => fn( $attrs ) => self::render_services( array( 'book_url' => $attrs['bookUrl'] ?? '/book/' ) ),
+						'render_callback' => fn( $attrs ) => self::render_services(
+							array(
+								'book_url'      => $attrs['bookUrl'] ?? '/book/',
+								'heading_level' => $attrs['headingLevel'] ?? 3,
+							)
+						),
 					)
 				);
 				register_block_type(
@@ -106,7 +115,7 @@ final class Shortcode {
 			data-open-days="<?php echo esc_attr( implode( ',', array_keys( Plugin::settings()['hours'] ) ) ); ?>"
 			data-site="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 			<div class="bookwell-step">
-				<h3 class="bookwell-step-title"><span>1</span> <?php esc_html_e( 'Choose a service', 'bookwell' ); ?></h3>
+				<h2 class="bookwell-step-title"><span>1</span> <?php esc_html_e( 'Choose a service', 'bookwell' ); ?></h2>
 				<label class="screen-reader-text" for="bookwell-service"><?php esc_html_e( 'Service', 'bookwell' ); ?></label>
 				<select id="bookwell-service" name="service_id" required>
 					<?php foreach ( $services as $s ) : ?>
@@ -115,13 +124,13 @@ final class Shortcode {
 				</select>
 			</div>
 			<div class="bookwell-step">
-				<h3 class="bookwell-step-title"><span>2</span> <?php esc_html_e( 'Pick a day and time', 'bookwell' ); ?></h3>
+				<h2 class="bookwell-step-title"><span>2</span> <?php esc_html_e( 'Pick a day and time', 'bookwell' ); ?></h2>
 				<fieldset class="bookwell-days"><legend class="screen-reader-text"><?php esc_html_e( 'Day', 'bookwell' ); ?></legend></fieldset>
 				<label class="bookwell-later"><?php esc_html_e( 'Later date', 'bookwell' ); ?> <input type="date" name="date" required></label>
 				<fieldset class="bookwell-slots" aria-live="polite"><legend class="screen-reader-text"><?php esc_html_e( 'Time', 'bookwell' ); ?></legend><p><?php esc_html_e( 'Pick a day to see free times.', 'bookwell' ); ?></p></fieldset>
 			</div>
 			<div class="bookwell-step">
-				<h3 class="bookwell-step-title"><span>3</span> <?php esc_html_e( 'Your details', 'bookwell' ); ?></h3>
+				<h2 class="bookwell-step-title"><span>3</span> <?php esc_html_e( 'Your details', 'bookwell' ); ?></h2>
 				<div class="bookwell-grid">
 					<label><?php esc_html_e( 'Name', 'bookwell' ); ?> <input name="name" autocomplete="name" required></label>
 					<label><?php esc_html_e( 'Email', 'bookwell' ); ?> <input type="email" name="email" autocomplete="email" required></label>
@@ -143,7 +152,15 @@ final class Shortcode {
 	 * @return string
 	 */
 	public static function render_services( $atts ): string {
-		$atts     = shortcode_atts( array( 'book_url' => '/book/' ), $atts, 'bookwell_services' );
+		$atts     = shortcode_atts(
+			array(
+				'book_url'      => '/book/',
+				'heading_level' => 3,
+			),
+			$atts,
+			'bookwell_services'
+		);
+		$h        = 'h' . min( 6, max( 2, (int) $atts['heading_level'] ) );
 		$services = Plugin::services();
 		if ( ! $services ) {
 			return '';
@@ -153,7 +170,7 @@ final class Shortcode {
 		foreach ( $services as $s ) {
 			$post  = get_post( $s['id'] );
 			$out  .= '<li class="bookwell-service">';
-			$out  .= '<h3><a href="' . esc_url( get_permalink( $s['id'] ) ) . '">' . esc_html( $s['name'] ) . '</a></h3>';
+			$out  .= '<' . $h . ' class="bookwell-service-title"><a href="' . esc_url( get_permalink( $s['id'] ) ) . '">' . esc_html( $s['name'] ) . '</a></' . $h . '>';
 			$out  .= '<p class="bookwell-service-meta">' . esc_html( sprintf( /* translators: %d: minutes */ __( '%d min', 'bookwell' ), $s['duration'] ) ) . ' · ' . ( $s['price'] ? esc_html( '$' . $s['price'] ) : esc_html__( 'Free', 'bookwell' ) ) . '</p>';
 			$intro = $post ? ( $post->post_excerpt ? $post->post_excerpt : wp_trim_words( wp_strip_all_tags( $post->post_content ), 18 ) ) : '';
 			$out  .= $intro ? '<p>' . esc_html( $intro ) . '</p>' : '';

@@ -17,7 +17,7 @@
 <div class="wp-block-column" style="flex-basis:42%">
 <!-- wp:group {"className":"bs-contact-card","layout":{"type":"constrained"}} -->
 <div class="wp-block-group bs-contact-card">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Get in touch</h3><!-- /wp:heading -->
+<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">Get in touch</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p><span class="bs-k">Address</span>12 Harbour Lane, Example City</p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><span class="bs-k">Phone</span><a href="tel:+00000000000">+00 000 000 000</a></p><!-- /wp:paragraph -->
 <!-- wp:paragraph --><p><span class="bs-k">Email</span><a href="mailto:hello@example.com">hello@example.com</a></p><!-- /wp:paragraph -->
@@ -26,7 +26,7 @@
 <!-- /wp:group -->
 <!-- wp:group {"className":"bs-contact-card","layout":{"type":"constrained"}} -->
 <div class="wp-block-group bs-contact-card">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Opening hours</h3><!-- /wp:heading -->
+<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">Opening hours</h2><!-- /wp:heading -->
 <!-- wp:bookwell/hours /-->
 </div>
 <!-- /wp:group -->

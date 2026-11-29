@@ -97,7 +97,7 @@
 			panel.setAttribute( 'tabindex', '-1' );
 			panel.innerHTML = `
 				<div class="bookwell-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
-				<h3>You're booked!</h3>
+				<h2>You're booked!</h2>
 				<p>We've sent a confirmation to <strong>${ esc( form.elements.email.value ) }</strong>.</p>
 				<dl>
 					<div><dt>Service</dt><dd>${ esc( b.service ) }</dd></div>

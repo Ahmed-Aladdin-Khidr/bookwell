@@ -20,3 +20,52 @@ add_action(
 		register_block_pattern_category( 'brightsmile', array( 'label' => __( 'Bright Smile', 'brightsmile' ) ) );
 	}
 );
+
+/**
+ * Basic SEO meta: description, Open Graph and Twitter card.
+ * Skipped when a dedicated SEO plugin is active, so it never duplicates tags.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
+			return;
+		}
+		$title = wp_get_document_title();
+		$desc  = get_bloginfo( 'description' );
+		$type  = 'website';
+		if ( is_post_type_archive( 'bookwell_service' ) ) {
+			$desc = __( 'Services and prices: check-ups, cleaning and whitening. See free times and book online in under a minute.', 'brightsmile' );
+		} elseif ( is_singular() ) {
+			$post    = get_queried_object();
+			$excerpt = has_excerpt( $post ) ? get_the_excerpt( $post ) : '';
+			if ( ! $excerpt ) {
+				// Landing pages start with a hero: use its intro line, else the first words of the content.
+				$text    = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( do_blocks( $post->post_content ) ) ) );
+				$excerpt = wp_trim_words( $text, 28, '…' );
+			}
+			$desc = $excerpt ? $excerpt : $desc;
+			$type = is_front_page() ? 'website' : 'article';
+		}
+		$url  = is_singular() ? get_permalink() : ( is_post_type_archive() ? get_post_type_archive_link( get_query_var( 'post_type' ) ) : home_url( '/' ) );
+		$tags = array(
+			'description'         => $desc,
+			'og:title'            => $title,
+			'og:description'      => $desc,
+			'og:type'             => $type,
+			'og:url'              => $url,
+			'og:site_name'        => get_bloginfo( 'name' ),
+			'twitter:card'        => 'summary',
+			'twitter:title'       => $title,
+			'twitter:description' => $desc,
+		);
+		foreach ( $tags as $key => $value ) {
+			$attr = str_starts_with( $key, 'og:' ) ? 'property' : 'name';
+			printf( '<meta %s="%s" content="%s">' . "\n", esc_attr( $attr ), esc_attr( $key ), esc_attr( wp_strip_all_tags( $value ) ) );
+		}
+		if ( is_front_page() || is_post_type_archive() ) {
+			printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $url ) );
+		}
+	},
+	5
+);
