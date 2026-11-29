@@ -153,13 +153,21 @@
 			}
 		} );
 
-		// Came from a "Book this" link: open the first free day straight away.
+		// Came from a "Book this" link: open the first day that still has free times.
 		if ( new URLSearchParams( location.search ).has( 'service' ) ) {
-			const first = days.querySelector( 'input' );
-			if ( first ) {
-				date.value = first.value;
-				loadSlots();
-			}
+			( async () => {
+				for ( const input of days.querySelectorAll( 'input' ) ) {
+					const r = await fetch( `${ cfg.api }/slots?service=${ service.value }&date=${ input.value }` );
+					const data = r.ok ? await r.json() : { slots: [] };
+					if ( data.slots.length ) {
+						if ( ! date.value ) {
+							date.value = input.value;
+							loadSlots();
+						}
+						return;
+					}
+				}
+			} )();
 		}
 	} );
 } )();
