@@ -3,16 +3,18 @@
 # Uses Python's zipfile because the Cloudflare Pages build image has no `zip`.
 set -euo pipefail
 cd "$(dirname "$0")"
-rm -f site/bookwell.zip
+rm -f site/bookwell.zip site/brightsmile.zip
 python3 - <<'PY'
 import os, zipfile
-with zipfile.ZipFile("site/bookwell.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    for root, _, files in os.walk("plugin/bookwell"):
-        for f in files:
-            if f == ".DS_Store":
-                continue
-            path = os.path.join(root, f)
-            z.write(path, os.path.relpath(path, "plugin"))
+for src, out in [("plugin/bookwell", "site/bookwell.zip"), ("theme/brightsmile", "site/brightsmile.zip")]:
+    base = os.path.dirname(src)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for root, _, files in os.walk(src):
+            for f in files:
+                if f == ".DS_Store":
+                    continue
+                path = os.path.join(root, f)
+                z.write(path, os.path.relpath(path, base))
 PY
 # Version the zip/blueprint URLs per commit: the zone's browser-cache TTL overrides _headers.
 V="${CF_PAGES_COMMIT_SHA:-$(git rev-parse --short HEAD 2>/dev/null || date +%s)}"
@@ -22,10 +24,11 @@ import sys
 v = sys.argv[1]
 for path, old, new in [
     ("site/blueprint.json", "bookwell.zip\"", f"bookwell.zip?v={v}\""),
+    ("site/blueprint.json", "brightsmile.zip\"", f"brightsmile.zip?v={v}\""),
     ("site/index.html", "blueprint.json\"", f"blueprint.json?v={v}\""),
 ]:
     s = open(path).read()
     if old in s:
         open(path, "w").write(s.replace(old, new))
 PY
-echo "built site/bookwell.zip (v=$V)"
+echo "built site/bookwell.zip + site/brightsmile.zip (v=$V)"

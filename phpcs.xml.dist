@@ -1,10 +1,11 @@
 <?xml version="1.0"?>
 <ruleset name="Bookwell">
   <file>plugin/bookwell</file>
+  <file>theme/brightsmile</file>
   <arg name="extensions" value="php"/>
   <arg value="sp"/>
   <rule ref="WordPress"/>
   <config name="minimum_wp_version" value="6.4"/>
   <rule ref="WordPress.Files.FileName.InvalidClassFileName"><exclude-pattern>*</exclude-pattern></rule>
-  <rule ref="WordPress.WP.I18n"><properties><property name="text_domain" type="array"><element value="bookwell"/></property></properties></rule>
+  <rule ref="WordPress.WP.I18n"><properties><property name="text_domain" type="array"><element value="bookwell"/><element value="brightsmile"/></property></properties></rule>
 </ruleset>
