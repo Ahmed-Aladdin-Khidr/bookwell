@@ -16,7 +16,7 @@ jobs:
         with: { php-version: '${{ matrix.php }}', tools: composer }
       - run: composer install --no-interaction --no-progress
       - name: PHP lint
-        run: find plugin -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find plugin theme site -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress Coding Standards
         run: vendor/bin/phpcs -q
       - name: Unit tests

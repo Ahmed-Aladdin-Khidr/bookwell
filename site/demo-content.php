@@ -1,0 +1,96 @@
+<?php
+/**
+ * Demo content for the Playground site (embedded into blueprint.json by build.sh).
+ * Fictional business; safe to publish.
+ */
+require '/wordpress/wp-load.php';
+
+$faq = function ( array $items ) {
+	$out = '<!-- wp:heading --><h2 class="wp-block-heading">Questions</h2><!-- /wp:heading -->';
+	foreach ( $items as $q => $a ) {
+		$out .= '<!-- wp:details --><details class="wp-block-details"><summary>' . esc_html( $q ) . '</summary><!-- wp:paragraph --><p>' . esc_html( $a ) . '</p><!-- /wp:paragraph --></details><!-- /wp:details -->';
+	}
+	return $out;
+};
+$list = function ( array $items ) {
+	return '<!-- wp:list --><ul class="wp-block-list">' . implode( '', array_map( fn( $i ) => '<!-- wp:list-item --><li>' . esc_html( $i ) . '</li><!-- /wp:list-item -->', $items ) ) . '</ul><!-- /wp:list -->';
+};
+$section = fn( $h, $p ) => '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $h ) . '</h2><!-- /wp:heading --><!-- wp:paragraph --><p>' . esc_html( $p ) . '</p><!-- /wp:paragraph -->';
+
+$services = array(
+	array(
+		'title'    => 'Consultation',
+		'slug'     => 'consultation',
+		'minutes'  => 30,
+		'price'    => 0,
+		'excerpt'  => 'Free first visit to talk through your goals.',
+		'about'    => 'A relaxed first visit. We look, listen and give you a clear plan with prices before anything else happens.',
+		'includes' => array( 'Full check of teeth and gums', 'Digital photos to show you what we see', 'Written plan with prices', 'Time for every question' ),
+		'faq'      => array(
+			'Is it really free?'     => 'Yes. The first consultation is free with no obligation to book treatment.',
+			'Will you take X-rays?'  => 'Only if needed, and we tell you the price first.',
+		),
+	),
+	array(
+		'title'    => 'Teeth cleaning',
+		'slug'     => 'teeth-cleaning',
+		'minutes'  => 45,
+		'price'    => 60,
+		'excerpt'  => 'Scale and polish by our hygienist.',
+		'about'    => 'A gentle professional clean that removes plaque and stains and keeps gums healthy. Most people need one every six months.',
+		'includes' => array( 'Scale to remove tartar', 'Polish to lift surface stains', 'Gum health check', 'Brushing and flossing tips' ),
+		'faq'      => array(
+			'Does it hurt?'          => 'Most patients feel only light pressure. Tell us if anything is sensitive and we adjust.',
+			'How often should I come?' => 'Every six months for most people; your hygienist will suggest what suits you.',
+		),
+	),
+	array(
+		'title'    => 'Whitening session',
+		'slug'     => 'whitening',
+		'minutes'  => 90,
+		'price'    => 180,
+		'excerpt'  => 'In-chair whitening with take-home kit.',
+		'about'    => 'Brighter teeth in one visit with professional gel and light, plus custom trays to keep the shade at home.',
+		'includes' => array( 'Shade check before and after', 'In-chair whitening session', 'Custom take-home trays', 'Two refill gels' ),
+		'faq'      => array(
+			'How long does it last?' => 'Usually one to three years, depending on coffee, tea and smoking.',
+			'Will my teeth be sensitive?' => 'Some people feel mild sensitivity for a day or two. We use a desensitising gel to help.',
+		),
+	),
+);
+
+foreach ( $services as $s ) {
+	$content = $section( 'About this treatment', $s['about'] )
+		. '<!-- wp:heading --><h2 class="wp-block-heading">What\'s included</h2><!-- /wp:heading -->' . $list( $s['includes'] )
+		. $section( 'How it works', 'Pick a free time online, get an instant confirmation email, and arrive five minutes early. Need to change? Reply to your confirmation.' )
+		. $faq( $s['faq'] );
+	$id = wp_insert_post(
+		array(
+			'post_type'    => 'bookwell_service',
+			'post_status'  => 'publish',
+			'post_title'   => $s['title'],
+			'post_name'    => $s['slug'],
+			'post_excerpt' => $s['excerpt'],
+			'post_content' => $content,
+		)
+	);
+	update_post_meta( $id, 'bookwell_duration', $s['minutes'] );
+	update_post_meta( $id, 'bookwell_price', $s['price'] );
+}
+
+$opt              = get_option( 'bookwell_settings' );
+$opt['hours'][7]  = array( '10:00', '14:00' );
+update_option( 'bookwell_settings', $opt );
+
+wp_insert_post(
+	array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_name'    => 'book',
+		'post_title'   => 'Book an appointment',
+		'post_content' => '<!-- wp:paragraph --><p>Pick a service, a day and a free time. You will get an email confirmation straight away. <em>Demo: everything runs in your browser and resets on reload. See bookings in <a href="/wp-admin/admin.php?page=bookwell">wp-admin → Bookwell</a>.</em></p><!-- /wp:paragraph --><!-- wp:shortcode -->[bookwell]<!-- /wp:shortcode -->',
+	)
+);
+
+update_option( 'permalink_structure', '/%postname%/' );
+flush_rewrite_rules();

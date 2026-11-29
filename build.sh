@@ -22,6 +22,13 @@ V="${V:0:8}"
 python3 - "$V" <<'PY'
 import sys
 v = sys.argv[1]
+# Embed demo content PHP into the blueprint's runPHP step.
+import json
+bp = json.load(open("site/blueprint.json"))
+for st in bp["steps"]:
+    if st.get("code") == "__DEMO_CONTENT__":
+        st["code"] = open("site/demo-content.php").read()
+json.dump(bp, open("site/blueprint.json", "w"), indent=2)
 for path, old, new in [
     ("site/blueprint.json", "bookwell.zip\"", f"bookwell.zip?v={v}\""),
     ("site/blueprint.json", "brightsmile.zip\"", f"brightsmile.zip?v={v}\""),

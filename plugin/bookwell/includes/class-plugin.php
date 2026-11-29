@@ -81,11 +81,17 @@ final class Plugin {
 					'singular_name' => __( 'Service', 'bookwell' ),
 					'add_new_item'  => __( 'Add service', 'bookwell' ),
 				),
-				'public'       => false,
+				'public'       => true,
+				'has_archive'  => 'services',
+				'rewrite'      => array(
+					'slug'       => 'services',
+					'with_front' => false,
+				),
+				'menu_icon'    => 'dashicons-calendar-alt',
 				'show_ui'      => true,
 				'show_in_menu' => 'bookwell',
 				'show_in_rest' => true,
-				'supports'     => array( 'title', 'editor' ),
+				'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail' ),
 			)
 		);
 		foreach ( array( 'bookwell_duration', 'bookwell_price' ) as $key ) {

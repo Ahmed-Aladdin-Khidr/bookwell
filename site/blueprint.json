@@ -44,7 +44,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-load.php';\nforeach ( [ ['Consultation', 30, 0, 'Free first visit to talk through your goals.'], ['Teeth cleaning', 45, 60, 'Scale and polish by our hygienist.'], ['Whitening session', 90, 180, 'In-chair whitening with take-home kit.'] ] as $s ) {\n  $id = wp_insert_post( [ 'post_type' => 'bookwell_service', 'post_status' => 'publish', 'post_title' => $s[0], 'post_content' => $s[3] ] );\n  update_post_meta( $id, 'bookwell_duration', $s[1] );\n  update_post_meta( $id, 'bookwell_price', $s[2] );\n}\n$opt = get_option( 'bookwell_settings' ); $opt['hours'][7] = ['10:00','14:00']; update_option( 'bookwell_settings', $opt );\nwp_insert_post( [ 'post_type' => 'page', 'post_status' => 'publish', 'post_name' => 'book', 'post_title' => 'Book an appointment', 'post_content' => \"<!-- wp:paragraph --><p>Pick a service, a day and a free time. This is a live demo of the Bookwell plugin: everything runs in your browser and resets on reload. Admin: <a href=\\\"/wp-admin/admin.php?page=bookwell\\\">Bookwell \u2192 Bookings</a>.</p><!-- /wp:paragraph --><!-- wp:shortcode -->[bookwell]<!-- /wp:shortcode -->\" ] );\nupdate_option( 'permalink_structure', '/%postname%/' ); flush_rewrite_rules();"
+      "code": "__DEMO_CONTENT__"
     }
   ]
 }
