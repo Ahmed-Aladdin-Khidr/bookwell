@@ -86,3 +86,24 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .bookwell-card-button { background: var(--wp--preset--color--primary); border-radius: 999px; padding: .85rem 1.5rem; }
 .bookwell-card-button:hover { background: var(--wp--preset--color--primary-dark); color: #fff; }
 @media (max-width: 781px) { .bs-service-layout .bs-service-aside { order: -1; } .bs-service-aside .bookwell-card { position: static; } }
+
+/* Booking flow */
+.bookwell { gap: var(--wp--preset--spacing--40); }
+.bookwell-step { padding-bottom: var(--wp--preset--spacing--40); border-bottom: 1px solid var(--wp--preset--color--line); }
+.bookwell-step-title { font-size: var(--wp--preset--font-size--medium); font-weight: 750; }
+.bookwell-step-title span { background: var(--wp--preset--color--primary); }
+.bookwell .bookwell-day { border-color: var(--wp--preset--color--line); background: var(--wp--preset--color--base); border-radius: 14px; }
+.bookwell .bookwell-day:hover { border-color: var(--wp--preset--color--accent); }
+.bookwell .bookwell-day:has(input:checked) { background: var(--wp--preset--color--primary); border-color: var(--wp--preset--color--primary); }
+.bookwell .bookwell-day:has(input:focus-visible) { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.bookwell .bookwell-later { color: var(--wp--preset--color--muted); }
+.bookwell .bookwell-later input { padding: .35rem .6rem; }
+.bookwell button[type=submit] { width: 100%; justify-self: stretch; font-size: var(--wp--preset--font-size--medium); }
+.bookwell-done { background: var(--wp--preset--color--surface); border-color: var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); box-shadow: var(--wp--custom--shadow); padding: clamp(1.25rem, 4vw, 2.25rem); }
+.bookwell-done h3 { font-size: var(--wp--preset--font-size--x-large); }
+.bookwell-done-icon { background: var(--wp--preset--color--accent); }
+.bookwell-done dl { background: var(--wp--preset--color--base); border-radius: 12px; padding: 1rem 1.2rem; }
+.bookwell-done dt { color: var(--wp--preset--color--muted); opacity: 1; }
+.bookwell-ics { background: var(--wp--preset--color--primary); border-radius: 999px; padding: .75rem 1.3rem; }
+.bookwell-ics:hover { background: var(--wp--preset--color--primary-dark); color: #fff; }
+.bookwell-again { border-color: var(--wp--preset--color--line); border-radius: 999px; padding: .75rem 1.3rem; color: var(--wp--preset--color--contrast); }

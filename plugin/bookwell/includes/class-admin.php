@@ -42,6 +42,7 @@ final class Admin {
 		add_menu_page( __( 'Bookings', 'bookwell' ), __( 'Bookwell', 'bookwell' ), 'manage_options', 'bookwell', array( __CLASS__, 'bookings_page' ), 'dashicons-calendar-alt', 26 );
 		add_submenu_page( 'bookwell', __( 'Bookings', 'bookwell' ), __( 'Bookings', 'bookwell' ), 'manage_options', 'bookwell', array( __CLASS__, 'bookings_page' ) );
 		add_submenu_page( 'bookwell', __( 'Settings', 'bookwell' ), __( 'Settings', 'bookwell' ), 'manage_options', 'bookwell-settings', array( __CLASS__, 'settings_page' ) );
+		add_submenu_page( 'bookwell', __( 'Email preview', 'bookwell' ), __( 'Email preview', 'bookwell' ), 'manage_options', 'bookwell-email', array( __CLASS__, 'email_page' ) );
 	}
 
 	/**
@@ -173,5 +174,23 @@ final class Admin {
 		}
 		update_post_meta( $post_id, 'bookwell_duration', max( 5, min( 480, absint( $_POST['bookwell_duration'] ?? 30 ) ) ) );
 		update_post_meta( $post_id, 'bookwell_price', absint( $_POST['bookwell_price'] ?? 0 ) );
+	}
+
+	/**
+	 * Shows the customer confirmation email with sample data.
+	 */
+	public static function email_page(): void {
+		$html = Email::html(
+			__( 'See you soon, Alex!', 'bookwell' ),
+			__( 'Your appointment is confirmed. Here are the details:', 'bookwell' ),
+			array(
+				__( 'Service', 'bookwell' )   => 'Teeth cleaning',
+				__( 'When', 'bookwell' )      => wp_date( get_option( 'date_format' ) . ' · ' . get_option( 'time_format' ), strtotime( 'tomorrow 09:30' ) ),
+				__( 'Length', 'bookwell' )    => '45 min',
+				__( 'Reference', 'bookwell' ) => '#42',
+			)
+		);
+		echo '<div class="wrap"><h1>' . esc_html__( 'Email preview', 'bookwell' ) . '</h1><p>' . esc_html__( 'What customers receive after booking (sample data).', 'bookwell' ) . '</p>';
+		echo '<iframe title="' . esc_attr__( 'Email preview', 'bookwell' ) . '" style="width:100%;max-width:640px;height:620px;border:1px solid #dcdcde;border-radius:8px;background:#fff" srcdoc="' . esc_attr( $html ) . '"></iframe></div>';
 	}
 }

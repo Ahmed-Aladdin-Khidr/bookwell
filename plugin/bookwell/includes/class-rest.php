@@ -90,7 +90,23 @@ final class Rest {
 				),
 				'callback'            => function ( \WP_REST_Request $r ) {
 					$id = Bookings::create( $r->get_params() );
-					return is_wp_error( $id ) ? $id : new \WP_REST_Response( array( 'id' => $id ), 201 );
+					if ( is_wp_error( $id ) ) {
+						return $id;
+					}
+					$service = Bookings::service( (int) $r['service_id'] );
+					$start   = $r['date'] . ' ' . $r['time'];
+					return new \WP_REST_Response(
+						array(
+							'id'       => $id,
+							'service'  => $service['name'],
+							'duration' => $service['duration'],
+							'date'     => $r['date'],
+							'time'     => $r['time'],
+							'end'      => gmdate( 'H:i', strtotime( $start ) + $service['duration'] * 60 ),
+							'when'     => wp_date( 'l j F Y, H:i', strtotime( $start ), new \DateTimeZone( 'UTC' ) ),
+						),
+						201
+					);
 				},
 			)
 		);

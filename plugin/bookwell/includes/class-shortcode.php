@@ -87,23 +87,34 @@ final class Shortcode {
 			data-api="<?php echo esc_url( rest_url( Rest::NS ) ); ?>"
 			data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
 			data-today="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"
-			data-max="<?php echo esc_attr( wp_date( 'Y-m-d', strtotime( '+' . (int) Plugin::settings()['days_ahead'] . ' days' ) ) ); ?>">
-			<label><?php esc_html_e( 'Service', 'bookwell' ); ?>
-				<select name="service_id" required>
+			data-max="<?php echo esc_attr( wp_date( 'Y-m-d', strtotime( '+' . (int) Plugin::settings()['days_ahead'] . ' days' ) ) ); ?>"
+			data-open-days="<?php echo esc_attr( implode( ',', array_keys( Plugin::settings()['hours'] ) ) ); ?>"
+			data-site="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+			<div class="bookwell-step">
+				<h3 class="bookwell-step-title"><span>1</span> <?php esc_html_e( 'Choose a service', 'bookwell' ); ?></h3>
+				<label class="screen-reader-text" for="bookwell-service"><?php esc_html_e( 'Service', 'bookwell' ); ?></label>
+				<select id="bookwell-service" name="service_id" required>
 					<?php foreach ( $services as $s ) : ?>
 						<option value="<?php echo esc_attr( $s['id'] ); ?>" <?php selected( $preselect, $s['id'] ); ?>><?php echo esc_html( sprintf( '%s · %d min', $s['name'], $s['duration'] ) . ( $s['price'] ? ' · $' . $s['price'] : '' ) ); ?></option>
 					<?php endforeach; ?>
 				</select>
-			</label>
-			<label><?php esc_html_e( 'Date', 'bookwell' ); ?>
-				<input type="date" name="date" required>
-			</label>
-			<fieldset class="bookwell-slots" aria-live="polite"><legend><?php esc_html_e( 'Time', 'bookwell' ); ?></legend><p><?php esc_html_e( 'Pick a date to see free times.', 'bookwell' ); ?></p></fieldset>
-			<label><?php esc_html_e( 'Name', 'bookwell' ); ?> <input name="name" autocomplete="name" required></label>
-			<label><?php esc_html_e( 'Email', 'bookwell' ); ?> <input type="email" name="email" autocomplete="email" required></label>
-			<label><?php esc_html_e( 'Phone (optional)', 'bookwell' ); ?> <input type="tel" name="phone" autocomplete="tel"></label>
-			<label><?php esc_html_e( 'Notes (optional)', 'bookwell' ); ?> <textarea name="notes" rows="3"></textarea></label>
-			<button type="submit"><?php esc_html_e( 'Book appointment', 'bookwell' ); ?></button>
+			</div>
+			<div class="bookwell-step">
+				<h3 class="bookwell-step-title"><span>2</span> <?php esc_html_e( 'Pick a day and time', 'bookwell' ); ?></h3>
+				<fieldset class="bookwell-days"><legend class="screen-reader-text"><?php esc_html_e( 'Day', 'bookwell' ); ?></legend></fieldset>
+				<label class="bookwell-later"><?php esc_html_e( 'Later date', 'bookwell' ); ?> <input type="date" name="date" required></label>
+				<fieldset class="bookwell-slots" aria-live="polite"><legend class="screen-reader-text"><?php esc_html_e( 'Time', 'bookwell' ); ?></legend><p><?php esc_html_e( 'Pick a day to see free times.', 'bookwell' ); ?></p></fieldset>
+			</div>
+			<div class="bookwell-step">
+				<h3 class="bookwell-step-title"><span>3</span> <?php esc_html_e( 'Your details', 'bookwell' ); ?></h3>
+				<div class="bookwell-grid">
+					<label><?php esc_html_e( 'Name', 'bookwell' ); ?> <input name="name" autocomplete="name" required></label>
+					<label><?php esc_html_e( 'Email', 'bookwell' ); ?> <input type="email" name="email" autocomplete="email" required></label>
+					<label><?php esc_html_e( 'Phone (optional)', 'bookwell' ); ?> <input type="tel" name="phone" autocomplete="tel"></label>
+				</div>
+				<label><?php esc_html_e( 'Notes (optional)', 'bookwell' ); ?> <textarea name="notes" rows="3"></textarea></label>
+			</div>
+			<button type="submit"><?php esc_html_e( 'Confirm booking', 'bookwell' ); ?></button>
 			<p class="bookwell-msg" role="status"></p>
 		</form>
 		<?php

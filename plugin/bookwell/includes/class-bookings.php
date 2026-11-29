@@ -176,14 +176,33 @@ final class Bookings {
 	 * @param array  $data    Form data.
 	 */
 	private static function notify( int $id, array $service, string $start, array $data ): void {
-		$when = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $start ) );
-		/* translators: 1: service, 2: date and time */
-		$body = sprintf( __( "Your booking is confirmed.\n\nService: %1\$s\nWhen: %2\$s\n\nSee you soon!", 'bookwell' ), $service['name'], $when );
-		wp_mail( sanitize_email( $data['email'] ), __( 'Booking confirmed', 'bookwell' ), $body );
+		$when = wp_date( get_option( 'date_format' ) . ' · ' . get_option( 'time_format' ), strtotime( $start ), new \DateTimeZone( 'UTC' ) );
+		$rows = array(
+			__( 'Service', 'bookwell' )   => $service['name'],
+			__( 'When', 'bookwell' )      => $when,
+			__( 'Length', 'bookwell' )    => sprintf( /* translators: %d: minutes */ __( '%d min', 'bookwell' ), $service['duration'] ),
+			__( 'Reference', 'bookwell' ) => '#' . $id,
+		);
+		Email::send(
+			sanitize_email( $data['email'] ),
+			/* translators: %s: service name */
+			sprintf( __( 'Booking confirmed: %s', 'bookwell' ), $service['name'] ),
+			/* translators: %s: customer first name */
+			sprintf( __( 'See you soon, %s!', 'bookwell' ), strtok( sanitize_text_field( $data['name'] ), ' ' ) ),
+			__( 'Your appointment is confirmed. Here are the details:', 'bookwell' ),
+			$rows
+		);
 		$to = Plugin::settings()['notify_email'];
 		if ( is_email( $to ) ) {
+			$rows[ __( 'Customer', 'bookwell' ) ] = sanitize_text_field( $data['name'] ) . ' <' . sanitize_email( $data['email'] ) . '>';
+			if ( ! empty( $data['phone'] ) ) {
+				$rows[ __( 'Phone', 'bookwell' ) ] = sanitize_text_field( $data['phone'] );
+			}
+			if ( ! empty( $data['notes'] ) ) {
+				$rows[ __( 'Notes', 'bookwell' ) ] = sanitize_textarea_field( $data['notes'] );
+			}
 			/* translators: 1: booking id, 2: customer name */
-			wp_mail( $to, sprintf( __( 'New booking #%1$d from %2$s', 'bookwell' ), $id, sanitize_text_field( $data['name'] ) ), $body );
+			Email::send( $to, sprintf( __( 'New booking #%1$d from %2$s', 'bookwell' ), $id, sanitize_text_field( $data['name'] ) ), __( 'New booking', 'bookwell' ), __( 'A new appointment was just booked online.', 'bookwell' ), $rows );
 		}
 	}
 
