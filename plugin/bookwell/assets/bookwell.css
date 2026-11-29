@@ -10,3 +10,8 @@
 .bookwell button:disabled { opacity: .6; }
 .bookwell-msg.is-ok { color: #00702a; }
 .bookwell-msg.is-error { color: #b32d2e; }
+.bookwell-services { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.bookwell-service { border: 1px solid #dcdcde; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.bookwell-service h3 { margin: 0; }
+.bookwell-service p { margin: 0; }
+.bookwell-service-link { margin-top: auto; font-weight: 600; }

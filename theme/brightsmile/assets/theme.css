@@ -26,3 +26,39 @@
 .bookwell button:hover { background: var(--wp--preset--color--primary-dark); }
 .bookwell-msg.is-ok { background: var(--wp--preset--color--accent-soft); color: var(--wp--preset--color--primary-dark); padding: .75rem 1rem; border-radius: 10px; }
 .bookwell-msg:empty { display: none; }
+
+/* Home */
+.bs-eyebrow { color: var(--wp--preset--color--primary); font-size: var(--wp--preset--font-size--small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25rem; }
+.bs-hero { background: radial-gradient(60% 80% at 100% 0%, var(--wp--preset--color--accent-soft), transparent 70%); }
+.wp-block-button.is-style-outline > .wp-block-button__link { border: 2px solid var(--wp--preset--color--primary); color: var(--wp--preset--color--primary); background: transparent; }
+.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--wp--preset--color--primary); color: var(--wp--preset--color--surface); }
+.bs-hero-card { position: relative; padding: 0 0 2.5rem 1.5rem; }
+.bs-hero-art svg { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--wp--custom--shadow); }
+.bs-hero-slot, .bs-hero-rating { position: absolute; background: var(--wp--preset--color--surface); border-radius: 14px; box-shadow: var(--wp--custom--shadow); padding: .8rem 1rem; font-size: var(--wp--preset--font-size--small); line-height: 1.4; }
+.bs-hero-slot { left: 0; bottom: 0; display: flex; gap: .7rem; align-items: center; }
+.bs-hero-slot span:not(.bs-dot), .bs-hero-rating span { color: var(--wp--preset--color--muted); }
+.bs-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--wp--preset--color--accent); box-shadow: 0 0 0 5px var(--wp--preset--color--accent-soft); flex: none; }
+.bs-hero-rating { right: -.5rem; top: -1rem; color: #E0A100; }
+.bs-hero-rating strong { color: var(--wp--preset--color--contrast); font-size: 1.1rem; }
+.bs-stats p { margin: 0; color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
+.bs-stats strong { display: block; color: var(--wp--preset--color--primary); font-size: var(--wp--preset--font-size--x-large); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+@media (max-width: 781px) { .bs-stats { flex-wrap: wrap !important; } .bs-stats > .wp-block-column { flex-basis: 45% !important; } }
+.bookwell-services { gap: 20px; }
+.bookwell-service { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); padding: 1.6rem; gap: .5rem; transition: transform .15s ease, box-shadow .15s ease; }
+.bookwell-service:hover { transform: translateY(-3px); box-shadow: var(--wp--custom--shadow); }
+.bookwell-service h3 { font-size: var(--wp--preset--font-size--large); }
+.bookwell-service-meta { color: var(--wp--preset--color--primary); font-weight: 650; font-size: var(--wp--preset--font-size--small); }
+.bookwell-service p:not(.bookwell-service-meta) { color: var(--wp--preset--color--muted); }
+.bookwell-service-link { text-decoration: none; padding-top: .5rem; }
+.bs-feature { background: var(--wp--preset--color--surface); border-radius: var(--wp--custom--radius); padding: 1.6rem; }
+.bs-feature h3 { margin-top: .9rem; }
+.bs-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--wp--preset--color--primary); }
+.bs-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--wp--preset--color--surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bs-quote { margin: 0; height: 100%; background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-left: 0; border-radius: var(--wp--custom--radius); padding: 1.6rem; }
+.bs-quote::before { content: "“"; display: block; font-size: 3rem; line-height: .8; color: var(--wp--preset--color--accent); font-weight: 800; }
+.bs-quote p { font-size: var(--wp--preset--font-size--medium); }
+.bs-quote cite { font-style: normal; font-weight: 650; font-size: var(--wp--preset--font-size--small); color: var(--wp--preset--color--muted); }
+.bs-cta { border-radius: 24px; background-image: radial-gradient(50% 120% at 100% 0%, rgba(58,180,160,.45), transparent 60%); }
+.bs-cta h2 { margin: 0; }
+.bs-cta p { margin: .4rem 0 0; opacity: .9; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
