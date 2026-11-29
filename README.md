@@ -1,10 +1,26 @@
-# Bookwell Appointments
+# Bookwell Appointments + Bright Smile theme
 
-A WordPress plugin for small businesses to take appointments online: services with duration and price, weekly opening hours, free-slot search, a booking form, email confirmations and an admin bookings list.
+A complete WordPress website for a (fictional) dental studio: a **custom block theme** and an **appointment booking plugin**, built from scratch.
 
-**Live demo:** https://booking.aladdinpop.com: real WordPress running in your browser via WordPress Playground (book a slot, then open wp-admin → Bookwell). Resets on reload.
+**Live demo:** https://booking.aladdinpop.com. Real WordPress running in your browser via WordPress Playground: browse the site, book a slot, then open wp-admin → Bookwell to see it. Resets on reload.
 
-## Features
+| Home | Service page | Booking |
+|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Service](docs/screenshots/service.png) | ![Booking](docs/screenshots/booking.png) |
+
+| Confirmation | Contact (live hours) | Mobile |
+|---|---|---|
+| ![Confirmation](docs/screenshots/confirmation.png) | ![Contact](docs/screenshots/contact.png) | ![Mobile](docs/screenshots/mobile.png) |
+
+**Lighthouse (mobile, every page):** Performance 98–99 · Accessibility 100 · Best practices 100 · SEO 100.
+
+## Theme: Bright Smile
+- Block theme (`theme.json` v3): palette, fluid type and spacing, self-hosted Plus Jakarta Sans (OFL)
+- Templates: home, page, landing (full width), services archive, single service, 404
+- Block patterns: hero, trust numbers, services, why us, testimonials, CTA, page hero, about story, team, contact (+ illustrated map)
+- Sticky header with mobile menu, accessible focus styles, SEO meta / Open Graph (steps aside for SEO plugins)
+
+## Plugin: Bookwell
 - **Services** post type with duration and price
 - **Opening hours** per weekday, slot step, how many days ahead people can book
 - **Free-slot engine** (`Slot_Calculator`): pure PHP, unit tested; respects closing time, existing bookings, past times
