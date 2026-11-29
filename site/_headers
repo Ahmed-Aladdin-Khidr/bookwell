@@ -1,4 +1,6 @@
 /bookwell.zip
   Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
 /blueprint.json
   Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
