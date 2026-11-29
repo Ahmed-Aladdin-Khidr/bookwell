@@ -47,3 +47,6 @@
 .bookwell-ics, .bookwell-again { padding: 10px 16px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
 .bookwell-ics { background: #2271b1; color: #fff; }
 .bookwell-again { background: transparent; border: 1px solid #c3c4c7; }
+/* Fieldsets default to min-width: min-content, which let the day strip and slots widen the whole form. */
+.bookwell fieldset, .bookwell > *, .bookwell-step > * { min-width: 0; }
+.bookwell-slots { flex-wrap: wrap; }
