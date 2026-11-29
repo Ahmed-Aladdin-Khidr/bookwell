@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookwell Appointments — live WordPress demo</title>
+<meta name="description" content="Live demo of Bookwell, a WordPress appointment booking plugin: services, opening hours, free-slot search, REST API and email confirmations.">
+<link rel="canonical" href="https://booking.aladdinpop.com/">
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#18181b; --muted:#52525b; --line:#e4e4e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#09090b; --fg:#f4f4f5; --muted:#a1a1aa; --line:#27272a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); display:flex; flex-direction:column; height:100vh; }
+  header { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; }
+  h1 { font-size:16px; margin:0; }
+  p { margin:0; color:var(--muted); font-size:14px; }
+  nav { margin-left:auto; display:flex; gap:16px; font-size:14px; }
+  a { color:inherit; }
+  iframe { flex:1; width:100%; border:0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bookwell Appointments</h1>
+  <p>Real WordPress running in your browser. Book a slot, then open wp-admin to see it. Resets on reload.</p>
+  <nav>
+    <a href="https://github.com/Ahmed-Aladdin-Khidr/bookwell">Code</a>
+    <a href="https://aladdinpop.com">Portfolio</a>
+  </nav>
+</header>
+<iframe title="Bookwell live demo" src="https://playground.wordpress.net/?mode=seamless&blueprint-url=https://booking.aladdinpop.com/blueprint.json" allow="clipboard-write"></iframe>
+</body>
+</html>
