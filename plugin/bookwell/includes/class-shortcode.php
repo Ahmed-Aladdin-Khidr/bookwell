@@ -20,6 +20,27 @@ final class Shortcode {
 	public static function boot(): void {
 		add_shortcode( 'bookwell', array( __CLASS__, 'render' ) );
 		add_shortcode( 'bookwell_services', array( __CLASS__, 'render_services' ) );
+		// Same grid as a dynamic block: shortcodes do not run inside block templates.
+		add_action(
+			'init',
+			function () {
+				register_block_type(
+					'bookwell/services',
+					array(
+						'api_version'     => 3,
+						'title'           => __( 'Bookwell services', 'bookwell' ),
+						'category'        => 'widgets',
+						'attributes'      => array(
+							'bookUrl' => array(
+								'type'    => 'string',
+								'default' => '/book/',
+							),
+						),
+						'render_callback' => fn( $attrs ) => self::render_services( array( 'book_url' => $attrs['bookUrl'] ?? '/book/' ) ),
+					)
+				);
+			}
+		);
 		// Register on init: block themes render content (and this shortcode) before wp_enqueue_scripts.
 		add_action(
 			'init',
