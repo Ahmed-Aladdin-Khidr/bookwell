@@ -14,4 +14,18 @@ with zipfile.ZipFile("site/bookwell.zip", "w", zipfile.ZIP_DEFLATED) as z:
             path = os.path.join(root, f)
             z.write(path, os.path.relpath(path, "plugin"))
 PY
-echo "built site/bookwell.zip"
+# Version the zip/blueprint URLs per commit: the zone's browser-cache TTL overrides _headers.
+V="${CF_PAGES_COMMIT_SHA:-$(git rev-parse --short HEAD 2>/dev/null || date +%s)}"
+V="${V:0:8}"
+python3 - "$V" <<'PY'
+import sys
+v = sys.argv[1]
+for path, old, new in [
+    ("site/blueprint.json", "bookwell.zip\"", f"bookwell.zip?v={v}\""),
+    ("site/index.html", "blueprint.json\"", f"blueprint.json?v={v}\""),
+]:
+    s = open(path).read()
+    if old in s:
+        open(path, "w").write(s.replace(old, new))
+PY
+echo "built site/bookwell.zip (v=$V)"
