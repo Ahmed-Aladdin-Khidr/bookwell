@@ -22,6 +22,6 @@ jobs:
       - name: Unit tests
         run: vendor/bin/phpunit
       - name: Blueprint is valid JSON
-        run: python3 -m json.tool site/blueprint.json > /dev/null
+        run: python3 -m json.tool site/blueprint.json > /dev/null && python3 -m json.tool theme/brightsmile/theme.json > /dev/null
       - name: Build demo zip
         run: ./build.sh

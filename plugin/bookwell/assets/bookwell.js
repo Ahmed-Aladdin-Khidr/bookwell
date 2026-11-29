@@ -14,11 +14,15 @@
 			msg.className = 'bookwell-msg ' + ( ok ? 'is-ok' : 'is-error' );
 		};
 
+		let latest = 0;
 		const loadSlots = async () => {
+			const run = ++latest; // Only the newest request may draw, so quick changes never duplicate the list.
 			box.querySelectorAll( 'label, p' ).forEach( ( n ) => n.remove() );
 			if ( ! date.value ) return;
 			const r = await fetch( `${ cfg.api }/slots?service=${ service.value }&date=${ date.value }` );
 			const data = await r.json();
+			if ( run !== latest ) return;
+			box.querySelectorAll( 'label, p' ).forEach( ( n ) => n.remove() );
 			if ( ! r.ok || ! data.slots.length ) {
 				const p = document.createElement( 'p' );
 				p.textContent = r.ok ? 'No free times that day. Try another date.' : data.message;

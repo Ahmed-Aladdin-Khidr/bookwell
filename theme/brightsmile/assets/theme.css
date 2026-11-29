@@ -1,0 +1,24 @@
+/* Bright Smile: small layer on top of theme.json */
+.bs-sticky { position: sticky; top: 0; z-index: 20; }
+.admin-bar .bs-sticky { top: 32px; }
+@media (max-width: 782px) { .admin-bar .bs-sticky { top: 46px; } }
+.bs-logo { display: inline-flex; }
+.bs-header .wp-block-site-title a { text-decoration: none; }
+.wp-block-navigation a { text-decoration: none; }
+.wp-block-navigation a:hover { color: var(--wp--preset--color--primary); }
+@media (max-width: 600px) { .bs-header-cta { display: none; } }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+
+/* Bookwell form, themed */
+.bookwell { background: var(--wp--preset--color--surface); border: 1px solid var(--wp--preset--color--line); border-radius: var(--wp--custom--radius); box-shadow: var(--wp--custom--shadow); padding: clamp(1.25rem, 4vw, 2.25rem); max-width: 640px; }
+.bookwell label, .bookwell-slots legend { color: var(--wp--preset--color--contrast); font-weight: 650; font-size: var(--wp--preset--font-size--small); }
+.bookwell input, .bookwell select, .bookwell textarea { border: 1px solid var(--wp--preset--color--line); border-radius: 10px; background: var(--wp--preset--color--base); padding: .7rem .85rem; }
+.bookwell input:focus, .bookwell select:focus, .bookwell textarea:focus { border-color: var(--wp--preset--color--accent); outline: none; box-shadow: 0 0 0 3px var(--wp--preset--color--accent-soft); }
+.bookwell .bookwell-slot { border-radius: 999px; border-color: var(--wp--preset--color--line); background: var(--wp--preset--color--base); padding: .45rem .9rem; font-size: var(--wp--preset--font-size--small); }
+.bookwell .bookwell-slot input { position: absolute; opacity: 0; pointer-events: none; }
+.bookwell .bookwell-slot:has(input:checked) { background: var(--wp--preset--color--primary); border-color: var(--wp--preset--color--primary); color: var(--wp--preset--color--surface); }
+.bookwell .bookwell-slot:has(input:focus-visible) { outline: 3px solid var(--wp--preset--color--accent); outline-offset: 2px; }
+.bookwell button { background: var(--wp--preset--color--primary); border-radius: 999px; padding: .85rem 1.6rem; font-weight: 650; }
+.bookwell button:hover { background: var(--wp--preset--color--primary-dark); }
+.bookwell-msg.is-ok { background: var(--wp--preset--color--accent-soft); color: var(--wp--preset--color--primary-dark); padding: .75rem 1rem; border-radius: 10px; }
+.bookwell-msg:empty { display: none; }
