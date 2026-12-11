@@ -2,3 +2,13 @@ vendor/
 site/bookwell.zip
 .DS_Store
 site/brightsmile.zip
+
+.wrangler/
+dist/
+node_modules/
+playwright-report/
+test-results/
+.lighthouseci/
+/vendor
+.phpunit.result.cache
+__pycache__/

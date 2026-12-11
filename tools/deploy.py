@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Deploy only a hash-manifested wp-content release, stage first, bootstrap last."""
+import argparse,ftplib,hashlib,io,json,os,time
+from pathlib import Path
+p=argparse.ArgumentParser();p.add_argument('--artifact',default='dist');p.add_argument('--remote-root',required=True);p.add_argument('--backup',required=True);p.add_argument('--credentials');p.add_argument('--dry-run',action='store_true');a=p.parse_args()
+root='/'+a.remote_root.strip('/')
+if root!='/booking.aladdinpop.com/htdocs':raise SystemExit('Bookwell deploy refuses unrelated roots')
+artifact=Path(a.artifact);manifest=json.loads((artifact/'manifest.json').read_text());backup=Path(a.backup);backup.mkdir(parents=True,exist_ok=True)
+settings={'host':os.getenv('FTP_SERVER'),'user':os.getenv('FTP_USERNAME'),'pass':os.getenv('FTP_PASSWORD')}
+if a.credentials:
+ for line in Path(a.credentials).expanduser().read_text().splitlines():
+  k,sep,v=line.partition('=')
+  if sep and k.strip() in settings:settings[k.strip()]=v.strip().strip('\"\'')
+if not all(settings.values()):raise SystemExit('Missing FTP configuration')
+if settings['user']!='if0_43621506':raise SystemExit('Unexpected personal hosting account')
+sha=lambda b:hashlib.sha256(b).hexdigest()
+for name,digest in manifest.items():
+ rel=Path(name)
+ if rel.is_absolute() or '..' in rel.parts or rel.parts[0]!='wp-content':raise SystemExit('Unsafe release path')
+ if sha((artifact/name).read_bytes())!=digest:raise SystemExit('Release manifest mismatch')
+# Loader last so its dependencies are present before the first request can activate it.
+names=sorted(manifest,key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
+state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
+with ftplib.FTP(timeout=30) as ftp:
+ ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)
+ if 'wp-config.php' not in ftp.nlst():raise SystemExit('WordPress installation not confirmed')
+ def read(path):
+  try:
+   parts=[];ftp.retrbinary('RETR '+path,parts.append);return b''.join(parts)
+  except ftplib.error_perm as e:
+   if str(e).startswith('550'):return None
+   raise
+ def mkdirs(folder):
+  base=root
+  for part in Path(folder).parts:
+   base+='/'+part
+   try:ftp.mkd(base)
+   except ftplib.error_perm:
+    ftp.cwd(base)
+ for name in names:
+  old=read(root+'/'+name);state['files'][name]={'before':sha(old) if old is not None else None,'after':manifest[name]}
+  if old is not None:
+   dest=backup/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(old)
+ (backup/'receipt.json').write_text(json.dumps(state,indent=2))
+ if a.dry_run:print(json.dumps({'status':'preflight','files':len(names),'root':root}));raise SystemExit(0)
+ try:
+  for i,name in enumerate(names):
+   if state['files'][name]['before']==manifest[name]:continue
+   rel=Path(name);mkdirs(rel.parent)
+   temporary=str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name))
+   ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO((artifact/name).read_bytes()))
+   if sha(read(root+'/'+temporary))!=manifest[name]:raise RuntimeError('Staged checksum mismatch')
+   staged[name]=temporary
+   if i%8==0:print(json.dumps({'status':'staging','files':i+1,'total':len(names)}),flush=True)
+  for name,temp in staged.items():
+   current=read(root+'/'+name)
+   if (sha(current) if current is not None else None)!=state['files'][name]['before']:raise RuntimeError('Remote changed since backup')
+   ftp.rename(root+'/'+temp,root+'/'+name);changed.append(name)
+  for name in names:
+   if sha(read(root+'/'+name))!=manifest[name]:raise RuntimeError('Published checksum mismatch')
+  state['status']='uploaded_hash_verified';(backup/'receipt.json').write_text(json.dumps(state,indent=2));print(json.dumps({'status':state['status'],'files':len(names),'root':root}))
+ except Exception:
+  for name in reversed(changed):
+   old=backup/name
+   if old.exists():ftp.storbinary('STOR '+root+'/'+name,io.BytesIO(old.read_bytes()))
+   else:ftp.delete(root+'/'+name)
+  state['status']='rolled_back';(backup/'receipt.json').write_text(json.dumps(state,indent=2));raise
+ finally:
+  for temp in staged.values():
+   try:ftp.delete(root+'/'+temp)
+   except ftplib.error_perm:pass

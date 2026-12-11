@@ -1,0 +1,27 @@
+# Hosted Bookwell operations
+
+Production URL: https://booking.aladdinpop.com, WordPress on InfinityFree. WordPress and its administrator account are installed separately; Git controls the custom plugin/theme and hosted-demo bootstrap.
+
+## Repeatable release
+
+1. Branch → PR → PHP matrix, WPCS, unit tests, real WordPress/MySQL browser tests and three-run mobile Lighthouse budgets.
+2. Merge only after all checks pass. The main workflow deploys its tested artifact automatically using the production environment and encrypted FTP_SERVER, FTP_USERNAME, FTP_PASSWORD repository secrets.
+3. `python3 tools/build-hosted.py` produces dist/wp-content and a SHA-256 manifest. `tools/deploy.py` refuses other document roots/accounts, verifies every local file and backs up the affected remote files. It stages dependencies before publishing the MU loader last, rechecks remote hashes before replacements, and restores affected files if the upload fails. No database, wp-config, WordPress core or unrelated files are deployed or deleted.
+4. First hosted request activates Bookwell, switches to Bright Smile and seeds fictional content by stable slugs. An atomic option lock prevents competing seeds. The successful seed option prevents repeat content changes on later releases. Failed seeds release the lock; after a hard process crash, inspect content and remove only the stale bookwell_demo_seed_lock option before retrying.
+5. After deployment, verify the bookwell-release meta value matches the main workflow commit, page/REST functionality, no Playground iframe, SSL and analytics opt-out. Live regional timing is distinct from controlled CI budgets.
+
+Do not use deployment as a WordPress-core upgrade or database restore. Back up the database separately through the personal host before schema/content changes. The seed runs once and must not overwrite later edits. Future content/schema migrations need explicit versions and rollback planning.
+
+## Hosted demo privacy and behavior
+
+The site is a fictional business. No real emails are sent. Before a booking reaches storage, name/email become Demo visitor/demo@example.com and phone/notes become empty. The form asks users to use fictional details. Bookings older than 24 hours are removed on a subsequent visit, with the cleanup checked at most hourly. Guest admin access and registration are disabled. Admin authentication remains private.
+
+Availability and booking REST responses use no-store. The nonce-bearing booking page and logged-in pages must not be placed behind full-page caching. Browser time marks and opt-out follow the existing exact-host analytics bootstrap. The source of that shared bootstrap remains the personal analytics tooling; refresh it there before rebuilding.
+
+## Rollback
+
+Upload failures restore affected code files immediately. For a failed release after activation, deploy a known-good Git revision with the same build/deploy commands. Download the deployment-backup artifact when necessary to restore exact previous code files. A code rollback does not reverse database migrations or new bookings.
+
+For the initial hosting cutover, preserve the old Cloudflare Pages target and change only booking's DNS record after origin SSL is installed and checks pass. Restore that exact saved record to return traffic to the previous demo. Never change parent nameservers, zone-wide SSL settings or other hosts. SSL issuance uses only _acme-challenge.booking.aladdinpop.com. Certificate renewal is a separate host maintenance obligation; the DNS challenge can be reused, but do not assume a Git code deployment renews it.
+
+Reusable personal control-panel, SSL and DNS commands are documented in the career repo tools/hosting/README.md. Keep account-specific configuration and receipts private. Stop at a login, human challenge or unexpected domain/root; do not bypass it.

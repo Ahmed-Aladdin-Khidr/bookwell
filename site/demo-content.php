@@ -3,7 +3,30 @@
  * Demo content for the Playground site (embedded into blueprint.json by build.sh).
  * Fictional business; safe to publish.
  */
-require '/wordpress/wp-load.php';
+if ( ! defined( 'ABSPATH' ) ) {
+	require '/wordpress/wp-load.php';
+}
+if ( get_option( 'bookwell_demo_seed_version' ) ) {
+	return;
+}
+
+/**
+ * Seed posts by stable type/slug so a retry cannot create duplicates.
+ *
+ * @param array $post Post fields.
+ * @return int Post ID.
+ */
+function bookwell_demo_upsert_post( array $post ): int {
+	$existing = get_page_by_path( $post['post_name'], OBJECT, $post['post_type'] );
+	if ( $existing ) {
+		$post['ID'] = $existing->ID;
+	}
+	$id = wp_insert_post( $post, true );
+	if ( is_wp_error( $id ) ) {
+		throw new \RuntimeException( 'Demo content could not be saved.' );
+	}
+	return (int) $id;
+}
 
 $faq = function ( array $items ) {
 	$out = '<!-- wp:heading --><h2 class="wp-block-heading">Questions</h2><!-- /wp:heading -->';
@@ -62,9 +85,9 @@ $services = array(
 foreach ( $services as $s ) {
 	$content = $section( 'About this treatment', $s['about'] )
 		. '<!-- wp:heading --><h2 class="wp-block-heading">What\'s included</h2><!-- /wp:heading -->' . $list( $s['includes'] )
-		. $section( 'How it works', 'Pick a free time online, get an instant confirmation email, and arrive five minutes early. Need to change? Reply to your confirmation.' )
+		. $section( 'How it works', 'Pick a free time online, see your confirmation on screen, and arrive five minutes early. Need to change? Use another fictional slot to try the flow again.' )
 		. $faq( $s['faq'] );
-	$id = wp_insert_post(
+	$id = bookwell_demo_upsert_post(
 		array(
 			'post_type'    => 'bookwell_service',
 			'post_status'  => 'publish',
@@ -82,13 +105,13 @@ $opt              = get_option( 'bookwell_settings' );
 $opt['hours'][7]  = array( '10:00', '14:00' );
 update_option( 'bookwell_settings', $opt );
 
-wp_insert_post(
+bookwell_demo_upsert_post(
 	array(
 		'post_type'    => 'page',
 		'post_status'  => 'publish',
 		'post_name'    => 'book',
 		'post_title'   => 'Book an appointment',
-		'post_content' => '<!-- wp:paragraph --><p>Pick a service, a day and a free time. You will get an email confirmation straight away. <em>Demo: everything runs in your browser and resets on reload. See bookings in <a href="/wp-admin/admin.php?page=bookwell">wp-admin → Bookwell</a>.</em></p><!-- /wp:paragraph --><!-- wp:shortcode -->[bookwell]<!-- /wp:shortcode -->',
+		'post_content' => '<!-- wp:paragraph --><p>Pick a service, a day and a free time. Your confirmation appears on screen. <em>Fictional demo: use made-up details. No email is sent. Bookings expire after 24 hours; administrator access is private.</em></p><!-- /wp:paragraph --><!-- wp:shortcode -->[bookwell]<!-- /wp:shortcode -->',
 	)
 );
 
@@ -96,7 +119,7 @@ foreach ( array(
 	array( 'about', 'About us', '<!-- wp:group {"align":"full","className":"bs-hero bs-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group alignfull bs-hero bs-page-hero" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"bs-eyebrow"} --><p class="bs-eyebrow">About us</p><!-- /wp:paragraph --><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Gentle dentistry, since 2014</h1><!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"large"} --><p class="has-muted-color has-text-color has-large-font-size">A small, friendly studio that makes looking after your teeth feel easy.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:pattern {"slug":"brightsmile/about-story"} /--><!-- wp:pattern {"slug":"brightsmile/team"} /--><!-- wp:pattern {"slug":"brightsmile/testimonials"} /--><!-- wp:pattern {"slug":"brightsmile/cta"} /-->' ),
 	array( 'contact', 'Contact', '<!-- wp:group {"align":"full","className":"bs-hero bs-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained","contentSize":"1180px"}} --><div class="wp-block-group alignfull bs-hero bs-page-hero" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--50)"><!-- wp:paragraph {"className":"bs-eyebrow"} --><p class="bs-eyebrow">Contact</p><!-- /wp:paragraph --><!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Come and say hello</h1><!-- /wp:heading --><!-- wp:paragraph {"textColor":"muted","fontSize":"large"} --><p class="has-muted-color has-text-color has-large-font-size">Call, email or book online. We usually reply within one working day.</p><!-- /wp:paragraph --></div><!-- /wp:group --><!-- wp:pattern {"slug":"brightsmile/contact"} /-->' ),
 ) as $page ) {
-	$id = wp_insert_post(
+	$id = bookwell_demo_upsert_post(
 		array(
 			'post_type'    => 'page',
 			'post_status'  => 'publish',
@@ -110,3 +133,4 @@ foreach ( array(
 
 update_option( 'permalink_structure', '/%postname%/' );
 flush_rewrite_rules();
+update_option( 'bookwell_demo_seed_version', 1, false );

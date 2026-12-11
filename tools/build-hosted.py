@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Build a deterministic wp-content-only release; never package WordPress core/config."""
+from pathlib import Path
+import hashlib,json,re,shutil,subprocess,os
+ROOT=Path(__file__).resolve().parents[1];out=ROOT/'dist';content=out/'wp-content'
+if out.exists():shutil.rmtree(out)
+for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
+mu=content/'mu-plugins';(mu/'bookwell-demo').mkdir(parents=True)
+shutil.copy2(ROOT/'hosted/bookwell-demo.php',mu/'bookwell-demo.php')
+shutil.copy2(ROOT/'site/demo-content.php',mu/'bookwell-demo/seed.php')
+html=(ROOT/'site/index.html').read_text();match=re.search(r'<!-- Personal site analytics:.*?<script>(.*?)</script>',html,re.S)
+if not match:raise SystemExit('Shared analytics script missing')
+tracking="<?php\ndefined( 'ABSPATH' ) || exit;\nif ( strtolower( explode( ':', $_SERVER['HTTP_HOST'] ?? '' )[0] ) !== 'booking.aladdinpop.com' ) { return; }\nif ( current_user_can( 'manage_options' ) ) { echo \"<script>try{localStorage.setItem('ap_int','1');}catch(e){}</script>\"; }\n?>\n<script>"+match[1]+"</script>\n"
+(mu/'bookwell-demo/tracking.php').write_text(tracking)
+revision=os.getenv('GITHUB_SHA') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+(mu/'bookwell-demo/release.json').write_text(json.dumps({'commit':revision,'runtime':'hosted-wordpress'})+'\n')
+manifest={str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(content.rglob('*')) if p.is_file()}
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+print(json.dumps({'files':len(manifest),'bytes':sum(p.stat().st_size for p in content.rglob('*') if p.is_file()),'artifact':'dist/wp-content'}))

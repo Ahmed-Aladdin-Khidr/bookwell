@@ -26,7 +26,7 @@
 .bookwell-step-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.05em; }
 .bookwell-step-title span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #2271b1; color: #fff; font-size: .8em; }
 .bookwell-days { display: flex; gap: 8px; overflow-x: auto; border: 0; padding: 2px 2px 6px; margin: 0; scroll-snap-type: x mandatory; }
-.bookwell .bookwell-day { flex: 0 0 64px; display: grid; justify-items: center; gap: 0; padding: 8px 4px; border: 1px solid #c3c4c7; border-radius: 10px; cursor: pointer; font-weight: 400; scroll-snap-align: start; }
+.bookwell .bookwell-day { position: relative; flex: 0 0 64px; display: grid; justify-items: center; gap: 0; padding: 8px 4px; border: 1px solid #c3c4c7; border-radius: 10px; cursor: pointer; font-weight: 400; scroll-snap-align: start; }
 .bookwell-day input { position: absolute; opacity: 0; pointer-events: none; }
 .bookwell-day strong { font-size: 1.3em; line-height: 1.2; }
 .bookwell-day .bw-dow, .bookwell-day .bw-mon { font-size: .75em; opacity: .75; }
