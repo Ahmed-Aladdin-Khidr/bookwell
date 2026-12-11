@@ -50,3 +50,7 @@ CI runs lint, WPCS and tests on PHP 8.1 and 8.3, then real WordPress/MySQL brows
 GPL-2.0-or-later
 
 Shared capabilities: the pinned Speed & Security Toolkit hardens the demo; the shared Aladdin contact component stores real enquiries through the existing Brevo-backed service. Demo bookings remain fictional and temporary, while their non-PII completion events are tracked separately from genuine enquiries.
+
+## Mobile app
+
+Flutter Android/iOS development and native CI live in [bookwell-app](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app). This repository remains the WordPress website and clinic API. See [the ownership and release contract](docs/MOBILE-APP.md).
