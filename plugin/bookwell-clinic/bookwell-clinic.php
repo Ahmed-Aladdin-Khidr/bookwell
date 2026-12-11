@@ -33,9 +33,11 @@ require_once __DIR__ . '/class-identity.php';
 require_once __DIR__ . '/class-store.php';
 require_once __DIR__ . '/class-auth.php';
 require_once __DIR__ . '/class-api.php';
+require_once __DIR__ . '/class-appointments.php';
 require_once __DIR__ . '/site.php';
 add_action( 'init', array( Store::class, 'install' ), 25 );
 add_action( 'rest_api_init', array( Api::class, 'routes' ) );
+add_action( 'rest_api_init', array( Appointments::class, 'routes' ) );
 add_filter(
 	'rest_post_dispatch',
 	static function ( $response, $server, $request ) {
