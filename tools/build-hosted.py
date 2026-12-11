@@ -15,5 +15,7 @@ tracking="<?php\ndefined( 'ABSPATH' ) || exit;\nif ( strtolower( explode( ':', $
 revision=os.getenv('GITHUB_SHA') or subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 (mu/'bookwell-demo/release.json').write_text(json.dumps({'commit':revision,'runtime':'hosted-wordpress'})+'\n')
 manifest={str(p.relative_to(out)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(content.rglob('*')) if p.is_file()}
+shutil.copy2(ROOT/'hosted/wordpress-rewrites.conf',out/'wordpress-rewrites.conf')
+manifest['wordpress-rewrites.conf']=hashlib.sha256((out/'wordpress-rewrites.conf').read_bytes()).hexdigest()
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 print(json.dumps({'files':len(manifest),'bytes':sum(p.stat().st_size for p in content.rglob('*') if p.is_file()),'artifact':'dist/wp-content'}))

@@ -2,7 +2,8 @@
 """Deploy only a hash-manifested wp-content release, stage first, bootstrap last."""
 import argparse,ftplib,hashlib,io,json,os,time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--artifact',default='dist');p.add_argument('--remote-root',required=True);p.add_argument('--backup',required=True);p.add_argument('--credentials');p.add_argument('--dry-run',action='store_true');a=p.parse_args()
+from rewrites import merge_wordpress_rules
+p=argparse.ArgumentParser();p.add_argument('--artifact',default='dist');p.add_argument('--remote-root',required=True);p.add_argument('--backup',required=True);p.add_argument('--credentials');p.add_argument('--dry-run',action='store_true');p.add_argument('--rewrites-only',action='store_true');a=p.parse_args()
 root='/'+a.remote_root.strip('/')
 if root!='/booking.aladdinpop.com/htdocs':raise SystemExit('Bookwell deploy refuses unrelated roots')
 artifact=Path(a.artifact);manifest=json.loads((artifact/'manifest.json').read_text());backup=Path(a.backup);backup.mkdir(parents=True,exist_ok=True)
@@ -16,10 +17,11 @@ if settings['user']!='if0_43621506':raise SystemExit('Unexpected personal hostin
 sha=lambda b:hashlib.sha256(b).hexdigest()
 for name,digest in manifest.items():
  rel=Path(name)
- if rel.is_absolute() or '..' in rel.parts or rel.parts[0]!='wp-content':raise SystemExit('Unsafe release path')
+ if rel.is_absolute() or '..' in rel.parts or (rel.parts[0]!='wp-content' and name!='wordpress-rewrites.conf'):raise SystemExit('Unsafe release path')
  if sha((artifact/name).read_bytes())!=digest:raise SystemExit('Release manifest mismatch')
 # Loader last so its dependencies are present before the first request can activate it.
-names=sorted(manifest,key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
+payload={name:(artifact/name).read_bytes() for name in manifest}
+names=sorted((n for n in manifest if n!='wordpress-rewrites.conf'),key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
 state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
 with ftplib.FTP(timeout=30) as ftp:
  ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)
@@ -37,6 +39,9 @@ with ftplib.FTP(timeout=30) as ftp:
    try:ftp.mkd(base)
    except ftplib.error_perm:
     ftp.cwd(base)
+ rules=merge_wordpress_rules(read(root+'/.htaccess'),payload.pop('wordpress-rewrites.conf').decode())
+ manifest.pop('wordpress-rewrites.conf');manifest['.htaccess']=sha(rules);payload['.htaccess']=rules
+ names=['.htaccess'] if a.rewrites_only else ['.htaccess']+names
  for name in names:
   old=read(root+'/'+name);state['files'][name]={'before':sha(old) if old is not None else None,'after':manifest[name]}
   if old is not None:
@@ -48,7 +53,7 @@ with ftplib.FTP(timeout=30) as ftp:
    if state['files'][name]['before']==manifest[name]:continue
    rel=Path(name);mkdirs(rel.parent)
    temporary=str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name))
-   ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO((artifact/name).read_bytes()))
+   ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO(payload[name]))
    if sha(read(root+'/'+temporary))!=manifest[name]:raise RuntimeError('Staged checksum mismatch')
    staged[name]=temporary
    if i%8==0:print(json.dumps({'status':'staging','files':i+1,'total':len(names)}),flush=True)
