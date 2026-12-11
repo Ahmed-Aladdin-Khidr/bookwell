@@ -25,3 +25,7 @@ Upload failures restore affected code files immediately. For a failed release af
 For the initial hosting cutover, preserve the old Cloudflare Pages target and change only booking's DNS record after origin SSL is installed and checks pass. Restore that exact saved record to return traffic to the previous demo. Never change parent nameservers, zone-wide SSL settings or other hosts. SSL issuance uses only _acme-challenge.booking.aladdinpop.com. Certificate renewal is a separate host maintenance obligation; the DNS challenge can be reused, but do not assume a Git code deployment renews it.
 
 Reusable personal control-panel, SSL and DNS commands are documented in the career repo tools/hosting/README.md. Keep account-specific configuration and receipts private. Stop at a login, human challenge or unexpected domain/root; do not bypass it.
+
+## Live checks
+
+Dispatch Live site checks after initial DNS cutover. Subsequent successful main CI/deploy runs trigger it when BOOKWELL_HOSTED_LIVE is true. It runs the same browser and Lighthouse budgets against public HTTPS and saves runner country/Cloudflare trace with the reports. A US runner trace evidences a US test, not every real visitor. Failed live checks require investigation and do not reverse database changes automatically.
