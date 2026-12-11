@@ -28,7 +28,7 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
+		if ( defined( 'BOOKWELL_MARKETING_ACTIVE' ) || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
 			return;
 		}
 		$title = wp_get_document_title();

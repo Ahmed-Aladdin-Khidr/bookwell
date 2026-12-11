@@ -6,6 +6,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+if ( defined( 'BOOKWELL_MARKETING_ACTIVE' ) ) {
+	return; }
 
 /**
  * Visible answers also used by the structured-data graph.

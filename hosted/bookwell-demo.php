@@ -91,5 +91,6 @@ add_action( 'wp_head', function () {
 	}
 }, 1 );
 add_action( 'wp_body_open', function () {
+	if ( get_option( 'bookwell_saas_enabled' ) && ! is_page( 'book' ) ) { return; }
 	echo '<div class="bookwell-demo-notice" style="padding:8px 16px;text-align:center;background:#eff8ff;color:#163b54;font:13px/1.5 system-ui">Fictional booking demo · No booking emails sent · Use made-up details · Demo bookings expire after 24 hours</div>';
 } );
