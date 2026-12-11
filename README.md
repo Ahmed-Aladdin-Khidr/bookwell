@@ -2,7 +2,7 @@
 
 A complete WordPress website for a (fictional) dental studio: a **custom block theme** and an **appointment booking plugin**, built from scratch.
 
-**Live demo:** https://booking.aladdinpop.com. Real WordPress running in your browser via WordPress Playground: browse the site, book a slot, then open wp-admin → Bookwell to see it. Resets on reload.
+**Live demo:** https://booking.aladdinpop.com. Server-hosted WordPress with a custom booking plugin and block theme. Explore the site and try a fictional booking; administrator access is private.
 
 | Home | Service page | Booking |
 |---|---|---|
@@ -12,7 +12,7 @@ A complete WordPress website for a (fictional) dental studio: a **custom block t
 |---|---|---|
 | ![Confirmation](docs/screenshots/confirmation.png) | ![Contact](docs/screenshots/contact.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-**Lighthouse (mobile, every page):** Performance 98–99 · Accessibility 100 · Best practices 100 · SEO 100.
+**Performance checks:** every PR tests real WordPress/MySQL, mobile pages, concurrent booking and Lighthouse. Mobile median budgets: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms across three runs on Home and Book. These are controlled CI measurements, separate from real visitor results.
 
 ## Theme: Bright Smile
 - Block theme (`theme.json` v3): palette, fluid type and spacing, self-hosted Plus Jakarta Sans (OFL)
@@ -41,10 +41,10 @@ vendor/bin/phpcs     # WordPress Coding Standards
 ./build.sh           # builds site/bookwell.zip for the demo
 ```
 
-CI runs lint, WPCS and tests on PHP 8.1 and 8.3 for every PR. `main` is protected; merges auto-deploy the demo (`site/`) to Cloudflare Pages.
+CI runs lint, WPCS and tests on PHP 8.1 and 8.3, then real WordPress/MySQL browser and Lighthouse checks. `main` is protected; production deployment waits for all checks and uploads only the built Bookwell files to the isolated InfinityFree directory. WordPress core, configuration, database and other sites are outside the release. Deployment stages and verifies checksums, activates the loader last, and retains rollback files as a private Actions artifact. See [hosted operations](docs/HOSTING.md).
 
-## How the demo works
-`site/blueprint.json` tells WordPress Playground to install the plugin and the Bright Smile theme from `booking.aladdinpop.com`, then runs `site/demo-content.php` (embedded at build time) to add services and pages. `site/index.html` embeds it.
+## Optional Playground development demo
+`site/blueprint.json` tells WordPress Playground to install the plugin and the Bright Smile theme from `booking.aladdinpop.com`, then runs `site/demo-content.php` (embedded at build time) to add services and pages. `site/index.html` embeds it for optional local/demo use; this bootstrap is not the production hosting model.
 
 ## License
 GPL-2.0-or-later

@@ -1,0 +1,14 @@
+{
+  "devDependencies": {
+    "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.66.0"
+  },
+  "name": "bookwell-hosted-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "playwright test",
+    "test:performance": "lhci autorun"
+  }
+}

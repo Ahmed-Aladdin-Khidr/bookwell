@@ -1,0 +1,46 @@
+name: Live site checks
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: bookwell-live-checks
+  cancel-in-progress: false
+jobs:
+  live:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && vars.BOOKWELL_HOSTED_LIVE == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BOOKWELL_BASE_URL: https://booking.aladdinpop.com
+      BOOKWELL_PERFORMANCE_BASE: https://booking.aladdinpop.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Record runner region and public HTTPS route
+        run: |
+          mkdir -p live-evidence
+          curl --fail --silent --show-error https://www.cloudflare.com/cdn-cgi/trace > live-evidence/runner-trace.txt
+          curl --fail --silent --show-error -I https://booking.aladdinpop.com/ > live-evidence/response-headers.txt
+      - name: Public mobile pages and fictional booking flows
+        run: npm run test:e2e
+      - name: Public mobile Lighthouse budgets
+        run: npm run test:performance
+      - name: Preserve live performance and browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-site-reports
+          include-hidden-files: true
+          path: |
+            live-evidence/
+            playwright-report/
+            test-results/
+            .lighthouseci/

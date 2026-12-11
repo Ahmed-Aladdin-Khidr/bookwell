@@ -108,6 +108,7 @@ final class Shortcode {
 		ob_start();
 		?>
 		<form class="bookwell" novalidate
+			data-demo="<?php echo defined( 'BOOKWELL_HOSTED_DEMO' ) && BOOKWELL_HOSTED_DEMO ? '1' : '0'; ?>"
 			data-api="<?php echo esc_url( rest_url( Rest::NS ) ); ?>"
 			data-nonce="<?php echo esc_attr( wp_create_nonce( 'wp_rest' ) ); ?>"
 			data-today="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>"

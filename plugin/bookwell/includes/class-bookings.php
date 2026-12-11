@@ -115,10 +115,12 @@ final class Bookings {
 
 		// Serialise concurrent bookings for the same day so two people cannot take one slot.
 		// SQLite (e.g. WordPress Playground) has no GET_LOCK and already serialises writes.
-		$lock = self::uses_mysql() ? 'bookwell_' . $data['date'] : '';
+		$lock = self::uses_mysql() ? 'bookwell_' . md5( self::table() . $data['date'] ) : '';
 		if ( $lock ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) );
+			if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 5)', $lock ) ) ) {
+				return new \WP_Error( 'bookwell_busy', __( 'Booking is busy. Please try again.', 'bookwell' ), array( 'status' => 503 ) );
+			}
 		}
 		try {
 			$slots = self::slots( $service['id'], $data['date'] );
@@ -131,7 +133,7 @@ final class Bookings {
 			$start = $data['date'] . ' ' . $data['time'] . ':00';
 			$end   = gmdate( 'Y-m-d H:i:s', strtotime( $start ) + $service['duration'] * 60 );
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->insert(
+			$saved = $wpdb->insert(
 				self::table(),
 				array(
 					'service_id' => $service['id'],
@@ -145,6 +147,9 @@ final class Bookings {
 					'created_at' => current_time( 'mysql' ),
 				)
 			);
+			if ( false === $saved ) {
+				return new \WP_Error( 'bookwell_storage', __( 'Could not save your booking. Please try again.', 'bookwell' ), array( 'status' => 503 ) );
+			}
 			$id = (int) $wpdb->insert_id;
 		} finally {
 			if ( $lock ) {

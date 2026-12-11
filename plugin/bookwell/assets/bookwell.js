@@ -98,7 +98,7 @@
 			panel.innerHTML = `
 				<div class="bookwell-done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
 				<h2>You're booked!</h2>
-				<p>We've sent a confirmation to <strong>${ esc( form.elements.email.value ) }</strong>.</p>
+				<p>${ cfg.demo === '1' ? 'Demo booking confirmed on screen. No email was sent; your contact details were not saved.' : `We've sent a confirmation to <strong>${ esc( form.elements.email.value ) }</strong>.` }</p>
 				<dl>
 					<div><dt>Service</dt><dd>${ esc( b.service ) }</dd></div>
 					<div><dt>When</dt><dd>${ esc( b.when ) }</dd></div>
