@@ -325,6 +325,11 @@ final class Api {
 			$appointments = Store::table( 'appointments' );
 			$signals      = Store::table( 'signals' );
 			$wpdb->query( 'START TRANSACTION' );
+			$clinic_table = Store::table( 'clinics' );
+			if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$clinic_table} WHERE id=%d FOR UPDATE", $clinic ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::error( 'clinic_not_found', 404 );
+			}
 			$wpdb->query( $wpdb->prepare( "DELETE s FROM {$signals} s JOIN {$appointments} a ON a.id=s.appointment_id WHERE a.clinic_id=%d", $clinic ) );
 			foreach ( array( 'appointments', 'events', 'invites', 'members' ) as $table ) {
 				$wpdb->delete( Store::table( $table ), array( 'clinic_id' => $clinic ), array( '%d' ) ); }
@@ -333,9 +338,19 @@ final class Api {
 			return array( 'deleted' => true );
 		}
 		$timezone = $data['timezone'] ?? '';
-		if ( ! in_array( $timezone, \DateTimeZone::listIdentifiers(), true ) ) {
+		$name     = sanitize_text_field( $data['name'] ?? '' );
+		if ( '' === trim( $name ) || mb_strlen( $name ) > 100 || ! in_array( $timezone, \DateTimeZone::listIdentifiers(), true ) ) {
 			return self::error( 'invalid_timezone' ); }
-		$wpdb->update( Store::table( 'clinics' ), array( 'timezone' => $timezone ), array( 'id' => $clinic ), array( '%s' ), array( '%d' ) );
+		$wpdb->update(
+			Store::table( 'clinics' ),
+			array(
+				'name'     => $name,
+				'timezone' => $timezone,
+			),
+			array( 'id' => $clinic ),
+			array( '%s', '%s' ),
+			array( '%d' )
+		);
 		return array( 'saved' => true );
 	}
 	/** Staff roles can only be issued by a workspace owner, bound to an email and expiry.
