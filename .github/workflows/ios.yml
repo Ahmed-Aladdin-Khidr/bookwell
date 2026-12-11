@@ -1,0 +1,30 @@
+name: iOS app
+on:
+  pull_request:
+    paths: ['apps/bookwell/**', '.github/workflows/ios.yml']
+  push:
+    branches: [main]
+    paths: ['apps/bookwell/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Flutter SDK
+        run: |
+          git clone --depth 1 --branch 3.44.5 https://github.com/flutter/flutter.git "$RUNNER_TEMP/bookwell-flutter"
+          echo "$RUNNER_TEMP/bookwell-flutter/bin" >> "$GITHUB_PATH"
+      - name: Resolve locked dependencies
+        working-directory: apps/bookwell
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze and test
+        working-directory: apps/bookwell
+        run: |
+          flutter analyze
+          flutter test
+      - name: Build simulator app without paid signing
+        working-directory: apps/bookwell
+        run: flutter build ios --simulator --debug
