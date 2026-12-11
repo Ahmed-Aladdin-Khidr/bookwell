@@ -29,7 +29,10 @@ final class Workflow {
 		}
 		$rules = array(
 			'patient'      => array(
-				'scheduled' => array( 'cancelled', 'clinic' === $mode ? 'arrival_requested' : 'waiting_room' ),
+				'requested'         => array( 'cancelled' ),
+				'arrival_requested' => array( 'cancelled' ),
+				'waiting_room'      => array( 'cancelled' ),
+				'scheduled'         => array( 'cancelled', 'clinic' === $mode ? 'arrival_requested' : 'waiting_room' ),
 			),
 			'receptionist' => array(
 				'scheduled'         => array( 'cancelled', 'clinic' === $mode ? 'checked_in' : 'waiting_room' ),
@@ -38,6 +41,7 @@ final class Workflow {
 				'waiting_room'      => array( 'cancelled' ),
 			),
 			'dentist'      => array(
+				'requested'         => 'video' === $mode ? array( 'in_consultation', 'cancelled' ) : array(),
 				'scheduled'         => array( 'cancelled' ),
 				'arrival_requested' => array( 'cancelled' ),
 				'checked_in'        => 'clinic' === $mode ? array( 'in_consultation', 'cancelled' ) : array(),
