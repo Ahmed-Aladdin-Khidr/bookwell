@@ -37,20 +37,14 @@ jobs:
         run: ./build.sh
   hosted:
     name: Hosted WordPress checks
-    runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: local-ci-only
-          MYSQL_DATABASE: bookwell
-        ports: ['3306:3306']
-        options: >-
-          --health-cmd="mysqladmin ping -plocal-ci-only"
-          --health-interval=10s --health-timeout=5s --health-retries=10
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: { submodules: recursive }
+      - name: Start isolated MySQL on the runner
+        run: |
+          sudo systemctl start mysql.service
+          mysql -h127.0.0.1 -uroot -proot -e "CREATE DATABASE bookwell; CREATE USER 'bookwell'@'%' IDENTIFIED BY 'local-ci-only'; GRANT ALL PRIVILEGES ON bookwell.* TO 'bookwell'@'%';"
       - uses: shivammathur/setup-php@v2
         with: { php-version: '8.3', extensions: mysqli, tools: wp-cli }
       - uses: actions/setup-node@v4
@@ -62,7 +56,7 @@ jobs:
           WP_CLI_ALLOW_ROOT: '1'
         run: |
           wp core download --path=/tmp/bookwell-wp
-          wp config create --path=/tmp/bookwell-wp --dbname=bookwell --dbuser=root --dbpass=local-ci-only --dbhost=127.0.0.1
+          wp config create --path=/tmp/bookwell-wp --dbname=bookwell --dbuser=bookwell --dbpass=local-ci-only --dbhost=127.0.0.1
           wp config set BOOKWELL_LOCAL_DEMO true --raw --path=/tmp/bookwell-wp
           wp core install --path=/tmp/bookwell-wp --url=http://127.0.0.1:9430 --title='Bookwell CI' --admin_user=ci --admin_password=local-ci-fixture-only --admin_email=ci@example.com --skip-email
           wp option update siteurl http://127.0.0.1:9430 --path=/tmp/bookwell-wp

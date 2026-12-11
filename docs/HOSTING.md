@@ -45,3 +45,5 @@ Aladdin Site Tools adapts the shared nonmodal contact dock to WordPress. Mobile 
 Analytics events: demo_booking_completed means a successful fictional booking (demo=true, service_id, source only). generate_lead means a confirmed real project enquiry. Names, emails, phones, message text and booking notes are excluded from those events. Opt-out suppresses analytics even when a booking or enquiry succeeds.
 
 Every PR and main release now runs three mobile and three desktop Lighthouse runs on both Home and Book, saving separate report folders. This is a standing mobile-first requirement because Ahmed reports 60%+ mobile traffic; desktop performance is independently checked. Real public regional audits remain separate and must not be claimed passed when Cloudflare challenges the test browser.
+
+CI uses the documented MySQL 8 service already included in the Ubuntu 24.04 runner, with an isolated bookwell database/user. This keeps real SQL/concurrency coverage without depending on Docker Hub availability during each run. Generated shared-asset folders are explicitly created, so a clean Git checkout does not rely on untracked empty local directories.
