@@ -52,10 +52,10 @@ with ftplib.FTP(timeout=30) as ftp:
   for i,name in enumerate(names):
    if state['files'][name]['before']==manifest[name]:continue
    rel=Path(name);mkdirs(rel.parent)
-   temporary=str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name))
+   temporary=('bookwell-rewrites-'+str(time.time_ns())+'.tmp') if name=='.htaccess' else str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name))
+   staged[name]=temporary
    ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO(payload[name]))
    if sha(read(root+'/'+temporary))!=manifest[name]:raise RuntimeError('Staged checksum mismatch')
-   staged[name]=temporary
    if i%8==0:print(json.dumps({'status':'staging','files':i+1,'total':len(names)}),flush=True)
   for name,temp in staged.items():
    current=read(root+'/'+name)
