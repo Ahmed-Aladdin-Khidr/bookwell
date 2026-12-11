@@ -78,10 +78,14 @@ with ftplib.FTP(timeout=30) as ftp:
   for i,name in enumerate(names):
    if state['files'][name]['before']==manifest[name]:continue
    rel=Path(name);mkdirs(rel.parent)
-   temporary=('bookwell-rewrites-'+str(time.time_ns())+'.tmp') if name=='.htaccess' else str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name))
+   # This host recompresses image-extension uploads. Neutral staging preserves
+   # the reviewed bytes; the final rename and readback are still hash verified.
+   temporary=('bookwell-rewrites-'+str(time.time_ns())+'.tmp') if name=='.htaccess' else str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name+'.tmp'))
    staged[name]=temporary
    ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO(payload[name]))
-   if sha(read(root+'/'+temporary))!=manifest[name]:raise RuntimeError('Staged checksum mismatch')
+   staged_bytes=read(root+'/'+temporary)
+   if staged_bytes is None or sha(staged_bytes)!=manifest[name]:
+    raise RuntimeError(f'Staged checksum mismatch: {name}; expected {len(payload[name])} bytes, received {len(staged_bytes) if staged_bytes is not None else "missing"}')
    if i%8==0:print(json.dumps({'status':'staging','files':i+1,'total':len(names)}),flush=True)
   for name,temp in staged.items():
    current=read(root+'/'+name)
