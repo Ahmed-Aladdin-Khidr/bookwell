@@ -98,6 +98,7 @@ final class Store {
 		$clinics      = self::table( 'clinics' );
 		$events       = self::table( 'events' );
 		$invites      = self::table( 'invites' );
+		$wpdb->query( $wpdb->prepare( "UPDATE {$appointments} SET status='cancelled',version=version+1 WHERE status='requested' AND created_at<%d", time() - 900 ) );
 		$wpdb->query( $wpdb->prepare( "DELETE FROM {$signals} WHERE created_at<%d", time() - 1200 ) );
 		$wpdb->query( $wpdb->prepare( "DELETE a FROM {$appointments} a JOIN {$clinics} c ON c.id=a.clinic_id WHERE c.sample=1 AND a.created_at<%d", time() - DAY_IN_SECONDS ) );
 		$wpdb->query( "DELETE e FROM {$events} e LEFT JOIN {$appointments} a ON a.id=e.appointment_id WHERE a.id IS NULL" );
