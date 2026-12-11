@@ -91,5 +91,5 @@ add_action( 'wp_head', function () {
 	}
 }, 1 );
 add_action( 'wp_body_open', function () {
-	echo '<div class="bookwell-demo-notice" style="padding:8px 16px;text-align:center;background:#eff8ff;color:#163b54;font:13px/1.5 system-ui">Fictional portfolio demo · No emails sent · Use made-up details · Bookings expire after 24 hours</div>';
+	echo '<div class="bookwell-demo-notice" style="padding:8px 16px;text-align:center;background:#eff8ff;color:#163b54;font:13px/1.5 system-ui">Fictional booking demo · No booking emails sent · Use made-up details · Demo bookings expire after 24 hours</div>';
 } );

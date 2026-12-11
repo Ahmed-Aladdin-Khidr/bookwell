@@ -10,7 +10,7 @@ export async function verifyPages(page,base){
   if(path==='/') { assert.equal(await page.locator('.bookwell-services').evaluate(e=>getComputedStyle(e).display),'grid','Service grid styles missing'); }
   results.push({path,status:r.status(),title:await page.title(),timing:await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {ttfb:n.responseStart,domContentLoaded:n.domContentLoadedEventEnd,load:n.loadEventEnd}})});
  }
- assert.match(await page.locator('body').innerText(),/No emails sent/);
+ assert.match(await page.locator('body').innerText(),/No (?:booking )?emails sent/);
  // Local previews deliberately do not load the public-host-restricted analytics.
  if(new URL(base).hostname==='booking.aladdinpop.com')assert.equal(await page.evaluate(()=>window.apTrackingDisabled),true);
  return results;
