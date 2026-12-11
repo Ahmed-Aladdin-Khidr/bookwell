@@ -8,6 +8,7 @@ for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
 shutil.copytree(ROOT/'vendor-plugins/wp-speed-security/plugin/speed-security-toolkit',content/'plugins/speed-security-toolkit')
 ui=ROOT/'vendor-plugins/aladdin-ui/v1';shared=content/'plugins/aladdin-site-tools/assets'
+shared.mkdir(parents=True,exist_ok=True)
 shutil.copy2(ROOT/'vendor-plugins/aladdin-ui/LICENSE',shared/'LICENSE.aladdin-ui')
 for name in ['tokens.css','contact-dock.css','contact-dock.js','lamp-shield.svg']:shutil.copy2(ui/name,shared/name)
 shutil.copytree(ui/'fonts',shared/'fonts')
