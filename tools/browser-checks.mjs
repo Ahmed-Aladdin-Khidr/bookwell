@@ -10,7 +10,7 @@ export async function verifyPages(page,base){
   if(path==='/') { assert.equal(await page.locator('.bookwell-services').evaluate(e=>getComputedStyle(e).display),'grid','Service grid styles missing'); }
   results.push({path,status:r.status(),title:await page.title(),timing:await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return {ttfb:n.responseStart,domContentLoaded:n.domContentLoadedEventEnd,load:n.loadEventEnd}})});
  }
- assert.match(await page.locator('body').innerText(),/No emails sent/);
+ assert.match(await page.locator('body').innerText(),/No (?:booking )?emails sent/);
  // Local previews deliberately do not load the public-host-restricted analytics.
  if(new URL(base).hostname==='booking.aladdinpop.com')assert.equal(await page.evaluate(()=>window.apTrackingDisabled),true);
  return results;
@@ -37,11 +37,20 @@ export async function verifyBooking(page,base){
  return {outcomes,withoutNonce:without.status(),date:chosen.date};
 }
 
+
+export async function chooseOpenSlot(page){
+ const days=page.locator('.bookwell-day');
+ for(let n=1;n<await days.count();n++){
+  const [response]=await Promise.all([page.waitForResponse(r=>r.url().includes('/bookwell/v1/slots?')&&r.request().method()==='GET'),days.nth(n).click()]);
+  const data=await response.json();
+  if(data.slots?.length){await page.locator('.bookwell-slot').first().waitFor({timeout:10000});await page.locator('.bookwell-slot').first().click();return;}
+ }
+ throw Error('No available fictional slot in the visible day picker');
+}
+
 export async function verifyBookingUI(page,base){
  await page.goto(base+'/book/?ap_notrack=1',{waitUntil:'load',timeout:25000});
- await page.locator('.bookwell-day').nth(1).click();
- await page.locator('.bookwell-slot').first().waitFor({timeout:10000});
- await page.locator('.bookwell-slot').first().click();
+ await chooseOpenSlot(page);
  await page.locator('.bookwell [name=name]').fill('Fictional visitor');
  await page.locator('.bookwell [name=email]').fill('fictional@example.com');
  await page.getByRole('button',{name:'Confirm booking',exact:true}).click();

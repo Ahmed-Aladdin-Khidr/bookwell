@@ -132,3 +132,6 @@ footer .bookwell-hours-status.is-closed { color: #F3B4A8; }
 .bs-page-hero + * , .bs-landing-gap { margin-top: 0; }
 
 .bookwell-service-title { margin: 0; font-size: var(--wp--preset--font-size--large); }
+.bs-demo-answers{max-width:1180px;margin:0 auto;padding:48px 24px}.bs-demo-answers details{border-bottom:1px solid var(--wp--preset--color--line);padding:14px 0}.bs-demo-answers summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.bs-demo-answers p{max-width:76ch;margin:4px 0 16px}
+
+.bs-demo-answers summary::after{content:"+";margin-left:auto;padding-left:12px}.bs-demo-answers details[open] summary::after{content:"−"}

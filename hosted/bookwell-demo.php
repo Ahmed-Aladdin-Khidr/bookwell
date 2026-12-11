@@ -10,14 +10,20 @@ if ( 'booking.aladdinpop.com' !== $bookwell_host && ! ( defined( 'BOOKWELL_LOCAL
 	return;
 }
 define( 'BOOKWELL_HOSTED_DEMO', true );
-// A demo must never deliver messages to visitor-supplied email addresses.
-add_filter( 'pre_wp_mail', '__return_true', PHP_INT_MAX );
+// Bookwell suppresses only its fictional booking emails; real enquiries use the shared Brevo service.
 add_action( 'plugins_loaded', function () {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	if ( ! class_exists( '\Bookwell\Plugin' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 		$result = activate_plugin( 'bookwell/bookwell.php' );
 		if ( is_wp_error( $result ) ) {
 			wp_die( 'Bookwell deployment is incomplete.', 'Deployment unavailable', array( 'response' => 503 ) );
+		}
+	}
+	foreach ( array( 'speed-security-toolkit/speed-security-toolkit.php', 'aladdin-site-tools/aladdin-site-tools.php' ) as $plugin ) {
+		if ( ! is_plugin_active( $plugin ) ) {
+			$result = activate_plugin( $plugin );
+			if ( is_wp_error( $result ) ) { wp_die( 'A shared plugin could not be activated.', 'Deployment unavailable', array( 'response' => 503 ) ); }
 		}
 	}
 }, 1 );
@@ -85,5 +91,5 @@ add_action( 'wp_head', function () {
 	}
 }, 1 );
 add_action( 'wp_body_open', function () {
-	echo '<div class="bookwell-demo-notice" style="padding:8px 16px;text-align:center;background:#eff8ff;color:#163b54;font:13px/1.5 system-ui">Fictional portfolio demo · No emails sent · Use made-up details · Bookings expire after 24 hours</div>';
+	echo '<div class="bookwell-demo-notice" style="padding:8px 16px;text-align:center;background:#eff8ff;color:#163b54;font:13px/1.5 system-ui">Fictional booking demo · No booking emails sent · Use made-up details · Demo bookings expire after 24 hours</div>';
 } );

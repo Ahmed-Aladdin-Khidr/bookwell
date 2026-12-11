@@ -12,7 +12,7 @@ A complete WordPress website for a (fictional) dental studio: a **custom block t
 |---|---|---|
 | ![Confirmation](docs/screenshots/confirmation.png) | ![Contact](docs/screenshots/contact.png) | ![Mobile](docs/screenshots/mobile.png) |
 
-**Performance checks:** every PR tests real WordPress/MySQL, mobile pages, concurrent booking and Lighthouse. Mobile median budgets: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms across three runs on Home and Book. These are controlled CI measurements, separate from real visitor results.
+**Performance checks:** every PR tests real WordPress/MySQL, mobile/desktop layouts, concurrent booking, real enquiry UI and Lighthouse. Separate mobile and desktop median budgets: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms across three runs on Home and Book. These are controlled CI measurements, separate from real visitor results.
 
 ## Theme: Bright Smile
 - Block theme (`theme.json` v3): palette, fluid type and spacing, self-hosted Plus Jakarta Sans (OFL)
@@ -48,3 +48,5 @@ CI runs lint, WPCS and tests on PHP 8.1 and 8.3, then real WordPress/MySQL brows
 
 ## License
 GPL-2.0-or-later
+
+Shared capabilities: the pinned Speed & Security Toolkit hardens the demo; the shared Aladdin contact component stores real enquiries through the existing Brevo-backed service. Demo bookings remain fictional and temporary, while their non-PII completion events are tracked separately from genuine enquiries.

@@ -21,7 +21,8 @@ for name,digest in manifest.items():
  if sha((artifact/name).read_bytes())!=digest:raise SystemExit('Release manifest mismatch')
 # Loader last so its dependencies are present before the first request can activate it.
 payload={name:(artifact/name).read_bytes() for name in manifest}
-names=sorted((n for n in manifest if n not in ['wordpress-rewrites.conf','cache-policy.json']),key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
+entrypoints={'wp-content/plugins/bookwell/bookwell.php','wp-content/plugins/aladdin-site-tools/aladdin-site-tools.php','wp-content/plugins/speed-security-toolkit/speed-security-toolkit.php','wp-content/themes/brightsmile/functions.php'}
+names=sorted((n for n in manifest if n not in ['wordpress-rewrites.conf','cache-policy.json']),key=lambda n:(2 if n=='wp-content/mu-plugins/bookwell-demo.php' else 1 if n in entrypoints else 0,n))
 state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
 with ftplib.FTP(timeout=30) as ftp:
  ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)

@@ -138,6 +138,9 @@ final class Shortcode {
 					<label><?php esc_html_e( 'Phone (optional)', 'bookwell' ); ?> <input type="tel" name="phone" autocomplete="tel"></label>
 				</div>
 				<label><?php esc_html_e( 'Notes (optional)', 'bookwell' ); ?> <textarea name="notes" rows="3"></textarea></label>
+				<?php if ( defined( 'BOOKWELL_HOSTED_DEMO' ) && BOOKWELL_HOSTED_DEMO ) : ?>
+				<label class="bookwell-project-optin"><input type="checkbox" name="contact_ahmed" value="1"> I’d like Ahmed to contact me about a project. Keep my name and email as a real enquiry, separate from this fictional booking.</label>
+				<?php endif; ?>
 			</div>
 			<button type="submit"><?php esc_html_e( 'Confirm booking', 'bookwell' ); ?></button>
 			<p class="bookwell-msg" role="status"></p>
