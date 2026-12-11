@@ -5,3 +5,6 @@
 	path = vendor-plugins/aladdin-ui
 	url = https://github.com/Ahmed-Aladdin-Khidr/aladdin-ui.git
 	branch = main
+[submodule "vendor-plugins/php-jwt"]
+	path = vendor-plugins/php-jwt
+	url = https://github.com/googleapis/php-jwt.git

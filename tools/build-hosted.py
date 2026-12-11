@@ -6,6 +6,10 @@ ROOT=Path(__file__).resolve().parents[1];out=ROOT/'dist';content=out/'wp-content
 if out.exists():shutil.rmtree(out)
 for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
+shutil.copytree(ROOT/'plugin/bookwell-clinic',content/'plugins/bookwell-clinic')
+jwt=content/'plugins/bookwell-clinic/vendor/php-jwt'
+shutil.copytree(ROOT/'vendor-plugins/php-jwt/src',jwt)
+shutil.copy2(ROOT/'vendor-plugins/php-jwt/LICENSE',jwt/'LICENSE')
 shutil.copytree(ROOT/'vendor-plugins/wp-speed-security/plugin/speed-security-toolkit',content/'plugins/speed-security-toolkit')
 ui=ROOT/'vendor-plugins/aladdin-ui/v1';shared=content/'plugins/aladdin-site-tools/assets'
 shared.mkdir(parents=True,exist_ok=True)

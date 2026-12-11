@@ -11,3 +11,5 @@ Fictional booking records contain only synthetic contact values, send no booking
 Shared contact controls are nonmodal and must not cover other forms. Keep existing form success independent from contact-delivery success. SEO/structured data describes a software demo and its real author; do not promote fictional clinic reviews or locations to real-business schema.
 
 Record measured before/after evidence for security/performance stories. A blocked external crawler/browser check is blocked, not passed; never bypass human challenges or weaken zone-wide security shared with other sites. New posts stay drafts until Ahmed approves.
+
+Every Bookwell SaaS feature must have a separate PR with focused tests, declared dependencies and verification evidence (Ahmed, 11 Dec 2026). Launch post stays held until all promised free web/Android/iOS routes and features are released and verified. All releases remain mobile-first and theme-consistent.
