@@ -81,6 +81,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hosted-check-reports
+          include-hidden-files: true
           path: |
             playwright-report/
             test-results/
