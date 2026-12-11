@@ -60,8 +60,8 @@ final class Identity {
 		if ( $claims->exp <= $now || $claims->iat > $now || $claims->auth_time > $now || ! is_string( $claims->sub ?? null ) || '' === $claims->sub || strlen( $claims->sub ) > 128 ) {
 			throw new \UnexpectedValueException( 'Invalid identity claims.' );
 		}
-		if ( true !== ( $claims->email_verified ?? false ) || 'google.com' !== ( $claims->firebase->sign_in_provider ?? null ) || ! is_string( $claims->email ?? null ) || ! filter_var( $claims->email, FILTER_VALIDATE_EMAIL ) ) {
-			throw new \UnexpectedValueException( 'Verified Google email required.' );
+		if ( true !== ( $claims->email_verified ?? false ) || ! in_array( $claims->firebase->sign_in_provider ?? null, array( 'google.com', 'password' ), true ) || ! is_string( $claims->email ?? null ) || ! filter_var( $claims->email, FILTER_VALIDATE_EMAIL ) ) {
+			throw new \UnexpectedValueException( 'Verified account email required.' );
 		}
 		return array(
 			'uid'   => $claims->sub,
