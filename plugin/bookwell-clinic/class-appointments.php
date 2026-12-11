@@ -55,7 +55,7 @@ final class Appointments {
 		if ( ! $member || 'dentist' !== $member['role'] ) {
 			return Api::error( 'invalid_dentist' ); }
 		$table = Store::table( 'appointments' );
-		return array( 'occupied' => $wpdb->get_results( $wpdb->prepare( "SELECT starts_at,ends_at FROM {$table} WHERE clinic_id=%d AND dentist_id=%d AND ends_at>%d AND starts_at<%d AND status NOT IN ('cancelled','completed') ORDER BY starts_at LIMIT 1000", Api::id( $r ), $dentist, time(), time() + 90 * DAY_IN_SECONDS ), ARRAY_A ) );
+		return array( 'occupied' => $wpdb->get_results( $wpdb->prepare( "SELECT starts_at,ends_at FROM {$table} WHERE clinic_id=%d AND dentist_id=%d AND ends_at>%d AND starts_at<%d AND status NOT IN ('cancelled','completed','requested') ORDER BY starts_at LIMIT 1000", Api::id( $r ), $dentist, time(), time() + 90 * DAY_IN_SECONDS ), ARRAY_A ) );
 	}
 	/** Book under a tenant row lock, with a persistent retry key and collision check.
 	 *
@@ -95,11 +95,11 @@ final class Appointments {
 				'replayed' => true,
 			);
 		}
-		$overlap = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE clinic_id=%d AND (dentist_id=%d OR patient_id=%d) AND starts_at<%d AND ends_at>%d AND status NOT IN ('cancelled','completed') LIMIT 1", $clinic, $dentist, $user, $end, $start ) );
+		$overlap = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE clinic_id=%d AND (dentist_id=%d OR patient_id=%d) AND starts_at<%d AND ends_at>%d AND status NOT IN ('cancelled','completed','requested') LIMIT 1", $clinic, $dentist, $user, $end, $start ) );
 		if ( $overlap ) {
 			$wpdb->query( 'ROLLBACK' );
 			return Api::error( 'slot_unavailable', 409 ); }
-		$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE clinic_id=%d AND patient_id=%d AND starts_at>%d AND status NOT IN ('cancelled','completed')", $clinic, $user, time() ) );
+		$count = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE clinic_id=%d AND patient_id=%d AND starts_at>%d AND status NOT IN ('cancelled','completed','requested')", $clinic, $user, time() ) );
 		if ( $count >= 10 ) {
 			$wpdb->query( 'ROLLBACK' );
 			return Api::error( 'booking_limit', 429 ); }
@@ -159,26 +159,51 @@ final class Appointments {
 			return Api::error( 'outside_arrival_window', 409 ); }
 		$epoch = 'in_consultation' === $next && 'video' === $appointment['mode'] ? bin2hex( random_bytes( 20 ) ) : '';
 		global $wpdb;
-		$table   = Store::table( 'appointments' );
+		$table  = Store::table( 'appointments' );
+		$locked = 'in_consultation' === $next;
+		if ( $locked ) {
+			$wpdb->query( 'START TRANSACTION' );
+			$users   = Store::table( 'users' );
+			$clinics = Store::table( 'clinics' );
+			$wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$users} WHERE id=%d FOR UPDATE", $appointment['dentist_id'] ) );
+			if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$clinics} WHERE id=%d FOR UPDATE", Api::id( $r ) ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return Api::error( 'clinic_not_found', 404 );
+			}
+			if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE dentist_id=%d AND status='in_consultation' AND id<>%d LIMIT 1", $appointment['dentist_id'], $appointment['id'] ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return Api::error( 'dentist_busy', 409 );
+			}
+			if ( 'requested' === $appointment['status'] && ( time() > (int) $appointment['created_at'] + 900 || $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE dentist_id=%d AND id<>%d AND starts_at<%d AND ends_at>%d AND status NOT IN ('requested','completed','cancelled') LIMIT 1", $appointment['dentist_id'], $appointment['id'], time() + 1800, time() ) ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return Api::error( 'request_unavailable', 409 );
+			}
+		}
 		$changed = $wpdb->update(
 			$table,
 			array(
 				'status'     => $next,
 				'version'    => $version + 1,
 				'call_epoch' => $epoch,
+				'starts_at'  => 'requested' === $appointment['status'] && $locked ? time() : (int) $appointment['starts_at'],
+				'ends_at'    => 'requested' === $appointment['status'] && $locked ? time() + 1800 : (int) $appointment['ends_at'],
 			),
 			array(
 				'id'        => (int) $appointment['id'],
 				'clinic_id' => Api::id( $r ),
 				'version'   => $version,
 			),
-			array( '%s', '%d', '%s' ),
+			array( '%s', '%d', '%s', '%d', '%d' ),
 			array( '%d', '%d', '%d' )
 		);
 		if ( 1 !== $changed ) {
+			if ( $locked ) {
+				$wpdb->query( 'ROLLBACK' ); }
 			return Api::error( 'state_changed', 409 ); }
 		$wpdb->delete( Store::table( 'signals' ), array( 'appointment_id' => $appointment['id'] ), array( '%d' ) );
 		Store::event( $appointment, $next, $user );
+		if ( $locked ) {
+			$wpdb->query( 'COMMIT' ); }
 		return array(
 			'status'  => $next,
 			'version' => $version + 1,

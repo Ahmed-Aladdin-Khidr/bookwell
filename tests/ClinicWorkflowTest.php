@@ -5,6 +5,16 @@ use PHPUnit\Framework\TestCase;
 require_once __DIR__ . '/../plugin/bookwell-clinic/class-workflow.php';
 
 final class ClinicWorkflowTest extends TestCase {
+	public function test_on_demand_admission_requires_dentist_and_video_mode(): void {
+		self::assertTrue( Workflow::allows( 'dentist', 'requested', 'in_consultation', 'video' ) );
+		self::assertFalse( Workflow::allows( 'dentist', 'requested', 'in_consultation', 'clinic' ) );
+		foreach ( array( 'patient', 'receptionist' ) as $role ) {
+			self::assertFalse( Workflow::allows( $role, 'requested', 'in_consultation', 'video' ) );
+		}
+		self::assertTrue( Workflow::allows( 'patient', 'requested', 'cancelled', 'video' ) );
+		self::assertFalse( Workflow::reserves_slot( 'requested' ) );
+	}
+
 	public function test_patient_cannot_confirm_own_arrival_or_start_a_call(): void {
 		self::assertTrue( Workflow::allows( 'patient', 'scheduled', 'arrival_requested', 'clinic' ) );
 		self::assertFalse( Workflow::allows( 'patient', 'arrival_requested', 'checked_in', 'clinic' ) );
