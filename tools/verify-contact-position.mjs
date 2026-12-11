@@ -1,0 +1,3 @@
+import fs from 'node:fs';
+const {verifyContactPosition}=await import('./contact-position.mjs?v='+fs.statSync(new URL('./contact-position.mjs',import.meta.url)).mtimeMs);
+export default async(browser,c)=>{const page=await browser.contexts()[0].newPage();try{const checks=await verifyContactPosition(page,c.base);await page.setViewportSize({width:390,height:900});await page.goto(c.base+'/contact/?ap_notrack=1',{waitUntil:'load'});if(c.screenshot)await page.screenshot({path:c.screenshot,fullPage:true});const result={ok:true,checks,at:new Date().toISOString()};if(c.output)fs.writeFileSync(c.output,JSON.stringify(result,null,2));return result}finally{await page.close()}};

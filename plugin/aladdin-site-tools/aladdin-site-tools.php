@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Aladdin Site Tools
  * Description: Shared, nonblocking developer contact and project discovery for personal WordPress projects.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Ahmed Aladdin
  * License: GPL-2.0-or-later
  * Text Domain: aladdin-site-tools
@@ -20,12 +20,21 @@ add_action(
 		wp_enqueue_script( 'aladdin-contact', $base . 'contact-dock.js', array(), (string) filemtime( __DIR__ . '/assets/contact-dock.js' ), true );
 	}
 );
-add_action(
-	'wp_footer',
-	function () {
+/**
+ * Render escaped contact markup once, including theme fallbacks.
+ *
+ * @return string
+ */
+function aladdin_site_tools_contact_markup(): string {
+	static $rendered = false;
+	if ( $rendered ) {
+		return '';
+	}
+	$rendered = true;
+	ob_start();
 		$inline = is_page( array( 'book', 'contact' ) );
 		$open   = is_page( 'contact' );
-		?>
+	?>
 	<aside id="contact-aladdin" class="au-contact-dock <?php echo $inline ? 'au-contact-inline' : ''; ?>" aria-label="Contact the developer">
 		<button class="au-contact-toggle" type="button" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-controls="aladdin-contact-panel">Contact Ahmed · More projects</button>
 		<section id="aladdin-contact-panel" class="au-contact-panel" aria-labelledby="aladdin-contact-title" <?php echo $open ? '' : 'hidden'; ?>>
@@ -52,5 +61,34 @@ add_action(
 		</section>
 	</aside>
 		<?php
+		return (string) ob_get_clean();
+}
+
+// Inline/mobile controls belong to the page content, before the site footer.
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		if ( 'main' !== ( $block['attrs']['tagName'] ?? '' ) || ! preg_match( '/<\/main>\s*$/', $html ) ) {
+			return $html;
+		}
+		return preg_replace_callback( '/<\/main>(\s*)$/', fn( $matches ) => aladdin_site_tools_contact_markup() . '</main>' . $matches[1], $html, 1 );
+	},
+	10,
+	2
+);
+// Other block themes may not use a main group. Keep their contact before footer.
+add_filter(
+	'render_block_core/template-part',
+	function ( $html, $block ) {
+		return 'footer' === ( $block['attrs']['slug'] ?? '' ) ? aladdin_site_tools_contact_markup() . $html : $html;
+	},
+	9,
+	2
+);
+// Classic themes retain the shared component without a duplicate on block themes.
+add_action(
+	'wp_footer',
+	function () {
+		echo aladdin_site_tools_contact_markup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Component escapes its dynamic values.
 	}
 );
