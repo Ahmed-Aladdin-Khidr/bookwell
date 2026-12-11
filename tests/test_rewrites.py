@@ -8,6 +8,10 @@ class RewriteTests(unittest.TestCase):
   old=b'Options -Indexes\n# BEGIN WordPress\nold rules\n# END WordPress\nHeader set X-Test yes\n'
   merged=merge_wordpress_rules(old,BLOCK)
   self.assertIn(b'Options -Indexes',merged);self.assertIn(b'Header set X-Test yes',merged);self.assertNotIn(b'old rules',merged)
+ def test_removes_only_static_html_page_cache(self):
+  old=b'# BEGIN W3TC Browser Cache\nstatic assets\n# END W3TC Browser Cache\n# BEGIN W3TC Page Cache core\nunsafe cached html\n# END W3TC Page Cache core\nOptions -Indexes\n'
+  merged=merge_wordpress_rules(old,BLOCK)
+  self.assertIn(b'static assets',merged);self.assertIn(b'Options -Indexes',merged);self.assertNotIn(b'unsafe cached html',merged)
  def test_repeat_is_idempotent(self):
   once=merge_wordpress_rules(None,BLOCK);self.assertEqual(once,merge_wordpress_rules(once,BLOCK))
  def test_rejects_ambiguous_blocks(self):

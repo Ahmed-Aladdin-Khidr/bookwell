@@ -17,11 +17,11 @@ if settings['user']!='if0_43621506':raise SystemExit('Unexpected personal hostin
 sha=lambda b:hashlib.sha256(b).hexdigest()
 for name,digest in manifest.items():
  rel=Path(name)
- if rel.is_absolute() or '..' in rel.parts or (rel.parts[0]!='wp-content' and name!='wordpress-rewrites.conf'):raise SystemExit('Unsafe release path')
+ if rel.is_absolute() or '..' in rel.parts or (rel.parts[0]!='wp-content' and name not in ['wordpress-rewrites.conf','cache-policy.json']):raise SystemExit('Unsafe release path')
  if sha((artifact/name).read_bytes())!=digest:raise SystemExit('Release manifest mismatch')
 # Loader last so its dependencies are present before the first request can activate it.
 payload={name:(artifact/name).read_bytes() for name in manifest}
-names=sorted((n for n in manifest if n!='wordpress-rewrites.conf'),key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
+names=sorted((n for n in manifest if n not in ['wordpress-rewrites.conf','cache-policy.json']),key=lambda n:(n=='wp-content/mu-plugins/bookwell-demo.php',n))
 state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
 with ftplib.FTP(timeout=30) as ftp:
  ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)
@@ -39,6 +39,17 @@ with ftplib.FTP(timeout=30) as ftp:
    try:ftp.mkd(base)
    except ftplib.error_perm:
     ftp.cwd(base)
+ cache_policy=json.loads(payload.pop('cache-policy.json'));manifest.pop('cache-policy.json')
+ cache_path=root+'/wp-content/w3tc-config/master.php';cache_before=read(cache_path)
+ cache_change=None
+ if cache_before is not None:
+  text=cache_before.decode();offset=text.index('{');prefix=text[:offset]
+  if '<?php' not in prefix or not any(x in prefix for x in ['exit','die']):raise RuntimeError('Unrecognized protected W3TC config format')
+  config=json.loads(text[offset:]);prior={k:config.get(k) for k in cache_policy}
+  for key,value in cache_policy.items():
+   config[key]=list(dict.fromkeys(config.get(key,[])+value)) if isinstance(value,list) else value
+  cache_after=(prefix+json.dumps(config,indent=4)+'\n').encode()
+  if cache_after!=cache_before:cache_change=(cache_path,cache_before,cache_after,prior)
  rules=merge_wordpress_rules(read(root+'/.htaccess'),payload.pop('wordpress-rewrites.conf').decode())
  manifest.pop('wordpress-rewrites.conf');manifest['.htaccess']=sha(rules);payload['.htaccess']=rules
  names=['.htaccess'] if a.rewrites_only else ['.htaccess']+names
@@ -49,6 +60,20 @@ with ftplib.FTP(timeout=30) as ftp:
  (backup/'receipt.json').write_text(json.dumps(state,indent=2))
  if a.dry_run:print(json.dumps({'status':'preflight','files':len(names),'root':root}));raise SystemExit(0)
  try:
+  if cache_change and not a.dry_run:
+   path,old,new,prior=cache_change
+   temp=path.rsplit('/',1)[0]+'/.bookwell-cache-policy-'+str(time.time_ns())+'.php'
+   try:
+    ftp.storbinary('STOR '+temp,io.BytesIO(new))
+    if sha(read(temp))!=sha(new) or sha(read(path))!=sha(old):raise RuntimeError('Cache policy preflight/readback mismatch')
+    ftp.rename(temp,path)
+    if sha(read(path))!=sha(new):raise RuntimeError('Cache policy published mismatch')
+    # Keep only selected nonsecret settings in public CI artifacts, never raw config.
+    state['cache_policy']={'before':prior,'after':{k:config[k] for k in cache_policy},'verified':True}
+    (backup/'receipt.json').write_text(json.dumps(state,indent=2))
+   finally:
+    try:ftp.delete(temp)
+    except ftplib.error_perm:pass
   for i,name in enumerate(names):
    if state['files'][name]['before']==manifest[name]:continue
    rel=Path(name);mkdirs(rel.parent)
@@ -65,6 +90,8 @@ with ftplib.FTP(timeout=30) as ftp:
    if sha(read(root+'/'+name))!=manifest[name]:raise RuntimeError('Published checksum mismatch')
   state['status']='uploaded_hash_verified';(backup/'receipt.json').write_text(json.dumps(state,indent=2));print(json.dumps({'status':state['status'],'files':len(names),'root':root}))
  except Exception:
+  if cache_change:
+   ftp.storbinary('STOR '+cache_change[0],io.BytesIO(cache_change[1]))
   for name in reversed(changed):
    old=backup/name
    if old.exists():ftp.storbinary('STOR '+root+'/'+name,io.BytesIO(old.read_bytes()))
