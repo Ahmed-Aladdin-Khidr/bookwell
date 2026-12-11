@@ -148,6 +148,18 @@
 					return;
 				}
 				showConfirmation( data );
+				if ( typeof window.track === 'function' ) window.track( 'demo_booking_completed', { demo: true, service_id: Number( body.service_id ), source: 'bookwell' } );
+				if ( body.contact_ahmed === '1' ) {
+					const note = document.createElement( 'p' );
+					note.className = 'bookwell-enquiry-status'; note.setAttribute( 'role', 'status' );
+					form.nextElementSibling.append( note );
+					note.textContent = 'Saving your separate project enquiry…';
+					try {
+						if ( ! window.AladdinContact ) throw new Error( 'Contact service unavailable' );
+						await window.AladdinContact.send( { name: body.name, email: body.email, message: 'I tried the Bookwell demo and opted in to discuss a project with Ahmed.', site: 'bookwell_booking_optin' } );
+						note.textContent = 'Your project enquiry is saved for Ahmed. Your demo booking stays separate.';
+					} catch ( error ) { note.textContent = 'Your demo booking succeeded. We could not confirm your project enquiry; please use Contact Ahmed if you need to follow up.'; }
+				}
 			} finally {
 				btn.disabled = false;
 			}

@@ -59,3 +59,8 @@
 .bookwell-hours-status.is-open { color: #00702a; }
 .bookwell-hours-status.is-closed { color: #b32d2e; }
 .bookwell-hours.is-compact dl > div { border: 0; padding: 0; }
+
+.bookwell .bookwell-project-optin{display:flex;align-items:flex-start;gap:10px;font-size:.85em;font-weight:400}.bookwell-project-optin input{flex:0 0 auto;min-width:20px;min-height:20px;margin-top:4px}.bookwell-project-optin{padding:8px 0;min-height:44px}
+
+/* Reserve the date-picker space before JavaScript populates days; avoid mobile layout shifts. */
+.bookwell-days{min-block-size:86px}

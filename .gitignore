@@ -12,3 +12,5 @@ test-results/
 /vendor
 .phpunit.result.cache
 __pycache__/
+
+performance-reports/

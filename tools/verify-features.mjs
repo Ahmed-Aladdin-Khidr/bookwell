@@ -1,0 +1,3 @@
+import fs from 'node:fs';
+const {verifyFeatures}=await import('./feature-checks.mjs?v='+fs.statSync(new URL('./feature-checks.mjs',import.meta.url)).mtimeMs);
+export default async(browser,c)=>{const page=await browser.contexts()[0].newPage();let result={base:c.base};try{result={...result,...await verifyFeatures(page,c.base),ok:true};if(c.screenshot){await page.goto(c.base+'/contact/?ap_notrack=1',{waitUntil:'load'});await page.setViewportSize({width:390,height:844});await page.screenshot({path:c.screenshot,fullPage:true})}return result}catch(e){result={...result,ok:false,error:String(e)};if(c.screenshot)await page.screenshot({path:c.screenshot,fullPage:true});return result}finally{if(c.output)fs.writeFileSync(c.output,JSON.stringify(result,null,2));await page.close()}};

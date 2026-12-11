@@ -25,6 +25,9 @@ final class Email {
 	 * @return bool
 	 */
 	public static function send( string $to, string $subject, string $heading, string $intro, array $rows ): bool {
+		if ( defined( 'BOOKWELL_HOSTED_DEMO' ) && BOOKWELL_HOSTED_DEMO ) {
+			return true; // The fictional demo never delivers booking emails.
+		}
 		$html = self::html( $heading, $intro, $rows );
 		$alt  = function ( $phpmailer ) use ( $heading, $intro, $rows ) {
 			$text = $heading . "\n\n" . $intro . "\n\n";

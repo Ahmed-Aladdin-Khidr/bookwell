@@ -5,6 +5,12 @@ import hashlib,json,re,shutil,subprocess,os
 ROOT=Path(__file__).resolve().parents[1];out=ROOT/'dist';content=out/'wp-content'
 if out.exists():shutil.rmtree(out)
 for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
+shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
+shutil.copytree(ROOT/'vendor-plugins/wp-speed-security/plugin/speed-security-toolkit',content/'plugins/speed-security-toolkit')
+ui=ROOT/'vendor-plugins/aladdin-ui/v1';shared=content/'plugins/aladdin-site-tools/assets'
+shutil.copy2(ROOT/'vendor-plugins/aladdin-ui/LICENSE',shared/'LICENSE.aladdin-ui')
+for name in ['tokens.css','contact-dock.css','contact-dock.js','lamp-shield.svg']:shutil.copy2(ui/name,shared/name)
+shutil.copytree(ui/'fonts',shared/'fonts')
 mu=content/'mu-plugins';(mu/'bookwell-demo').mkdir(parents=True)
 shutil.copy2(ROOT/'hosted/bookwell-demo.php',mu/'bookwell-demo.php')
 shutil.copy2(ROOT/'site/demo-content.php',mu/'bookwell-demo/seed.php')

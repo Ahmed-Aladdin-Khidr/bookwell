@@ -1,0 +1,7 @@
+[submodule "vendor-plugins/wp-speed-security"]
+	path = vendor-plugins/wp-speed-security
+	url = https://github.com/Ahmed-Aladdin-Khidr/wp-speed-security.git
+[submodule "vendor-plugins/aladdin-ui"]
+	path = vendor-plugins/aladdin-ui
+	url = https://github.com/Ahmed-Aladdin-Khidr/aladdin-ui.git
+	branch = main

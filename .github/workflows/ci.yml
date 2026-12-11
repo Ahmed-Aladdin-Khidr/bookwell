@@ -17,6 +17,7 @@ jobs:
     name: build (PHP ${{ matrix.php }})
     steps:
       - uses: actions/checkout@v4
+        with: { submodules: recursive }
       - uses: shivammathur/setup-php@v2
         with: { php-version: '${{ matrix.php }}', tools: composer }
       - run: composer install --no-interaction --no-progress
@@ -49,6 +50,7 @@ jobs:
           --health-interval=10s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v4
+        with: { submodules: recursive }
       - uses: shivammathur/setup-php@v2
         with: { php-version: '8.3', extensions: mysqli, tools: wp-cli }
       - uses: actions/setup-node@v4
@@ -76,7 +78,7 @@ jobs:
           wp db query "SELECT name,email,phone,notes FROM wp_bookwell_bookings" --path=/tmp/bookwell-wp --skip-column-names > /tmp/bookwell-bookings.txt
           grep -q 'Demo visitor' /tmp/bookwell-bookings.txt
           if grep -Eq 'fictional@example.com|Fictional test visitor|000000|Synthetic test' /tmp/bookwell-bookings.txt; then exit 1; fi
-      - name: Mobile Lighthouse performance budgets (three runs)
+      - name: Mobile and desktop Lighthouse budgets (three runs each)
         run: npm run test:performance
       - name: Preserve browser and Lighthouse evidence
         if: always()
@@ -87,7 +89,7 @@ jobs:
           path: |
             playwright-report/
             test-results/
-            .lighthouseci/
+            performance-reports/
             /tmp/bookwell-php.log
       - uses: actions/upload-artifact@v4
         with: { name: hosted-release, path: dist/ }
@@ -99,6 +101,7 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
+        with: { submodules: recursive }
       - uses: actions/download-artifact@v4
         with: { name: hosted-release, path: dist }
       - name: Stage, verify and deploy only Bookwell files

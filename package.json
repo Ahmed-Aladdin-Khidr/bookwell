@@ -9,6 +9,6 @@
   "type": "module",
   "scripts": {
     "test:e2e": "playwright test",
-    "test:performance": "lhci autorun"
+    "test:performance": "node tools/performance.mjs"
   }
 }

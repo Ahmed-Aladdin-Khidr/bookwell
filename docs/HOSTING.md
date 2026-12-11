@@ -35,3 +35,13 @@ The raw HTTP HEAD probe is diagnostic, not a browser-health gate: this zone may 
 ## Cache policy
 
 The host installer enabled W3 Total Cache static HTML caching; a clean homepage response advertised a 30-day lifetime and booking/REST paths were absent from its exclusions. The release keeps compression and static-asset browser caching, disables that static HTML page cache, and adds dynamic-path exclusions in the existing protected W3TC config if present. Only those selected nonsecret settings are kept in CI receipts; raw cache config is never uploaded as an artifact. The root-rule merge removes only the W3TC page-cache block and preserves browser-cache/other directives. This prevents cached booking nonces/dates and stale releases from bypassing PHP. Real public performance remains measured against the existing budgets.
+
+## Shared capabilities and real enquiries
+
+Speed & Security Toolkit and aladdin-ui are pinned as Git submodules. The release includes the actual toolkit and shared UI assets with their source/license, avoiding a per-site fork and avoiding a new runtime CDN dependency. Keep submodule updates in reviewed PRs and run the full booking/contact/layout/performance suite. The toolkit’s Bloom-only tracking include does not run on Bookwell.
+
+Aladdin Site Tools adapts the shared nonmodal contact dock to WordPress. Mobile and booking/contact pages use normal flow; the panel never blocks the demo form. Real submissions go to the existing contact.aladdinpop.com Worker with its existing Brevo secret. They are stored in that Worker’s LEADS KV without an expiry, with source/page/UTM and owner notification. No key is copied to the browser or WordPress. The optional booking checkbox creates a separate real project enquiry only when selected. An unconfirmed enquiry does not count as a saved lead and does not undo a confirmed demo booking.
+
+Analytics events: demo_booking_completed means a successful fictional booking (demo=true, service_id, source only). generate_lead means a confirmed real project enquiry. Names, emails, phones, message text and booking notes are excluded from those events. Opt-out suppresses analytics even when a booking or enquiry succeeds.
+
+Every PR and main release now runs three mobile and three desktop Lighthouse runs on both Home and Book, saving separate report folders. This is a standing mobile-first requirement because Ahmed reports 60%+ mobile traffic; desktop performance is independently checked. Real public regional audits remain separate and must not be claimed passed when Cloudflare challenges the test browser.

@@ -37,11 +37,20 @@ export async function verifyBooking(page,base){
  return {outcomes,withoutNonce:without.status(),date:chosen.date};
 }
 
+
+export async function chooseOpenSlot(page){
+ const days=page.locator('.bookwell-day');
+ for(let n=1;n<await days.count();n++){
+  const [response]=await Promise.all([page.waitForResponse(r=>r.url().includes('/bookwell/v1/slots?')&&r.request().method()==='GET'),days.nth(n).click()]);
+  const data=await response.json();
+  if(data.slots?.length){await page.locator('.bookwell-slot').first().waitFor({timeout:10000});await page.locator('.bookwell-slot').first().click();return;}
+ }
+ throw Error('No available fictional slot in the visible day picker');
+}
+
 export async function verifyBookingUI(page,base){
  await page.goto(base+'/book/?ap_notrack=1',{waitUntil:'load',timeout:25000});
- await page.locator('.bookwell-day').nth(1).click();
- await page.locator('.bookwell-slot').first().waitFor({timeout:10000});
- await page.locator('.bookwell-slot').first().click();
+ await chooseOpenSlot(page);
  await page.locator('.bookwell [name=name]').fill('Fictional visitor');
  await page.locator('.bookwell [name=email]').fill('fictional@example.com');
  await page.getByRole('button',{name:'Confirm booking',exact:true}).click();

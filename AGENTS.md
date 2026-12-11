@@ -1,0 +1,13 @@
+# Bookwell — personal WordPress project
+
+Clean-room personal source only. Never add company/client data, secrets or private repositories. Main stays protected; use a branch/PR, required CI, then the saved release tooling. Publication requires the current user's authorization.
+
+Ahmed reports 60%+ mobile traffic (11 Dec 2026). Mobile is the primary layout: verify actual small-screen overflow, 44px touch controls, keyboard/forms, contact-panel placement and reduced motion. Every new or touched WordPress release must retain independent MOBILE AND DESKTOP performance gates. Do not treat a mobile-only check as desktop coverage or a lab score as measured public US visitor performance.
+
+Reuse maintained owned plugins/shared Aladdin UI via pinned commits and verify integration; do not regenerate per-site scripts or copy a component into a divergent fork. Deployment and host repair use tools/build-hosted.py, tools/deploy.py and docs/HOSTING.md. Keep core/config/database and unrelated hosts outside code releases; the managed root rewrite/cache policy is explicitly scoped and backed up.
+
+Fictional booking records contain only synthetic contact values, send no booking email and expire after 24h on subsequent traffic. Real project enquiries go separately to the existing Contact Aladdin/Brevo service, retained so Ahmed can reply. Optional booking-to-project contact requires a visible unchecked opt-in. Never collect addresses while typing or send emails/names/messages/phones/notes to analytics. demo_booking_completed and genuine generate_lead remain distinct; respect opt-out.
+
+Shared contact controls are nonmodal and must not cover other forms. Keep existing form success independent from contact-delivery success. SEO/structured data describes a software demo and its real author; do not promote fictional clinic reviews or locations to real-business schema.
+
+Record measured before/after evidence for security/performance stories. A blocked external crawler/browser check is blocked, not passed; never bypass human challenges or weaken zone-wide security shared with other sites. New posts stay drafts until Ahmed approves.
