@@ -27,6 +27,8 @@ jobs:
         run: vendor/bin/phpcs -q
       - name: Managed rewrite block regression tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Anonymous usage client checks
+        run: node --test tests/usage-client.test.mjs
       - name: Unit tests
         run: vendor/bin/phpunit
       - name: Blueprint and theme JSON
@@ -65,6 +67,8 @@ jobs:
           cp -R dist/wp-content/. /tmp/bookwell-wp/wp-content/
           PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:9430 -t /tmp/bookwell-wp tools/router.php > /tmp/bookwell-php.log 2>&1 &
           for attempt in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:9430/ > /dev/null; then break; fi; sleep 1; done
+      - name: Anonymous usage storage checks
+        run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-usage eval-file tools/usage-db-check.php "$GITHUB_WORKSPACE"
       - name: Mobile pages and concurrent booking
         run: npm run test:e2e
       - name: Demo does not retain submitted personal details
