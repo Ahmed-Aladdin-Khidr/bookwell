@@ -43,9 +43,9 @@ let firebase,auth;
 async function token(){if(window.BookwellNative)return(await native('token')).token;return auth?.currentUser?.getIdToken()||null;}
 async function authInfo(refresh=false){if(window.BookwellNative)return(await native('user',{refresh})).user;if(!auth?.currentUser)return null;if(refresh){await firebase.reload(auth.currentUser);await auth.currentUser.getIdToken(true);}return {email:auth.currentUser.email,name:auth.currentUser.displayName,emailVerified:auth.currentUser.emailVerified,providers:auth.currentUser.providerData.map(p=>p.providerId)};}
 async function api(path,method='GET',data){
- const measured=method!=='GET'&&!path.includes('/signals');const screen=apiScreen(path);const start=performance.now();if(measured)usage('action_attempt',screen);
- try{const bearer=await token();const response=await fetch(config.api+path,{method,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000),headers:{...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined});const result=await response.json().catch(()=>({code:'connection'}));if(!response.ok){if(measured)usage('action_failure',screen,response.status===409?'conflict':response.status===401||response.status===403?'permission':response.status===400?'validation':'unavailable',performance.now()-start);throw Object.assign(new Error(result.code),{code:result.code,measured:true});}if(measured)usage('action_success',screen,'success',performance.now()-start);return result;
- }catch(error){if(measured&&!error.measured)usage('action_failure',screen,error.name==='TimeoutError'?'timeout':'network',performance.now()-start);throw error;}
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);const measured=method!=='GET'&&!path.includes('/signals');const screen=apiScreen(path);const start=performance.now();if(measured)usage('action_attempt',screen);
+ try{const bearer=await token();const response=await fetch(config.api+path,{method,cache:'no-store',credentials:'omit',signal:controller.signal,headers:{...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined});const result=await response.json().catch(()=>({code:'connection'}));if(!response.ok){if(measured)usage('action_failure',screen,response.status===409?'conflict':response.status===401||response.status===403?'permission':response.status===400?'validation':'unavailable',performance.now()-start);throw Object.assign(new Error(result.code),{code:result.code,measured:true});}if(measured)usage('action_success',screen,'success',performance.now()-start);return result;
+ }catch(error){if(measured&&!error.measured)usage('action_failure',screen,['TimeoutError','AbortError'].includes(error.name)?'timeout':'network',performance.now()-start);throw error;}finally{clearTimeout(timeout);}
 }
 
 async function init(){
@@ -93,6 +93,9 @@ async function renderClinic(){
  state.dashboard=await api('clinics/'+state.clinic+'/dashboard');const d=state.dashboard;const panel=document.querySelector('#clinic-panel');panel.replaceChildren();
  const heading=card(d.clinic.name);heading.append(el('p',t('Clinic time zone: ','المنطقة الزمنية: ')+d.clinic.timezone,'muted'));const live=el('p',t('Live updates every 8 seconds while this screen is open.','تحديثات مباشرة كل ٨ ثوانٍ أثناء فتح هذه الشاشة.'),'live');heading.append(live);panel.append(heading);
  if(d.membership.is_owner)ownerControls(panel,d);
+ if(d.membership.role==='patient')bookingControls(panel,d);
+ const queue=card(t('At the clinic now','في العيادة الآن'));const content=el('div');content.id='queue';queue.append(content);panel.append(queue);
+ const appointments=card(t('Appointments','المواعيد'));const list=el('div');list.id='appointments';appointments.append(list);panel.append(appointments);renderLive(d,false);
 
 
 }
@@ -104,7 +107,41 @@ function ownerControls(panel,d){
  const section=card(t('Invite your team','ادعُ فريقك'));const invitation=form(section,t('Create invitation','إنشاء دعوة'),async data=>{const result=await api('clinics/'+state.clinic+'/invites','POST',{email:data.get('email'),role:data.get('role')});const link=new URL(location.pathname,location.origin);link.hash=new URLSearchParams({invite:result.token}).toString();const output=el('div');const label=el('label',t('Private invitation link — share only with this person','رابط دعوة خاص — شاركه مع هذا الشخص فقط'));const input=el('input');input.readOnly=true;input.value=link.href;label.append(input);output.append(label,el('p',t('Valid for 24 hours and only for the invited Google email.','صالح لمدة ٢٤ ساعة ولحساب Google المدعو فقط.'),'muted'));section.append(output);});field(invitation.f,t('Staff Google email','بريد Google للموظف'),'email','email');select(invitation.f,t('Role','الدور'),'role',[['receptionist',labels.receptionist],['dentist',labels.dentist]]);invitation.finish();
  const link=new URL(location.pathname,location.origin);link.searchParams.set('clinic',d.clinic.slug);section.append(el('h3',t('Patient signup link','رابط تسجيل المرضى')));const input=el('input');input.readOnly=true;input.value=link.href;input.setAttribute('aria-label',t('Patient signup link','رابط تسجيل المرضى'));section.append(input);panel.append(section);
 }
+function localEpoch(value,zone){
+ const target=Date.parse(value+'Z');if(!Number.isFinite(target))throw new Error('invalid_booking');let result=target;
+ const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ for(let i=0;i<3;i++){const parts=Object.fromEntries(fmt.formatToParts(result).map(p=>[p.type,p.value]));const represented=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);result+=target-represented;}
+ const parts=Object.fromEntries(fmt.formatToParts(result).map(p=>[p.type,p.value]));if(`${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`!==value)throw Object.assign(new Error('invalid_booking'),{code:'invalid_booking'});return Math.floor(result/1000);
+}
+function bookingControls(panel,d){
+ const section=card(t('Book an appointment','احجز موعدًا'));const booking=form(section,t('Book appointment','حجز موعد'),async(data,f)=>{f.dataset.requestId||=(crypto.randomUUID());const result=await api('clinics/'+state.clinic+'/appointments','POST',{dentist_id:Number(data.get('dentist')),starts_at:localEpoch(data.get('when'),d.clinic.timezone),mode:data.get('mode'),request_id:f.dataset.requestId});delete f.dataset.requestId;message(t('Appointment booked.','تم حجز الموعد.'));await refresh();});const dentistSelect=select(booking.f,t('Dentist','الطبيب'),'dentist',d.staff.filter(p=>p.role==='dentist').map(p=>[p.user_id,t('Dentist ','طبيب ')+p.user_id]));const when=field(booking.f,t('Date and time in the clinic time zone','التاريخ والوقت بتوقيت العيادة'),'when','datetime-local');when.step='1800';when.addEventListener('change',()=>delete booking.f.dataset.requestId);const modeSelect=select(booking.f,t('Visit type','نوع الزيارة'),'mode',[['clinic',t('At the clinic','في العيادة')],['video',t('Video consultation','استشارة بالفيديو')]]);if(!config.features?.video)modeSelect.querySelector('option[value=video]')?.remove();booking.finish();section.append(el('p',t('Appointments last 30 minutes. If a time is unavailable, choose another.','مدة الموعد ٣٠ دقيقة. اختر وقتًا آخر إذا لم يكن الوقت متاحًا.'),'muted'));const availability=el('div');availability.setAttribute('aria-live','polite');section.append(availability);let availabilityVersion=0;const showAvailability=async()=>{const version=++availabilityVersion;try{const result=await api('clinics/'+state.clinic+'/slots?dentist='+encodeURIComponent(dentistSelect.value));if(version!==availabilityVersion||!availability.isConnected)return;availability.replaceChildren();availability.append(el('h3',t('Times already booked','Times already booked')));const list=el('ul');for(const slot of result.occupied.slice(0,10))list.append(el('li',formatted(slot.starts_at,d.clinic.timezone)));availability.append(result.occupied.length?list:el('p',t('No upcoming reservations for this dentist.','No upcoming reservations for this dentist.')));}catch(error){fail(error);}};dentistSelect.addEventListener('change',()=>{delete booking.f.dataset.requestId;showAvailability();});when.addEventListener('change',showAvailability);panel.append(section);showAvailability();
+}
+function formatted(epoch,zone){return new Intl.DateTimeFormat(ar?'ar-EG':'en-GB',{timeZone:zone,dateStyle:'medium',timeStyle:'short'}).format(new Date(Number(epoch)*1000));}
+function renderLive(d,notify){
+ const queue=document.querySelector('#queue');const list=document.querySelector('#appointments');if(!queue||!list)return;
+ queue.replaceChildren();if(!d.queue.length)queue.append(el('p',t('No one is waiting right now.','لا يوجد أحد في الانتظار الآن.'),'empty'));else{const ul=el('ul',undefined,'queue');for(const entry of d.queue){const li=el('li');li.append(el('strong',entry.ticket),el('p',labels[entry.status]||entry.status));ul.append(li);}queue.append(ul);}
+ list.replaceChildren();if(!d.appointments.length)list.append(el('p',t('Your appointments will appear here.','ستظهر مواعيدك هنا.'),'empty'));
+ for(const appointment of d.appointments){
+  const previous=state.versions.get(String(appointment.id));if(notify&&(!previous||previous!==String(appointment.version)))message(t('An appointment was updated.','تم تحديث أحد المواعيد.'));state.versions.set(String(appointment.id),String(appointment.version));
+  const row=el('article',undefined,'appointment');row.append(el('h3',formatted(appointment.starts_at,d.clinic.timezone)),el('span',labels[appointment.status]||appointment.status,'badge'),el('p',t('Queue ticket: ','رقم الدور: ')+appointment.ticket));
+  if(d.membership.role!=='patient')row.append(el('p',appointment.patient_name));row.append(el('p',appointment.mode==='video'?t('Video consultation','استشارة بالفيديو'):t('At the clinic','في العيادة'),'muted'));
+  const actions=el('div',undefined,'actions');const role=d.membership.role;const status=appointment.status;
+  const change=(next)=>async()=>{await api('clinics/'+state.clinic+'/appointments/'+appointment.id+'/state','POST',{status:next,version:Number(appointment.version)});await refresh();};
+  if(role==='patient'&&status==='scheduled')actions.append(button(appointment.mode==='clinic'?t('I have arrived','وصلت إلى العيادة'):t('Enter waiting room','الدخول لغرفة الانتظار'),change(appointment.mode==='clinic'?'arrival_requested':'waiting_room')));
+  if(role==='receptionist'&&['scheduled','arrival_requested'].includes(status)&&appointment.mode==='clinic')actions.append(button(t('Confirm arrival','تأكيد الوصول'),change('checked_in')));
+  if(role==='dentist'&&Number(appointment.dentist_id)===Number(state.account.user.id)&&['checked_in','waiting_room'].includes(status))actions.append(button(t('Start consultation','بدء الاستشارة'),change('in_consultation')));
+  if(role==='dentist'&&Number(appointment.dentist_id)===Number(state.account.user.id)&&status==='in_consultation')actions.append(button(t('Complete consultation','إنهاء الاستشارة'),change('completed')));
+  if(config.features?.video&&appointment.mode==='video'&&status==='in_consultation'&&(role==='patient'||Number(appointment.dentist_id)===Number(state.account.user.id)))actions.append(button(t('Join private video','الانضمام للفيديو الخاص'),()=>startCall(appointment)));
+  if((role==='patient'&&status==='scheduled')||(role==='receptionist'&&['scheduled','arrival_requested','checked_in','waiting_room'].includes(status))||(role==='dentist'&&Number(appointment.dentist_id)===Number(state.account.user.id)&&['scheduled','arrival_requested','checked_in','waiting_room'].includes(status)))actions.append(button(t('Cancel','إلغاء'),async()=>{if(confirm(t('Cancel this appointment?','هل تريد إلغاء هذا الموعد؟')))await change('cancelled')();},'secondary'));
+  row.append(actions);list.append(row);
+ }
+}
+let refreshing=false;
+async function refresh(){if(refreshing||!state.clinic||document.hidden)return;refreshing=true;try{const d=await api('clinics/'+state.clinic+'/dashboard');state.dashboard=d;renderLive(d,true);}catch(error){if(error.code==='not_allowed'){state.clinic=null;state.account=await api('me');renderAccount();}else fail(error);}finally{refreshing=false;}}
+setInterval(()=>{if(state.account)refresh();},8000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.account)refresh();});
+
 async function stopCall(){}
+async function startCall(){}
 init();
 function authError(error){usage('action_failure','signin','permission');const code=(error.code||'').replace(/^auth\//,'');const copy={
  'invalid-credential':t('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'),
