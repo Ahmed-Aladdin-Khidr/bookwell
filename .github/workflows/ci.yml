@@ -69,6 +69,10 @@ jobs:
           for attempt in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:9430/ > /dev/null; then break; fi; sleep 1; done
       - name: Anonymous usage storage checks
         run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-usage eval-file tools/usage-db-check.php "$GITHUB_WORKSPACE"
+      - name: Clinic workspace and account isolation
+        run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-clinic eval-file tools/clinic-core-check.php "$GITHUB_WORKSPACE"
+      - name: Concurrent clinic appointments and role workflow
+        run: python3 tools/check-clinic-appointments.py --wp wp --path /tmp/bookwell-wp
       - name: Mobile pages and concurrent booking
         run: npm run test:e2e
       - name: Demo does not retain submitted personal details
