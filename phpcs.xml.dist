@@ -2,6 +2,7 @@
 <ruleset name="Bookwell">
   <file>plugin/bookwell</file>
   <file>plugin/bookwell-clinic</file>
+  <file>plugin/bookwell-usage</file>
   <file>plugin/aladdin-site-tools</file>
   <file>theme/brightsmile</file>
   <arg name="extensions" value="php"/>

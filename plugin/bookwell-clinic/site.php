@@ -38,6 +38,10 @@ add_action(
 <main id="app" class="app-main"><section class="card"><p class="eyebrow"><?php echo $arabic ? 'عيادة متصلة، يوم أكثر هدوءًا' : 'A connected clinic. A calmer day.'; ?></p><h1><?php echo $arabic ? 'كل ما تحتاجه عيادتك، في مكان واحد' : 'Your clinic, together in one place'; ?></h1><p><?php echo $arabic ? 'أنشئ عيادتك أو افتح دعوة عيادتك لحجز موعد ومتابعة دورك.' : 'Create your clinic, or open your clinic’s invitation to book and follow your turn.'; ?></p><button id="signin" disabled><?php echo $arabic ? 'المتابعة باستخدام Google' : 'Continue with Google'; ?></button><p class="muted"><?php echo $arabic ? 'حساب مجاني. بريدك لتسجيل الدخول وإدارة حسابك؛ ليس اشتراكًا تسويقيًا.' : 'Free account. Your email is used for sign-in and your account; this does not subscribe you to marketing.'; ?></p><noscript><?php echo $arabic ? 'فعّل JavaScript لاستخدام العيادة.' : 'Enable JavaScript to use the clinic app.'; ?></noscript></section></main>
 <p id="notice" role="status" aria-live="polite" class="notice" hidden></p>
 <footer class="app-footer"><a href="<?php echo esc_url( home_url( $arabic ? '/ar/privacy/' : '/privacy/' ) ); ?>"><?php echo $arabic ? 'الخصوصية' : 'Privacy'; ?></a><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php echo $arabic ? 'تواصل مع علاء الدين' : 'Contact Aladdin'; ?></a><span><?php echo $arabic ? 'ليست خدمة طوارئ.' : 'Not an emergency service.'; ?></span></footer>
+		<?php
+		if ( class_exists( \Bookwell\Usage\Plugin::class ) ) :
+			?>
+			<script defer src="<?php echo esc_url( plugins_url( 'assets/usage.js', WP_PLUGIN_DIR . '/bookwell-usage/bookwell-usage.php' ) ); ?>"></script><?php endif; ?>
 <script type="application/json" id="bookwell-config"><?php echo wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script><script type="module" src="<?php echo esc_url( $assets . 'app.js' ); ?>"></script></body></html>
 		<?php
 		exit;
