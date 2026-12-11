@@ -49,4 +49,14 @@ final class ClinicIdentityTest extends TestCase {
 			catch ( UnexpectedValueException $e ) { self::assertNotSame( '', $e->getMessage() ); }
 		}
 	}
+
+ public function test_verified_password_identity_requires_email_verification_and_never_imports_roles(): void {
+  $claims = $this->claims(); $claims['firebase']['sign_in_provider'] = 'password';
+  $token = JWT::encode($claims, self::$private, 'RS256', 'trusted');
+  $identity = Identity::verify($token, 'bookwell-test', ['trusted'=>self::$public], self::NOW);
+  self::assertSame(['uid','email','name'], array_keys($identity));
+  $claims['email_verified'] = false;
+  $this->expectException(UnexpectedValueException::class);
+  Identity::verify(JWT::encode($claims,self::$private,'RS256','trusted'),'bookwell-test',['trusted'=>self::$public],self::NOW);
+ }
 }
