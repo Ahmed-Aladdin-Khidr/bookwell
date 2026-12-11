@@ -4,6 +4,7 @@ export async function verifyContactPosition(page,base){
  for(const width of [390,1440])for(const path of ['/contact/','/book/','/']){
   await page.setViewportSize({width,height:900});
   const response=await page.goto(base+path+'?ap_notrack=1',{waitUntil:'load'});assert.equal(response.status(),200);
+  assert.equal(await page.locator('main').count(),1,'One main content region');assert.equal(await page.locator('h1').count(),1,'One page heading');assert.equal(await page.locator('.bookwell-demo-notice').count(),1,'One demo notice');
   const dock=page.locator('#contact-aladdin');assert.equal(await dock.count(),1);
   assert.equal(await dock.evaluate(e=>document.querySelector('main').contains(e)),true,'Contact belongs inside main');
   assert.equal(await dock.evaluate(e=>!!(e.compareDocumentPosition(document.querySelector('footer'))&Node.DOCUMENT_POSITION_FOLLOWING)),true,'Contact must precede footer');
