@@ -5,6 +5,8 @@ const t = (en, arabic) => ar ? arabic : en;
 const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
 const state = {token:null, account:null, clinic:null, dashboard:null, versions:new Map(), ready:false};
+function usage(event,screen,outcome='none',duration=0){dispatchEvent(new CustomEvent('bookwell:usage',{detail:{event,screen,outcome,duration}}));}
+function apiScreen(path){if(path==='session')return 'signin';if(path==='me')return 'profile';if(path==='clinics')return 'clinic_setup';if(path.includes('/invites')||path==='invite/accept')return 'staff_invite';if(path.includes('/appointments'))return 'appointment';return 'clinic';}
 const errors = {
  slot_unavailable:t('That time has just been booked. Please choose another.','تم حجز هذا الوقت للتو. اختر وقتًا آخر.'),
  invalid_booking:t('Choose a valid appointment at least five minutes ahead.','اختر موعدًا صالحًا بعد خمس دقائق على الأقل.'),
@@ -39,7 +41,12 @@ function native(kind,data={}){return new Promise((resolve,reject)=>{const id=cry
 let firebase,auth;
 async function token(){if(window.BookwellNative)return(await native('token')).token;return auth?.currentUser?.getIdToken()||null;}
 async function authInfo(refresh=false){if(window.BookwellNative)return(await native('user',{refresh})).user;if(!auth?.currentUser)return null;if(refresh){await firebase.reload(auth.currentUser);await auth.currentUser.getIdToken(true);}return {email:auth.currentUser.email,name:auth.currentUser.displayName,emailVerified:auth.currentUser.emailVerified,providers:auth.currentUser.providerData.map(p=>p.providerId)};}
-async function api(path,method='GET',data){const bearer=await token();const response=await fetch(config.api+path,{method,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000),headers:{...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined});const result=await response.json().catch(()=>({code:'connection'}));if(!response.ok)throw Object.assign(new Error(result.code),{code:result.code});return result;}
+async function api(path,method='GET',data){
+ const measured=method!=='GET'&&!path.includes('/signals');const screen=apiScreen(path);const start=performance.now();if(measured)usage('action_attempt',screen);
+ try{const bearer=await token();const response=await fetch(config.api+path,{method,cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(12000),headers:{...(bearer?{Authorization:'Bearer '+bearer}:{}),...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined});const result=await response.json().catch(()=>({code:'connection'}));if(!response.ok){if(measured)usage('action_failure',screen,response.status===409?'conflict':response.status===401||response.status===403?'permission':response.status===400?'validation':'unavailable',performance.now()-start);throw Object.assign(new Error(result.code),{code:result.code,measured:true});}if(measured)usage('action_success',screen,'success',performance.now()-start);return result;
+ }catch(error){if(measured&&!error.measured)usage('action_failure',screen,error.name==='TimeoutError'?'timeout':'network',performance.now()-start);throw error;}
+}
+
 async function init(){
  try{
   const response=await fetch(config.api+'bootstrap',{cache:'no-store',credentials:'omit'});if(!response.ok)throw new Error('setup_pending');const bootstrap=await response.json();
@@ -70,16 +77,18 @@ async function enter(create){
 document.querySelector('#signout').addEventListener('click',async()=>{await stopCall();if(window.BookwellNative)await native('sign_out');else await firebase.signOut(auth);location.replace(location.pathname);});
 const language=document.querySelector('#language');language.href+=location.search+location.hash;
 function renderAccount(){
+ usage('screen_view','clinic');
  app.replaceChildren();const intro=card(t('Your clinics','عياداتك'));intro.querySelector('h2').replaceWith(el('h1',t('Your clinics','عياداتك')));intro.prepend(el('p',state.account.user.name,'eyebrow'));app.append(intro);
  const choices=state.account.clinics;
  if(choices.length){const chooser=el('select');chooser.setAttribute('aria-label',t('Choose clinic','اختر العيادة'));for(const clinic of choices){const option=el('option',clinic.name+' · '+labels[clinic.role]);option.value=clinic.clinic_id;chooser.append(option);}if(!state.clinic)state.clinic=Number(choices[0].clinic_id);chooser.value=state.clinic;chooser.addEventListener('change',()=>{state.clinic=Number(chooser.value);state.versions.clear();renderClinic();});intro.append(chooser);}
- const create=card(t('Create a clinic','أنشئ عيادة'));const creation=form(create,t('Create free clinic','إنشاء عيادة مجانية'),async data=>{const result=await api('clinics','POST',{name:data.get('name'),timezone:data.get('timezone')});state.clinic=result.clinic_id;state.account=await api('me');renderAccount();});field(creation.f,t('Clinic name','اسم العيادة'),'name').maxLength=100;
+ const create=card(t('Create a clinic','أنشئ عيادة'));const creation=form(create,t('Create free clinic','إنشاء عيادة مجانية'),async(data,f)=>{f.dataset.requestId||=crypto.randomUUID();const result=await api('clinics','POST',{name:data.get('name'),timezone:data.get('timezone'),request_id:f.dataset.requestId});delete f.dataset.requestId;state.clinic=result.clinic_id;state.account=await api('me');renderAccount();});field(creation.f,t('Clinic name','اسم العيادة'),'name').maxLength=100;
  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';field(creation.f,t('Clinic time zone (IANA)','المنطقة الزمنية للعيادة'),'timezone','text',timezone);creation.finish();
  const details=el('details');details.append(el('summary',t('Add a clinic','إضافة عيادة')),create);intro.append(details);
  if(!choices.length){details.open=true;intro.append(el('p',t('Patients: open the link shared by your clinic to join it.','للمرضى: افتح الرابط الذي تشاركه عيادتك للانضمام.')));}
  const panel=el('div');panel.id='clinic-panel';app.append(panel);profileControls();if(state.clinic)renderClinic().catch(fail);
 }
 async function renderClinic(){
+ usage('screen_view','clinic');
  state.dashboard=await api('clinics/'+state.clinic+'/dashboard');const d=state.dashboard;const panel=document.querySelector('#clinic-panel');panel.replaceChildren();
  const heading=card(d.clinic.name);heading.append(el('p',t('Clinic time zone: ','المنطقة الزمنية: ')+d.clinic.timezone,'muted'));const live=el('p',t('Live updates every 8 seconds while this screen is open.','تحديثات مباشرة كل ٨ ثوانٍ أثناء فتح هذه الشاشة.'),'live');heading.append(live);panel.append(heading);
  if(d.membership.is_owner)ownerControls(panel,d);
@@ -92,7 +101,7 @@ function ownerControls(panel,d){
 }
 async function stopCall(){}
 init();
-function authError(error){const code=(error.code||'').replace(/^auth\//,'');const copy={
+function authError(error){usage('action_failure','signin','permission');const code=(error.code||'').replace(/^auth\//,'');const copy={
  'invalid-credential':t('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'),
  'wrong-password':t('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'),
  'user-not-found':t('Email or password is incorrect.','البريد الإلكتروني أو كلمة المرور غير صحيحة.'),
@@ -112,11 +121,12 @@ function renderAuthOptions(){
  const reset=el('details');reset.append(el('summary',t('Forgot password?','نسيت كلمة المرور؟')));const recovery=form(reset,t('Send reset link','إرسال رابط إعادة التعيين'),async(data,f)=>{try{if(window.BookwellNative)await native('reset_password',{email:data.get('email')});else await firebase.sendPasswordResetEmail(auth,data.get('email'));}catch(error){if(!['auth/user-not-found','user-not-found'].includes(error.code)){authError(error);return;}}f.reset();message(t('If this email has an account, a password reset link has been sent. Check your inbox and spam folder.','إذا كان لهذا البريد حساب، فقد أُرسل رابط إعادة تعيين كلمة المرور. تحقّق من الوارد والبريد غير المرغوب فيه.'));});field(recovery.f,t('Email','البريد الإلكتروني'),'email','email').autocomplete='email';recovery.finish();area.append(reset);root.append(area);
 }
 function renderVerification(identity){
+ usage('screen_view','verification');
  state.account=null;app.replaceChildren();document.querySelector('#signout').hidden=false;const section=card(t('Verify your email','أكّد بريدك الإلكتروني'));section.append(el('p',t('Open the verification link in your email, then return here. Clinic access starts after verification.','افتح رابط التأكيد في بريدك ثم عُد إلى هنا. يبدأ الوصول للعيادة بعد تأكيد البريد.')),el('p',identity.email,'code'));
  const actions=el('div',undefined,'actions');actions.append(button(t('I verified my email','أكّدت بريدي الإلكتروني'),async()=>{const user=await authInfo(true);if(user.emailVerified)await enter(true);else message(t('Verification is not complete yet. Check the email link.','لم يكتمل التأكيد بعد. تحقّق من رابط البريد.'));}),button(t('Resend verification','إعادة إرسال التأكيد'),async()=>{try{if(window.BookwellNative)await native('verify_email');else await firebase.sendEmailVerification(auth.currentUser);message(t('Verification email sent.','أُرسل بريد التأكيد.'));}catch(error){authError(error);}},'secondary'));section.append(actions);app.append(section);
 }
 function profileControls(){
- const details=el('details',undefined,'card');details.append(el('summary',t('Your profile and account','ملفك الشخصي وحسابك')));const profile=form(details,t('Save profile','حفظ الملف'),async data=>{try{if(window.BookwellNative)await native('update_profile',{name:data.get('name')});else await firebase.updateProfile(auth.currentUser,{displayName:data.get('name')});await api('me','PATCH',{name:data.get('name'),phone:data.get('phone'),language:config.language});state.account=await api('me');message(t('Profile saved.','حُفظ الملف الشخصي.'));}catch(error){authError(error);}});field(profile.f,t('Your name','اسمك'),'name','text',state.account.user.name).maxLength=100;const phone=field(profile.f,t('Phone (optional)','الهاتف (اختياري)'),'phone','tel',state.account.user.phone||'');phone.required=false;phone.maxLength=30;profile.finish();details.append(el('p',state.account.user.email,'code'));
+ const details=el('details',undefined,'card');details.addEventListener('toggle',()=>{if(details.open)usage('screen_view','profile');});details.append(el('summary',t('Your profile and account','ملفك الشخصي وحسابك')));const profile=form(details,t('Save profile','حفظ الملف'),async data=>{try{if(window.BookwellNative)await native('update_profile',{name:data.get('name')});else await firebase.updateProfile(auth.currentUser,{displayName:data.get('name')});await api('me','PATCH',{name:data.get('name'),phone:data.get('phone'),language:config.language});state.account=await api('me');message(t('Profile saved.','حُفظ الملف الشخصي.'));}catch(error){authError(error);}});field(profile.f,t('Your name','اسمك'),'name','text',state.account.user.name).maxLength=100;const phone=field(profile.f,t('Phone (optional)','الهاتف (اختياري)'),'phone','tel',state.account.user.phone||'');phone.required=false;phone.maxLength=30;profile.finish();details.append(el('p',state.account.user.email,'code'));
  const reset=button(t('Send password reset email','إرسال بريد إعادة تعيين كلمة المرور'),async()=>{try{if(window.BookwellNative)await native('reset_password',{email:state.account.user.email});else await firebase.sendPasswordResetEmail(auth,state.account.user.email);message(t('Check your email for the reset link.','تحقّق من بريدك للحصول على رابط إعادة التعيين.'));}catch(error){authError(error);}},'secondary');details.append(reset);
  const change=form(details,t('Verify a new email address','تأكيد عنوان بريد جديد'),async data=>{try{if(window.BookwellNative)await native('update_email',{email:data.get('email')});else await firebase.verifyBeforeUpdateEmail(auth.currentUser,data.get('email'));message(t('Verify the new email using the link sent there, then sign in again.','أكّد البريد الجديد عبر الرابط المُرسل إليه، ثم سجّل الدخول مجددًا.'));}catch(error){authError(error);}});field(change.f,t('New email address','عنوان البريد الجديد'),'email','email');change.finish();
  details.append(button(t('Delete my account','حذف حسابي'),async()=>{if(!confirm(t('Delete your Bookwell account and patient bookings? Owned clinics must be deleted first. This cannot be undone.','هل تريد حذف حساب بوكوِل ومواعيدك؟ يجب حذف العيادات التي تمتلكها أولًا. لا يمكن التراجع.')))return;await api('me','DELETE');if(window.BookwellNative)await native('delete_account');else await firebase.deleteUser(auth.currentUser);location.replace(location.pathname);},'danger'));app.append(details);

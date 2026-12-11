@@ -28,14 +28,14 @@ final class Store {
 	 * @param bool $force Install for an isolated test prefix even when the schema version is current.
 	 */
 	public static function install( bool $force = false ): void {
-		if ( ! $force && '2' === get_option( 'bw_clinic_schema' ) ) {
+		if ( ! $force && '3' === get_option( 'bw_clinic_schema' ) ) {
 			return; }
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 		$collation   = $wpdb->get_charset_collate();
 		$definitions = array(
 			'users'        => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT, firebase_uid varchar(128) NOT NULL, email varchar(200) NOT NULL, name varchar(100) NOT NULL, phone varchar(30) NOT NULL DEFAULT '', language varchar(5) NOT NULL DEFAULT 'en', created_at bigint(20) NOT NULL, UNIQUE KEY firebase_uid (firebase_uid)",
-			'clinics'      => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT, name varchar(100) NOT NULL, slug varchar(100) NOT NULL, timezone varchar(80) NOT NULL DEFAULT 'UTC', sample tinyint(1) NOT NULL DEFAULT 0, created_at bigint(20) NOT NULL, UNIQUE KEY slug (slug)",
+			'clinics'      => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT, name varchar(100) NOT NULL, slug varchar(100) NOT NULL, timezone varchar(80) NOT NULL DEFAULT 'UTC', creation_key varchar(64) NOT NULL DEFAULT '', sample tinyint(1) NOT NULL DEFAULT 0, created_at bigint(20) NOT NULL, UNIQUE KEY slug (slug)",
 			'members'      => 'id bigint(20) unsigned NOT NULL AUTO_INCREMENT, clinic_id bigint(20) unsigned NOT NULL, user_id bigint(20) unsigned NOT NULL, role varchar(20) NOT NULL, is_owner tinyint(1) NOT NULL DEFAULT 0, UNIQUE KEY membership (clinic_id,user_id)',
 			'appointments' => "id bigint(20) unsigned NOT NULL AUTO_INCREMENT, clinic_id bigint(20) unsigned NOT NULL, patient_id bigint(20) unsigned NOT NULL, dentist_id bigint(20) unsigned NOT NULL, starts_at bigint(20) NOT NULL, ends_at bigint(20) NOT NULL, mode varchar(10) NOT NULL, status varchar(24) NOT NULL, ticket varchar(12) NOT NULL, request_id varchar(64) NOT NULL, version bigint(20) unsigned NOT NULL DEFAULT 1, call_epoch varchar(40) NOT NULL DEFAULT '', created_at bigint(20) NOT NULL, KEY calendar (clinic_id,dentist_id,starts_at), KEY patient (clinic_id,patient_id), UNIQUE KEY booking_request (clinic_id,patient_id,request_id)",
 			'events'       => 'id bigint(20) unsigned NOT NULL AUTO_INCREMENT, clinic_id bigint(20) unsigned NOT NULL, appointment_id bigint(20) unsigned NOT NULL, user_id bigint(20) unsigned NOT NULL DEFAULT 0, kind varchar(40) NOT NULL, created_at bigint(20) NOT NULL, KEY clinic_cursor (clinic_id,id)',
@@ -53,7 +53,8 @@ final class Store {
 			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) ) !== $table ) {
 				return; }
 		}
-		update_option( 'bw_clinic_schema', '2', false );
+		if ( ! $force ) {
+			update_option( 'bw_clinic_schema', '3', false ); }
 	}
 	/** Membership is always resolved from the authenticated user and the requested clinic.
 	 *

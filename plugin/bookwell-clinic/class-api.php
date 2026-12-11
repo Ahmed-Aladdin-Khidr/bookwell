@@ -150,29 +150,50 @@ final class Api {
 		if ( 'GET' === $r->get_method() ) {
 			return self::account( $r ); }
 		global $wpdb;
-		$data     = $r->get_json_params();
-		$user     = self::user( $r );
-		$name     = sanitize_text_field( $data['name'] ?? '' );
-		$timezone = $data['timezone'] ?? 'UTC';
+		$data       = $r->get_json_params();
+		$user       = self::user( $r );
+		$name       = sanitize_text_field( $data['name'] ?? '' );
+		$timezone   = $data['timezone'] ?? 'UTC';
+		$request_id = $data['request_id'] ?? '';
+		if ( ! is_string( $request_id ) || ! preg_match( '/^[a-zA-Z0-9_-]{16,64}$/', $request_id ) ) {
+			return self::error( 'invalid_request' ); }
 		if ( strlen( $name ) < 2 || mb_strlen( $name ) > 100 || ! in_array( $timezone, \DateTimeZone::listIdentifiers(), true ) ) {
 			return self::error( 'invalid_clinic' ); }
 		$members = Store::table( 'members' );
-		if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$members} WHERE user_id=%d AND is_owner=1", $user ) ) >= 3 ) {
-			return self::error( 'workspace_limit', 429 ); }
-		$base = sanitize_title( $name );
-		$base = preg_match( '/^[a-z0-9-]+$/', $base ) ? $base : 'clinic';
-		$slug = substr( $base, 0, 60 ) . '-' . strtolower( wp_generate_password( 7, false, false ) );
+		$base    = sanitize_title( $name );
+		$base    = preg_match( '/^[a-z0-9-]+$/', $base ) ? $base : 'clinic';
+		$slug    = substr( $base, 0, 60 ) . '-' . strtolower( wp_generate_password( 7, false, false ) );
 		$wpdb->query( 'START TRANSACTION' );
+		$users   = Store::table( 'users' );
+		$clinics = Store::table( 'clinics' );
+		if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$users} WHERE id=%d FOR UPDATE", $user ) ) ) {
+			$wpdb->query( 'ROLLBACK' );
+			return self::error( 'not_allowed', 403 ); }
+		$existing = $wpdb->get_row( $wpdb->prepare( "SELECT c.id,c.slug,c.name,c.timezone FROM {$clinics} c JOIN {$members} m ON m.clinic_id=c.id WHERE m.user_id=%d AND m.is_owner=1 AND c.creation_key=%s", $user, $request_id ), ARRAY_A );
+		if ( $existing ) {
+			$wpdb->query( 'ROLLBACK' );
+			if ( $existing['name'] !== $name || $existing['timezone'] !== $timezone ) {
+				return self::error( 'request_conflict', 409 );
+			} return array(
+				'clinic_id' => (int) $existing['id'],
+				'slug'      => $existing['slug'],
+				'replayed'  => true,
+			); }
+		if ( (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$members} WHERE user_id=%d AND is_owner=1", $user ) ) >= 3 ) {
+			$wpdb->query( 'ROLLBACK' );
+			return self::error( 'workspace_limit', 429 ); }
+
 		if ( false === $wpdb->insert(
 			Store::table( 'clinics' ),
 			array(
-				'name'       => $name,
-				'slug'       => $slug,
-				'timezone'   => $timezone,
-				'sample'     => 0,
-				'created_at' => time(),
+				'name'         => $name,
+				'slug'         => $slug,
+				'timezone'     => $timezone,
+				'creation_key' => $request_id,
+				'sample'       => 0,
+				'created_at'   => time(),
 			),
-			array( '%s', '%s', '%s', '%d', '%d' )
+			array( '%s', '%s', '%s', '%s', '%d', '%d' )
 		) ) {
 			$wpdb->query( 'ROLLBACK' );
 			return self::error( 'save_failed', 503 ); }

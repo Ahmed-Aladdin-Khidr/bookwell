@@ -12,9 +12,10 @@ function bw_core_request($method,$actor,$clinic=0,$body=array(),$extra=array()){
 }
 $old_prefix=$wpdb->prefix;$wpdb->prefix='bwcore_'.bin2hex(random_bytes(6)).'_';
 try{
- Store::install(true);$ids=array();
+ $schema_before=get_option('bw_clinic_schema');Store::install(true);bw_assert($schema_before===get_option('bw_clinic_schema'),'Fixture schema isolation');$ids=array();
  foreach(array('owner','patient','staff','outsider')as$label){$wpdb->insert(Store::table('users'),array('firebase_uid'=>hash('sha256','fixture-'.$label),'email'=>$label.'@example.invalid','name'=>$label,'created_at'=>time()));bw_assert($wpdb->insert_id>0,'Create synthetic account');$ids[$label]=(int)$wpdb->insert_id;}
- $created=Api::clinics(bw_core_request('POST',$ids['owner'],0,array('name'=>'Synthetic clinic','timezone'=>'Africa/Cairo')));bw_assert($created instanceof WP_REST_Response && 201===$created->get_status(),'Create clinic');$data=$created->get_data();$clinic=$data['clinic_id'];
+ $created=Api::clinics(bw_core_request('POST',$ids['owner'],0,array('name'=>'Synthetic clinic','timezone'=>'Africa/Cairo','request_id'=>'fixture-clinic-0001')));bw_assert($created instanceof WP_REST_Response && 201===$created->get_status(),'Create clinic');$data=$created->get_data();$clinic=$data['clinic_id'];
+ $replayed=Api::clinics(bw_core_request('POST',$ids['owner'],0,array('name'=>'Synthetic clinic','timezone'=>'Africa/Cairo','request_id'=>'fixture-clinic-0001')));bw_assert(is_array($replayed)&&$replayed['clinic_id']===$clinic&&$replayed['replayed'],'Clinic retry idempotency');
  bw_assert(0===(int)$wpdb->get_var($wpdb->prepare('SELECT sample FROM '.Store::table('clinics').' WHERE id=%d',$clinic)),'Real clinic retention default');
  $join=Api::join(bw_core_request('POST',$ids['patient'],0,array('role'=>'dentist'),array('slug'=>$data['slug'])));bw_assert($clinic===$join['clinic_id'],'Patient joins clinic');bw_assert('patient'===Store::membership($clinic,$ids['patient'])['role'],'Client role escalation rejected');
  bw_assert(is_wp_error(Api::dashboard(bw_core_request('GET',$ids['outsider'],$clinic))),'Cross-tenant access rejected');
