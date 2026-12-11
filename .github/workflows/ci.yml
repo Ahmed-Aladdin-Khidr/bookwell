@@ -65,6 +65,8 @@ jobs:
           cp -R dist/wp-content/. /tmp/bookwell-wp/wp-content/
           PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:9430 -t /tmp/bookwell-wp tools/router.php > /tmp/bookwell-php.log 2>&1 &
           for attempt in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:9430/ > /dev/null; then break; fi; sleep 1; done
+      - name: Clinic workspace and account isolation
+        run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-clinic eval-file tools/clinic-core-check.php "$GITHUB_WORKSPACE"
       - name: Mobile pages and concurrent booking
         run: npm run test:e2e
       - name: Demo does not retain submitted personal details
