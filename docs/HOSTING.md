@@ -29,3 +29,5 @@ Reusable personal control-panel, SSL and DNS commands are documented in the care
 ## Live checks
 
 Dispatch Live site checks after initial DNS cutover. Subsequent successful main CI/deploy runs trigger it when BOOKWELL_HOSTED_LIVE is true. It runs the same browser and Lighthouse budgets against public HTTPS and saves runner country/Cloudflare trace with the reports. A US runner trace evidences a US test, not every real visitor. Failed live checks require investigation and do not reverse database changes automatically.
+
+The raw HTTP HEAD probe is diagnostic, not a browser-health gate: this zone may return a managed challenge to command-line clients. Its actual headers remain in the artifact. Standard browser tests must still load and validate the real WordPress pages; never skip their status/content/booking assertions or bypass a human check.

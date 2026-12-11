@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p live-evidence
           curl --fail --silent --show-error https://www.cloudflare.com/cdn-cgi/trace > live-evidence/runner-trace.txt
-          curl --fail --silent --show-error -I https://booking.aladdinpop.com/ > live-evidence/response-headers.txt
+          curl --silent --show-error -I https://booking.aladdinpop.com/ > live-evidence/response-headers.txt
       - name: Public mobile pages and fictional booking flows
         run: npm run test:e2e
       - name: Public mobile Lighthouse budgets
