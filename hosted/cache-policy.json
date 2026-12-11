@@ -1,0 +1,1 @@
+{"pgcache.enabled":false,"pgcache.reject.uri":["/book/","/wp-json/","/wp-admin/","/wp-login.php"]}

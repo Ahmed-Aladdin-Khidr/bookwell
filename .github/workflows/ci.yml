@@ -24,6 +24,8 @@ jobs:
         run: find plugin theme site hosted tools -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: WordPress Coding Standards
         run: vendor/bin/phpcs -q
+      - name: Managed rewrite block regression tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Unit tests
         run: vendor/bin/phpunit
       - name: Blueprint and theme JSON
