@@ -17,6 +17,7 @@ add_action(
 		$base = plugin_dir_url( __FILE__ ) . 'assets/';
 		wp_enqueue_style( 'aladdin-ui-tokens', $base . 'tokens.css', array(), (string) filemtime( __DIR__ . '/assets/tokens.css' ) );
 		wp_enqueue_style( 'aladdin-contact', $base . 'contact-dock.css', array( 'aladdin-ui-tokens' ), (string) filemtime( __DIR__ . '/assets/contact-dock.css' ) );
+		wp_add_inline_style( 'aladdin-contact', 'main .au-contact-dock.au-contact-inline{z-index:auto;scroll-margin-block-start:96px}@media(max-width:900px){main .au-contact-dock{z-index:auto;scroll-margin-block-start:96px}}' );
 		wp_enqueue_script( 'aladdin-contact', $base . 'contact-dock.js', array(), (string) filemtime( __DIR__ . '/assets/contact-dock.js' ), true );
 	}
 );

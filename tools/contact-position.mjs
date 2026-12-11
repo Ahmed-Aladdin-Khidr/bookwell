@@ -14,6 +14,9 @@ export async function verifyContactPosition(page,base){
    const toggle=dock.locator('.au-contact-toggle');
    if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();
    assert.equal(await dock.evaluate(e=>e.getBoundingClientRect().bottom<=document.querySelector('footer').getBoundingClientRect().top+1),true,'Expanded panel fits before footer');
+   await dock.evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}));
+   const reach=await dock.locator('.au-contact-toggle').evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {ok:hit?.closest('.au-contact-toggle')===e,top:r.top,bottom:r.bottom,hit:hit?.className,margin:getComputedStyle(e.parentElement).scrollMarginBlockStart}});
+   assert.equal(reach.ok,true,JSON.stringify({width,path,...reach}));
    if(path==='/book/')assert.equal(await dock.evaluate(e=>e.getBoundingClientRect().top>=document.querySelector('.bookwell').getBoundingClientRect().bottom),true,'Contact must follow, not overlap booking form');
   }else assert.equal(await dock.evaluate(e=>getComputedStyle(e).position),'fixed');
   checks.push({width,path,insideMain:true,beforeFooter:true,noDuplicate:true});
