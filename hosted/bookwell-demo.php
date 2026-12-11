@@ -20,7 +20,7 @@ add_action( 'plugins_loaded', function () {
 			wp_die( 'Bookwell deployment is incomplete.', 'Deployment unavailable', array( 'response' => 503 ) );
 		}
 	}
-	foreach ( array( 'speed-security-toolkit/speed-security-toolkit.php', 'aladdin-site-tools/aladdin-site-tools.php' ) as $plugin ) {
+	foreach ( array( 'speed-security-toolkit/speed-security-toolkit.php', 'aladdin-site-tools/aladdin-site-tools.php', 'bookwell-usage/bookwell-usage.php' ) as $plugin ) {
 		if ( ! is_plugin_active( $plugin ) ) {
 			$result = activate_plugin( $plugin );
 			if ( is_wp_error( $result ) ) { wp_die( 'A shared plugin could not be activated.', 'Deployment unavailable', array( 'response' => 503 ) ); }
