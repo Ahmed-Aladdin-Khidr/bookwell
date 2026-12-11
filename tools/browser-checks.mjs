@@ -36,3 +36,16 @@ export async function verifyBooking(page,base){
  const without=await request.post(base+'/wp-json/bookwell/v1/bookings',{data:payload});assert.equal(without.status(),401);
  return {outcomes,withoutNonce:without.status(),date:chosen.date};
 }
+
+export async function verifyBookingUI(page,base){
+ await page.goto(base+'/book/?ap_notrack=1',{waitUntil:'load',timeout:25000});
+ await page.locator('.bookwell-day').nth(1).click();
+ await page.locator('.bookwell-slot').first().waitFor({timeout:10000});
+ await page.locator('.bookwell-slot').first().click();
+ await page.locator('.bookwell [name=name]').fill('Fictional visitor');
+ await page.locator('.bookwell [name=email]').fill('fictional@example.com');
+ await page.getByRole('button',{name:'Confirm booking',exact:true}).click();
+ await page.locator('.bookwell-done').waitFor({timeout:10000});
+ assert.match(await page.locator('.bookwell-done').innerText(),/No email was sent/);
+ return {confirmed:true,noEmailClaim:true,calendarDownload:await page.locator('.bookwell-ics').getAttribute('download')};
+}

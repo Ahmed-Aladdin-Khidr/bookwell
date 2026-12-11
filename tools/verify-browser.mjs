@@ -1,10 +1,10 @@
 import fs from 'node:fs';
-import {verifyPages,verifyBooking} from './browser-checks.mjs';
+const {verifyPages,verifyBooking,verifyBookingUI}=await import('./browser-checks.mjs?v='+fs.statSync(new URL('./browser-checks.mjs',import.meta.url)).mtimeMs);
 export default async(browser,c)=>{
  const page=await browser.contexts()[0].newPage();const result={base:c.base,at:new Date().toISOString(),pages:[],booking:null,errors:[]};
  page.on('pageerror',e=>result.errors.push(String(e)));
  try{
-  result.pages=await verifyPages(page,c.base);result.booking=await verifyBooking(page,c.base);
+  result.pages=await verifyPages(page,c.base);result.booking=await verifyBooking(page,c.base);result.bookingUI=await verifyBookingUI(page,c.base);
   if(c.mobileScreenshot)await page.screenshot({path:c.mobileScreenshot,fullPage:true});
   await page.setViewportSize({width:1440,height:1000});await page.goto(c.base+'/?ap_notrack=1',{waitUntil:'load'});
   if(c.desktopScreenshot)await page.screenshot({path:c.desktopScreenshot,fullPage:true});
