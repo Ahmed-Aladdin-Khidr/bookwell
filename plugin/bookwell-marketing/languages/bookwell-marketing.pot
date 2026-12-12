@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T17:25:20+00:00\n"
+"POT-Creation-Date: 2026-12-12T17:49:06+00:00\n"
 "Project-Id-Version: Bookwell platform marketing 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-marketing\n"
 "X-Domain: bookwell-marketing\n"
@@ -46,25 +46,4 @@ msgstr ""
 
 #: bookwell-marketing.php:62
 msgid "Bookwell clinic management by Ahmed Aladdin"
-msgstr ""
-
-#: bookwell-marketing.php:149
-msgid "Get the app"
-msgstr ""
-
-#: bookwell-marketing.php:150
-msgid "Platform"
-msgstr ""
-
-#: bookwell-marketing.php:151
-msgid "How it works"
-msgstr ""
-
-#: bookwell-marketing.php:152
-msgid "Contact Aladdin"
-msgstr ""
-
-#: bookwell-marketing.php:153
-#: home-design.php:111
-msgid "Open app"
 msgstr ""

@@ -8,6 +8,7 @@
   <file>plugin/bookwell-pwa</file>
   <file>plugin/aladdin-site-tools</file>
   <file>theme/brightsmile</file>
+  <file>theme/bookwell</file>
   <arg name="extensions" value="php"/>
   <arg value="sp"/>
   <rule ref="WordPress"/>
