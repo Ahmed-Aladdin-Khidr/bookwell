@@ -28,10 +28,11 @@ add_action(
 		$app_script = add_query_arg( 'ver', (string) filemtime( __DIR__ . '/assets/app.js' ), $assets . 'app.js' );
 		$app_style  = add_query_arg( 'ver', (string) filemtime( __DIR__ . '/assets/app.css' ), $assets . 'app.css' );
 		$config     = array(
-			'features' => array( 'video' => class_exists( Calls::class ) ),
-			'api'      => rest_url( 'bookwell-clinic/v1/' ),
-			'language' => $arabic ? 'ar' : 'en',
-			'home'     => home_url( '/' ),
+			'features'             => array( 'video' => class_exists( Calls::class ) ),
+			'accountDeletionAsset' => add_query_arg( 'ver', (string) filemtime( __DIR__ . '/assets/account-deletion.js' ), plugins_url( 'assets/account-deletion.js', BOOKWELL_CLINIC_FILE ) ),
+			'api'                  => rest_url( 'bookwell-clinic/v1/' ),
+			'language'             => $arabic ? 'ar' : 'en',
+			'home'                 => home_url( '/' ),
 		);
 		?><!doctype html>
 <html lang="<?php echo $arabic ? 'ar' : 'en'; ?>" dir="<?php echo $arabic ? 'rtl' : 'ltr'; ?>">
