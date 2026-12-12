@@ -71,7 +71,9 @@ final class Auth {
 				global $wpdb;
 				$table = Store::table( 'users' );
 				$uid   = hash( 'sha256', $config['projectId'] . ':' . $identity['uid'] );
-				$user  = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE firebase_uid=%s", $uid ), ARRAY_A );
+				if ( get_transient( 'bw_deleted_' . $uid ) ) {
+					return new \WP_Error( 'account_deleted', 'This account was deleted.', array( 'status' => 401 ) ); }
+				$user = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE firebase_uid=%s", $uid ), ARRAY_A );
 				if ( ! $user && 'POST' === $request->get_method() && '/bookwell-clinic/v1/session' === $request->get_route() ) {
 					$wpdb->insert(
 						$table,
