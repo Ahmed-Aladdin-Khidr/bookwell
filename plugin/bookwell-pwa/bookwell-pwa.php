@@ -62,6 +62,6 @@ add_action(
 function head(): void {
 	$arabic = str_starts_with( wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH ), '/ar/' );
 	// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Same fixed asset is used by the isolated shell, which excludes wp_head.
-	printf( '<link rel="manifest" href="%s"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bookwell"><script defer src="%s"></script>', esc_url( home_url( $arabic ? '/ar/manifest.webmanifest' : '/manifest.webmanifest' ) ), esc_url( plugins_url( 'assets/install.js', __FILE__ ) ) );
+	printf( '<link rel="manifest" href="%s"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bookwell"><script defer src="%s"></script>', esc_url( home_url( $arabic ? '/ar/manifest.webmanifest' : '/manifest.webmanifest' ) ), esc_url( add_query_arg( 'ver', (string) filemtime( __DIR__ . '/assets/install.js' ), plugins_url( 'assets/install.js', __FILE__ ) ) ) );
 }
 add_action( 'wp_head', __NAMESPACE__ . '\\head' );

@@ -295,7 +295,8 @@ final class Api {
 			$staff = $wpdb->get_results( $wpdb->prepare( "SELECT m.user_id,m.role,u.name FROM {$members} m JOIN {$users} u ON u.id=m.user_id WHERE m.clinic_id=%d AND m.role IN ('dentist','receptionist') ORDER BY m.id", self::id( $r ) ), ARRAY_A );
 			if ( 'patient' === $member['role'] ) {
 				foreach ( $staff as &$person ) {
-						$person['name'] = '';
+					if ( 'dentist' !== $person['role'] ) {
+						$person['name'] = ''; }
 				} unset( $person ); }
 			$clinic = $wpdb->get_row( $wpdb->prepare( "SELECT id,name,slug,timezone,sample FROM {$clinics} WHERE id=%d", self::id( $r ) ), ARRAY_A );
 			return array(
@@ -386,7 +387,7 @@ final class Api {
 			'expires_in' => DAY_IN_SECONDS,
 		);
 	}
-	/** One-time staff invitation redemption against the verified Google email.
+	/** One-time staff invitation redemption against the verified account email.
 	 *
 	 * @param \WP_REST_Request $r Authenticated REST request.
 	 */
