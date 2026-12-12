@@ -3,6 +3,8 @@
  * Plugin Name: Bookwell release downloads
  * Description: Last-good verified Android downloads and free iOS/web installation guidance.
  * Version: 0.1.0
+ * Text Domain: bookwell-downloads
+ * Domain Path: /languages
  *
  * @package BookwellDownloads
  */
@@ -11,6 +13,12 @@ namespace Bookwell\Downloads;
 
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/class-release.php';
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'bookwell-downloads', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
 /** Fetch outside page rendering. Failures preserve the last verified release. */
 function refresh(): void {
 	$response = wp_remote_get(
@@ -36,7 +44,7 @@ add_filter(
 	static function ( $schedules ) {
 		$schedules['bookwell_fifteen_minutes'] = array(
 			'interval' => 900,
-			'display'  => 'Every fifteen minutes',
+			'display'  => __( 'Every fifteen minutes', 'bookwell-downloads' ),
 		);
 		return $schedules;
 	}
@@ -54,14 +62,32 @@ add_action( 'bookwell_refresh_app_release', __NAMESPACE__ . '\\refresh' );
  * @param bool $arabic Arabic output.
  */
 function android_content( bool $arabic ): string {
-	$text    = static fn( $en, $ar )=>$arabic ? $ar : $en;
+	$switched = switch_to_locale( $arabic ? 'ar' : 'en_US' );
+	try {
+		return render_android_content();
+	} finally {
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+	}
+}
+/** Render validated release information in the current WordPress locale. */
+function render_android_content(): string {
 	$release = get_option( 'bookwell_verified_app_release', array() );
 	$out     = '';
 	if ( is_array( $release ) && Release::valid( $release ) ) {
 		$apk  = $release['android'];
-		$out .= '<p><a class="wp-element-button" data-bookwell-download="android" href="' . esc_url( $apk['url'] ) . '">' . esc_html( $text( 'Download signed Android APK', 'تنزيل ملف Android الموقّع' ) ) . '</a></p><p>' . esc_html( $text( 'Version ', 'الإصدار ' ) . $release['version'] . ' · ' . number_format( $apk['bytes'] / 1048576, 1 ) . ' MB · Android API ' . $apk['minSdk'] . '+' ) . '</p><details><summary>' . esc_html( $text( 'Verify the download', 'تحقّق من التنزيل' ) ) . '</summary><p>SHA-256</p><code style="overflow-wrap:anywhere">' . esc_html( $apk['sha256'] ) . '</code></details>';
+		$out .= '<p><a class="wp-element-button" data-bookwell-download="android" href="' . esc_url( $apk['url'] ) . '">' . esc_html( __( 'Download signed Android APK', 'bookwell-downloads' ) ) . '</a></p><p>' . esc_html(
+			sprintf(
+			/* translators: 1: app version, 2: download size in megabytes, 3: minimum Android API level. */
+				__( 'Version %1$s · %2$s MB · Android API %3$s+', 'bookwell-downloads' ),
+				$release['version'],
+				number_format_i18n( $apk['bytes'] / 1048576, 1 ),
+				number_format_i18n( $apk['minSdk'] )
+			)
+		) . '</p><details><summary>' . esc_html( __( 'Verify the download', 'bookwell-downloads' ) ) . '</summary><p>SHA-256</p><code style="overflow-wrap:anywhere">' . esc_html( $apk['sha256'] ) . '</code></details>';
 	} else {
-		$out .= '<p>' . esc_html( $text( 'The verified Android download is being prepared. Use the web app now.', 'جارٍ تجهيز تنزيل Android الموثّق. استخدم تطبيق الويب الآن.' ) ) . '</p>'; }
+		$out .= '<p>' . esc_html( __( 'The verified Android download is being prepared. Use the web app now.', 'bookwell-downloads' ) ) . '</p>'; }
 	return $out;
 }
 add_action(
@@ -89,12 +115,11 @@ add_action(
 add_shortcode(
 	'bookwell_downloads',
 	static function () {
-		$arabic = str_starts_with( wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH ), '/ar/' );
-		$text   = static fn( $en, $ar )=>$arabic ? $ar : $en;
-		$out    = '<section aria-label="' . esc_attr( $text( 'Bookwell downloads', 'تنزيل بوكوِل' ) ) . '"><h2>Android</h2>';
+		$arabic = 'ar' === get_locale();
+		$out    = '<section aria-label="' . esc_attr( __( 'Bookwell downloads', 'bookwell-downloads' ) ) . '"><h2>Android</h2>';
 		wp_enqueue_script( 'bookwell-download-refresh', plugins_url( 'assets/downloads.js', __FILE__ ), array(), '0.1.0', true );
 		$out .= '<div data-bookwell-android data-endpoint="' . esc_url( rest_url( 'bookwell-downloads/v1/latest' ) ) . '" data-language="' . ( $arabic ? 'ar' : 'en' ) . '" style="min-height:256px">' . android_content( $arabic ) . '</div>';
-		$out .= '<p>' . esc_html( $text( 'APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate.', 'التثبيت خارج Google Play. قد يطلب الجهاز السماح بالتثبيت من المتصفح. ثبّت هذا الملف الموقّع فقط؛ تستخدم التحديثات التطبيق وشهادة التوقيع نفسيهما.' ) ) . '</p><p>' . esc_html( $text( 'Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable.', 'يعتمد التثبيت أيضًا على جهازك ومتطلبات التحقق من مطوّري Android في منطقتك. استخدم تطبيق الويب إذا تعذّر تثبيت الملف.' ) ) . ' <a href="https://developer.android.com/developer-verification">Android installation requirements</a></p><h2>iPhone / iPad</h2><p>' . esc_html( $text( 'Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available.', 'افتح بوكوِل في Safari، ثم مشاركة، ثم إضافة إلى الشاشة الرئيسية. هذا تطبيق الويب المجاني القابل للتثبيت. لا يتوفر تنزيل عام لتطبيق iOS أصلي.' ) ) . '</p><h2>' . esc_html( $text( 'Web app', 'تطبيق الويب' ) ) . '</h2><p><a class="wp-element-button" href="' . esc_url( home_url( $arabic ? '/ar/app/' : '/app/' ) ) . '">' . esc_html( $text( 'Open Bookwell', 'افتح بوكوِل' ) ) . '</a></p><p>' . esc_html( $text( 'Your account and clinic records stay on the same platform across supported screens. An internet connection is required.', 'حسابك وبيانات عيادتك على المنصة نفسها عبر الشاشات المدعومة. يلزم الاتصال بالإنترنت.' ) ) . '</p></section>';
+		$out .= '<p>' . esc_html( __( 'APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate.', 'bookwell-downloads' ) ) . '</p><p>' . esc_html( __( 'Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable.', 'bookwell-downloads' ) ) . ' <a href="https://developer.android.com/developer-verification">' . esc_html__( 'Android installation requirements', 'bookwell-downloads' ) . '</a></p><h2>iPhone / iPad</h2><p>' . esc_html( __( 'Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available.', 'bookwell-downloads' ) ) . '</p><h2>' . esc_html( __( 'Web app', 'bookwell-downloads' ) ) . '</h2><p><a class="wp-element-button" href="' . esc_url( home_url( $arabic ? '/ar/app/' : '/app/' ) ) . '">' . esc_html( __( 'Open Bookwell', 'bookwell-downloads' ) ) . '</a></p><p>' . esc_html( __( 'Your account and clinic records stay on the same platform across supported screens. An internet connection is required.', 'bookwell-downloads' ) ) . '</p></section>';
 		return $out;
 	}
 );
