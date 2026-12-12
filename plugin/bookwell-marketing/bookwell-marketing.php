@@ -40,12 +40,12 @@ add_action(
 			'og:description'  => $description,
 			'og:type'         => 'website',
 			'og:url'          => $url,
-			'og:image'        => get_theme_file_uri( 'assets/og.jpg' ),
+			'og:image'        => add_query_arg( 'ver', (string) filemtime( get_theme_file_path( 'assets/og.jpg' ) ), get_theme_file_uri( 'assets/og.jpg' ) ),
 			'og:image:width'  => '1200',
 			'og:image:height' => '630',
 			'og:image:alt'    => 'Bookwell clinic management by Ahmed Aladdin',
 			'twitter:card'    => 'summary_large_image',
-			'twitter:image'   => get_theme_file_uri( 'assets/og.jpg' ),
+			'twitter:image'   => add_query_arg( 'ver', (string) filemtime( get_theme_file_path( 'assets/og.jpg' ) ), get_theme_file_uri( 'assets/og.jpg' ) ),
 		) as $key => $value ) {
 			printf( '<meta %s="%s" content="%s">' . "\n", str_starts_with( $key, 'og:' ) ? 'property' : 'name', esc_attr( $key ), esc_attr( $value ) );
 		}
