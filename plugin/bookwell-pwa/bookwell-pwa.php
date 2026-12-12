@@ -24,8 +24,8 @@ function manifest( bool $arabic ): array {
 		'start_url'        => $arabic ? '/ar/app/' : '/app/',
 		'scope'            => '/',
 		'display'          => 'standalone',
-		'background_color' => '#FBF8F3',
-		'theme_color'      => '#0e5e6f',
+		'background_color' => '#F6FAF8',
+		'theme_color'      => '#176b64',
 		'icons'            => array(
 			array(
 				'src'     => get_theme_file_uri( 'assets/bookwell-icon-512.png' ),
