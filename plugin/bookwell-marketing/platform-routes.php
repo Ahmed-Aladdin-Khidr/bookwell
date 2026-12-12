@@ -10,11 +10,13 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'template_redirect',
 	static function () {
-		if ( is_page( 'book' ) ) {
+		$path = untrailingslashit( wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH ) );
+		$base = untrailingslashit( wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ?? '' );
+		if ( is_page( 'book' ) || $base . '/book' === $path ) {
 			wp_safe_redirect( home_url( '/app/' ), 301 );
 			exit;
 		}
-		if ( is_page( array( 'home', 'about', 'services' ) ) || is_singular( 'bookwell_service' ) || is_post_type_archive( 'bookwell_service' ) ) {
+		if ( in_array( $path, array( $base . '/home', $base . '/about', $base . '/services' ), true ) || is_page( array( 'home', 'about', 'services' ) ) || is_singular( 'bookwell_service' ) || is_post_type_archive( 'bookwell_service' ) ) {
 			wp_safe_redirect( home_url( '/' ), 301 );
 			exit;
 		}
