@@ -18,7 +18,7 @@ add_action(
 function setup_page(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return; }
-	echo '<div class="wrap"><h1>Bookwell platform setup</h1><p>This installs the editable English/Arabic platform and privacy pages, updates Contact Aladdin, and selects the platform home. Existing privacy/contact content and front-page settings are backed up. Clinic users and records are preserved.</p><p>Run only after release acceptance. Repeating preserves editorial page content.</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+	echo '<div class="wrap"><h1>Bookwell platform setup</h1><p>This installs the editable English/Arabic platform and privacy pages, updates Contact Aladdin, and selects the platform home. Existing privacy/contact content and front-page settings are backed up. Clinic users and records are preserved.</p><p>Run only after release acceptance. The first product-design upgrade backs up and replaces the two managed home pages. Later runs preserve editorial changes.</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 	echo '<input type="hidden" name="action" value="bookwell_platform_setup">';
 	wp_nonce_field( 'bookwell_platform_setup' );
 	submit_button( 'Install or verify platform pages' );
