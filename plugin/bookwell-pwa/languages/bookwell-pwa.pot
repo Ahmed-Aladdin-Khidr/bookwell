@@ -1,0 +1,47 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Bookwell installable web app plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T18:12:19+00:00\n"
+"Project-Id-Version: Bookwell installable web app 0.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-pwa\n"
+"X-Domain: bookwell-pwa\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: bookwell-pwa.php:3
+msgid "Bookwell installable web app"
+msgstr ""
+
+#. Description of the plugin
+#: bookwell-pwa.php:4
+msgid "Free standalone installation, with no offline clinic-record storage."
+msgstr ""
+
+#: bookwell-pwa.php:40
+#: bookwell-pwa.php:41
+#: bookwell-pwa.php:110
+msgid "Bookwell"
+msgstr ""
+
+#: bookwell-pwa.php:66
+msgid "Bookwell — Offline"
+msgstr ""
+
+#: bookwell-pwa.php:66
+msgid "Connect to your clinic"
+msgstr ""
+
+#: bookwell-pwa.php:66
+msgid "You are offline. Reconnect and reload to use Bookwell. Clinic records are not stored offline."
+msgstr ""
+
+#: bookwell-pwa.php:66
+msgid "Try again"
+msgstr ""

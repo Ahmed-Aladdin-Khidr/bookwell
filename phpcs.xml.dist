@@ -14,5 +14,5 @@
   <rule ref="WordPress"/>
   <config name="minimum_wp_version" value="6.4"/>
   <rule ref="WordPress.Files.FileName.InvalidClassFileName"><exclude-pattern>*</exclude-pattern></rule>
-  <rule ref="WordPress.WP.I18n"><properties><property name="text_domain" type="array"><element value="bookwell"/><element value="bookwell-marketing"/><element value="bookwell-downloads"/><element value="bookwell-platform"/><element value="brightsmile"/><element value="aladdin-site-tools"/></property></properties></rule>
+  <rule ref="WordPress.WP.I18n"><properties><property name="text_domain" type="array"><element value="bookwell"/><element value="bookwell-marketing"/><element value="bookwell-downloads"/><element value="bookwell-pwa"/><element value="bookwell-platform"/><element value="brightsmile"/><element value="aladdin-site-tools"/></property></properties></rule>
 </ruleset>
