@@ -1,0 +1,79 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Bookwell release downloads plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T17:40:22+00:00\n"
+"Project-Id-Version: Bookwell release downloads 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-downloads\n"
+"X-Domain: bookwell-downloads\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: bookwell-downloads.php:3
+msgid "Bookwell release downloads"
+msgstr ""
+
+#. Description of the plugin
+#: bookwell-downloads.php:4
+msgid "Last-good verified Android downloads and free iOS/web installation guidance."
+msgstr ""
+
+#: bookwell-downloads.php:47
+msgid "Every fifteen minutes"
+msgstr ""
+
+#: bookwell-downloads.php:80
+msgid "Download signed Android APK"
+msgstr ""
+
+#. translators: 1: app version, 2: download size in megabytes, 3: minimum Android API level.
+#: bookwell-downloads.php:83
+#, php-format
+msgid "Version %1$s · %2$s MB · Android API %3$s+"
+msgstr ""
+
+#: bookwell-downloads.php:88
+msgid "Verify the download"
+msgstr ""
+
+#: bookwell-downloads.php:90
+msgid "The verified Android download is being prepared. Use the web app now."
+msgstr ""
+
+#: bookwell-downloads.php:119
+msgid "Bookwell downloads"
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate."
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable."
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Android installation requirements"
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available."
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Web app"
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Open Bookwell"
+msgstr ""
+
+#: bookwell-downloads.php:122
+msgid "Your account and clinic records stay on the same platform across supported screens. An internet connection is required."
+msgstr ""

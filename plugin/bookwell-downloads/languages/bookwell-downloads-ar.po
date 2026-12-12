@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Bookwell downloads 0.1.0\nPO-Revision-Date: 2026-12-12 00:00+0000\nLast-Translator: Ahmed Aladdin\nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "Download signed Android APK"
+msgstr "تنزيل ملف Android الموقّع"
+
+msgid "Verify the download"
+msgstr "تحقّق من التنزيل"
+
+msgid "The verified Android download is being prepared. Use the web app now."
+msgstr "جارٍ تجهيز تنزيل Android الموثّق. استخدم تطبيق الويب الآن."
+
+msgid "Bookwell downloads"
+msgstr "تنزيل بوكوِل"
+
+msgid "APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate."
+msgstr "التثبيت خارج Google Play. قد يطلب الجهاز السماح بالتثبيت من المتصفح. ثبّت هذا الملف الموقّع فقط؛ تستخدم التحديثات التطبيق وشهادة التوقيع نفسيهما."
+
+msgid "Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable."
+msgstr "يعتمد التثبيت أيضًا على جهازك ومتطلبات التحقق من مطوّري Android في منطقتك. استخدم تطبيق الويب إذا تعذّر تثبيت الملف."
+
+msgid "Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available."
+msgstr "افتح بوكوِل في Safari، ثم مشاركة، ثم إضافة إلى الشاشة الرئيسية. هذا تطبيق الويب المجاني القابل للتثبيت. لا يتوفر تنزيل عام لتطبيق iOS أصلي."
+
+msgid "Web app"
+msgstr "تطبيق الويب"
+
+msgid "Open Bookwell"
+msgstr "افتح بوكوِل"
+
+msgid "Your account and clinic records stay on the same platform across supported screens. An internet connection is required."
+msgstr "حسابك وبيانات عيادتك على المنصة نفسها عبر الشاشات المدعومة. يلزم الاتصال بالإنترنت."
+
+#, php-format
+msgid "Version %1$s · %2$s MB · Android API %3$s+"
+msgstr "الإصدار %1$s · %2$s ميجابايت · واجهة Android %3$s+"
+
+msgid "Every fifteen minutes"
+msgstr "كل خمس عشرة دقيقة"
+
+msgid "Android installation requirements"
+msgstr "متطلبات تثبيت Android"
+
