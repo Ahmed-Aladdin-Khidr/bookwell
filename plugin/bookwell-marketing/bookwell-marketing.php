@@ -11,6 +11,7 @@ namespace Bookwell\Marketing;
 
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/setup.php';
+require_once __DIR__ . '/home-design.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }
@@ -84,6 +85,7 @@ add_filter(
 		$labels = array(
 			'Get the app'     => 'استخدم التطبيق',
 			'Platform'        => 'المنصة',
+			'How it works'    => 'كيف يعمل',
 			'Contact Aladdin' => 'تواصل مع علاء الدين',
 			'Open app'        => 'افتح التطبيق',
 			'العربية'         => 'English',
@@ -93,6 +95,7 @@ add_filter(
 			$html = str_replace( $label, $labels[ $label ], $html ); }
 		$urls = array(
 			'/'           => '/ar/',
+			'/#workflow'  => '/ar/#workflow',
 			'/ar/'        => '/',
 			'/app/'       => '/ar/app/',
 			'/downloads/' => '/ar/downloads/',

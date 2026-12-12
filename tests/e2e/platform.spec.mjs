@@ -7,7 +7,7 @@ test('platform public pages are bilingual, crawlable and usable at both screen s
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.locator('html')).toHaveAttribute('lang',path.startsWith('/ar/')?'ar':'en');await expect(page.locator('.bookwell-demo-notice')).toHaveCount(0);
   const contact=page.locator('#contact-aladdin');await expect(contact).toHaveCount(1);expect(await contact.evaluate(e=>!!e.closest('main'))).toBe(true);
  }
- await page.goto('/');await expect(page.locator('main')).toContainText('Create your free clinic');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
+ await page.goto('/');await expect(page.locator('main')).toContainText('Create your free clinic');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('.bw-product')).toHaveCount(1);await expect(page.locator('.bw-role-card')).toHaveCount(3);await expect(page.locator('.bw-faq-item')).toHaveCount(5);await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
  await page.goto('/ar/');await expect(page.locator('html')).toHaveAttribute('dir','rtl');await expect(page.locator('main')).toContainText('أنشئ عيادتك مجانًا');
  const response=await page.goto('/app/');expect(response.headers()['cache-control']).toContain('no-store');expect(response.headers()['x-robots-tag']).toContain('noindex');
  for(const selector of ['script[src*="/app.js"]','link[href*="/app.css"]']){const node=page.locator(selector);const uri=await node.getAttribute(selector.startsWith('script')?'src':'href');expect(new URL(uri,page.url()).searchParams.get('ver')).toMatch(/^\d+$/);}
