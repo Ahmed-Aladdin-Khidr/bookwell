@@ -38,7 +38,7 @@ function aladdin_site_tools_contact_markup(): string {
 	?>
 	<aside id="contact-aladdin" class="au-contact-dock <?php echo $inline ? 'au-contact-inline' : ''; ?>" aria-label="Contact the developer">
 		<button class="au-contact-toggle" type="button" aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-controls="aladdin-contact-panel">Contact Ahmed · More projects</button>
-		<section id="aladdin-contact-panel" class="au-contact-panel" aria-labelledby="aladdin-contact-title" <?php echo $open ? '' : 'hidden'; ?>>
+		<section data-clarity-mask="true" id="aladdin-contact-panel" class="au-contact-panel" aria-labelledby="aladdin-contact-title" <?php echo $open ? '' : 'hidden'; ?>>
 			<button class="au-contact-close" type="button" aria-label="Close contact panel">×</button>
 			<img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . 'assets/lamp-shield.svg' ); ?>" width="36" height="36" alt="Ahmed Aladdin" loading="lazy">
 			<h2 id="aladdin-contact-title">Let’s build your next project</h2>
@@ -55,7 +55,7 @@ function aladdin_site_tools_contact_markup(): string {
 				<label for="aa-message">Your project or question<textarea id="aa-message" name="message" required minlength="5" maxlength="4000"></textarea></label>
 				<div class="au-contact-hp" aria-hidden="true"><label for="aa-website">Website<input id="aa-website" name="website" tabindex="-1" autocomplete="off"></label></div>
 				<input type="hidden" name="site" value="bookwell">
-				<p class="au-contact-privacy">This is a real enquiry to Ahmed, separate from the fictional booking demo. Your name, email and message are kept so I can reply, until you ask me to remove them.</p>
+				<p class="au-contact-privacy">Your name, email and project enquiry are kept so Ahmed can reply, until you ask him to remove them. Please do not send patient or medical information.</p>
 				<button class="au-contact-send" type="submit">Send to Ahmed</button>
 				<p class="au-contact-status" role="status" aria-live="polite"></p>
 			</form>

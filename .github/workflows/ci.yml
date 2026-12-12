@@ -81,6 +81,13 @@ jobs:
           if grep -Eq 'fictional@example.com|Fictional test visitor|000000|Synthetic test' /tmp/bookwell-bookings.txt; then exit 1; fi
       - name: Mobile and desktop Lighthouse budgets (three runs each)
         run: npm run test:performance
+      - name: Platform marketing migration and mobile/desktop acceptance
+        run: |
+          wp --path=/tmp/bookwell-wp plugin activate bookwell-clinic bookwell-marketing
+          wp --path=/tmp/bookwell-wp eval-file tools/install-clinic-marketing.php
+          BOOKWELL_PLATFORM=1 npx playwright test platform.spec.mjs
+          mv performance-reports performance-reports-legacy
+          BOOKWELL_PERFORMANCE_PATHS='["/","/ar/"]' npm run test:performance
       - name: Preserve browser and Lighthouse evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,6 +98,7 @@ jobs:
             playwright-report/
             test-results/
             performance-reports/
+            performance-reports-legacy/
             /tmp/bookwell-php.log
       - uses: actions/upload-artifact@v4
         with: { name: hosted-release, path: dist/ }

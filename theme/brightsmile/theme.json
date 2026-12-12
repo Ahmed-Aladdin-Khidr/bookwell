@@ -268,12 +268,29 @@
       "name": "footer",
       "title": "Footer",
       "area": "footer"
+    },
+    {
+      "name": "platform-header",
+      "title": "Platform header",
+      "area": "header"
+    },
+    {
+      "name": "platform-footer",
+      "title": "Platform footer",
+      "area": "footer"
     }
   ],
   "customTemplates": [
     {
       "name": "page-landing",
       "title": "Landing (full width, no title)",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "platform",
+      "title": "Bookwell platform",
       "postTypes": [
         "page"
       ]
