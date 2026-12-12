@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[1];out=ROOT/'dist';content=out/'wp-content
 if out.exists():shutil.rmtree(out)
 for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
+shutil.copytree(ROOT/'plugin/bookwell-pwa',content/'plugins/bookwell-pwa')
 shutil.copytree(ROOT/'plugin/bookwell-usage',content/'plugins/bookwell-usage')
 shutil.copytree(ROOT/'plugin/bookwell-clinic',content/'plugins/bookwell-clinic')
 jwt=content/'plugins/bookwell-clinic/vendor/php-jwt'
