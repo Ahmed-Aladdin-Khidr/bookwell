@@ -38,13 +38,15 @@ A complete WordPress website for a (fictional) dental studio: a **custom block t
 composer install
 vendor/bin/phpunit   # unit tests
 vendor/bin/phpcs     # WordPress Coding Standards
-./build.sh           # builds site/bookwell.zip for the demo
+python3 tools/build-hosted.py  # deterministic hosted WordPress release
 ```
 
 CI runs lint, WPCS and tests on PHP 8.1 and 8.3, then real WordPress/MySQL browser and Lighthouse checks. `main` is protected; production deployment waits for all checks and uploads only the built Bookwell files to the isolated InfinityFree directory. WordPress core, configuration, database and other sites are outside the release. Deployment stages and verifies checksums, activates the loader last, and retains rollback files as a private Actions artifact. See [hosted operations](docs/HOSTING.md).
 
-## Optional Playground development demo
-`site/blueprint.json` tells WordPress Playground to install the plugin and the Bright Smile theme from `booking.aladdinpop.com`, then runs `site/demo-content.php` (embedded at build time) to add services and pages. `site/index.html` embeds it for optional local/demo use; this bootstrap is not the production hosting model.
+## Hosting and archived prototype
+Production is WordPress/PHP/MySQL on InfinityFree, deployed only by the hosted GitHub Actions pipeline. Cloudflare remains the domain's DNS/proxy; Bookwell Pages Git builds, branch previews and PR comments are disabled.
+
+The old browser-based Playground files are historical source, excluded from the hosted release. They are not built by CI or supported as the public runtime. The shared tracking snippet is still extracted from site/index.html by the hosted builder until it is moved into a dedicated source file.
 
 ## License
 GPL-2.0-or-later
