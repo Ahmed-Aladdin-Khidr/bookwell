@@ -3,8 +3,8 @@ test('public metadata is page-specific with bilingual canonical pairs and visibl
  test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');
  const descriptions=[];
  for(const path of ['/','/ar/','/downloads/','/ar/downloads/','/privacy/','/ar/privacy/','/contact/']){
-  // Downloads are installed later in this workflow; their metadata is checked by downloads acceptance.
-  if(path.includes('downloads'))continue;
+  // Repeat after download page setup to cover every public canonical pair.
+  if(path.includes('downloads')&&process.env.BOOKWELL_DOWNLOADS!=='1')continue;
   await page.goto(path);const base=new URL(page.url()).origin;
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href',base+path);
   const description=await page.locator('meta[name=description]').getAttribute('content');expect(description.length).toBeGreaterThan(50);descriptions.push(description);
