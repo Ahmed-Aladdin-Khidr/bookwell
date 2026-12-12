@@ -10,6 +10,7 @@
 namespace Bookwell\Marketing;
 
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/setup.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }

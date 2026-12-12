@@ -1,0 +1,12 @@
+import {test,expect} from '@playwright/test';
+test('platform public pages are bilingual, crawlable and usable at both screen sizes',async({page})=>{
+ test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');test.setTimeout(90000);
+ for(const path of ['/','/ar/','/privacy/','/ar/privacy/','/contact/'])for(const width of [390,1440]){
+  await page.setViewportSize({width,height:900});const response=await page.goto(path,{waitUntil:'load'});expect(response.status()).toBe(200);
+  await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('meta[name=description]')).toHaveCount(1);await expect(page.locator('link[rel=canonical]')).toHaveCount(1);await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.locator('html')).toHaveAttribute('lang',path.startsWith('/ar/')?'ar':'en');await expect(page.locator('.bookwell-demo-notice')).toHaveCount(0);
+  const contact=page.locator('#contact-aladdin');await expect(contact).toHaveCount(1);expect(await contact.evaluate(e=>!!e.closest('main'))).toBe(true);
+ }
+ await page.goto('/');await expect(page.locator('main')).toContainText('Create your free clinic');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
+ await page.goto('/ar/');await expect(page.locator('html')).toHaveAttribute('dir','rtl');await expect(page.locator('main')).toContainText('أنشئ عيادتك مجانًا');
+});

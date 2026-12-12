@@ -5,6 +5,7 @@
   <file>plugin/bookwell-usage</file>
   <file>plugin/bookwell-downloads</file>
   <file>plugin/bookwell-marketing</file>
+  <file>plugin/bookwell-pwa</file>
   <file>plugin/aladdin-site-tools</file>
   <file>theme/brightsmile</file>
   <arg name="extensions" value="php"/>
