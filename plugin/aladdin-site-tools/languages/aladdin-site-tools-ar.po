@@ -1,0 +1,118 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Aladdin Site Tools\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/aladdin-site-"
+"tools\n"
+"POT-Creation-Date: 2026-12-12T18:04:15+00:00\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: Ahmed Aladdin\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. Plugin Name of the plugin
+#: aladdin-site-tools.php:3
+msgid "Aladdin Site Tools"
+msgstr ""
+
+#. Description of the plugin
+#: aladdin-site-tools.php:4
+msgid ""
+"Shared, nonblocking developer contact and project discovery for personal "
+"WordPress projects."
+msgstr ""
+
+#. Author of the plugin
+#: aladdin-site-tools.php:6 aladdin-site-tools.php:52
+msgid "Ahmed Aladdin"
+msgstr "أحمد علاء الدين"
+
+#: aladdin-site-tools.php:48
+msgid "Contact the developer"
+msgstr "تواصل مع المطوّر"
+
+#: aladdin-site-tools.php:49
+msgid "Contact Ahmed · More projects"
+msgstr "تواصل مع أحمد · المزيد من المشاريع"
+
+#: aladdin-site-tools.php:51
+msgid "Close contact panel"
+msgstr "إغلاق لوحة التواصل"
+
+#: aladdin-site-tools.php:53
+msgid "Let’s build your next project"
+msgstr "لنطوّر مشروعك القادم"
+
+#: aladdin-site-tools.php:54
+msgid ""
+"Ahmed Aladdin · WordPress & full-stack developer. This booking site is one "
+"of my personal projects."
+msgstr ""
+"أحمد علاء الدين · مطوّر ووردبريس وتطبيقات متكاملة. منصة الحجز هذه أحد مشاريعي "
+"الشخصية."
+
+#: aladdin-site-tools.php:55
+msgid "More from Aladdin"
+msgstr "المزيد من أعمال علاء الدين"
+
+#: aladdin-site-tools.php:56
+msgid "Portfolio"
+msgstr "معرض الأعمال"
+
+#: aladdin-site-tools.php:59
+msgid "Email Ahmed"
+msgstr "راسل أحمد"
+
+#: aladdin-site-tools.php:62
+msgid "Name"
+msgstr "الاسم"
+
+#: aladdin-site-tools.php:63
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: aladdin-site-tools.php:64
+msgid "Your project or question"
+msgstr "مشروعك أو سؤالك"
+
+#: aladdin-site-tools.php:65
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: aladdin-site-tools.php:67
+msgid ""
+"Your name, email and project enquiry are kept so Ahmed can reply, until you "
+"ask him to remove them. Please do not send patient or medical information."
+msgstr ""
+"نحتفظ باسمك وبريدك الإلكتروني واستفسارك ليردّ أحمد، إلى أن تطلب حذفها. يُرجى "
+"عدم إرسال بيانات مرضى أو معلومات طبية."
+
+#: aladdin-site-tools.php:68
+msgid "Send to Ahmed"
+msgstr "أرسل إلى أحمد"
+
+#: assets/contact-i18n.js:5
+msgid "Please add your name, email and a short message."
+msgstr "أضف اسمك وبريدك الإلكتروني ورسالة قصيرة."
+
+#: assets/contact-i18n.js:6
+msgid "Saving your enquiry…"
+msgstr "جارٍ حفظ استفسارك…"
+
+#: assets/contact-i18n.js:7
+msgid "Thanks—your enquiry is saved for Ahmed."
+msgstr "شكرًا، حُفظ استفسارك ليراجعه أحمد."
+
+#: assets/contact-i18n.js:8
+msgid "Thanks—your enquiry is saved and Ahmed has been notified."
+msgstr "شكرًا، حُفظ استفسارك وأُبلغ أحمد."
+
+#: assets/contact-i18n.js:9
+msgid ""
+"We could not confirm your enquiry. Please try again or contact Ahmed "
+"directly."
+msgstr "تعذّر تأكيد استفسارك. حاول مجددًا أو تواصل مع أحمد مباشرةً."
