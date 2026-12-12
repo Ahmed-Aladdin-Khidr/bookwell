@@ -24,6 +24,8 @@ try{
  bw_assert(is_wp_error(Api::accept_invite(bw_core_request('POST',$ids['outsider'],0,array('token'=>$invite['token'])))),'Invitation email binding');
  $accepted=Api::accept_invite(bw_core_request('POST',$ids['staff'],0,array('token'=>$invite['token'])));bw_assert($clinic===$accepted['clinic_id'],'Invited staff joins');bw_assert('receptionist'===Store::membership($clinic,$ids['staff'])['role'],'Stored staff role');
  bw_assert(is_wp_error(Api::accept_invite(bw_core_request('POST',$ids['staff'],0,array('token'=>$invite['token'])))),'Invitation cannot replay');
+ $visible=Api::dashboard(bw_core_request('GET',$ids['patient'],$clinic));foreach($visible['staff']as$person){bw_assert($person['role']==='dentist'?$person['name']==='owner':$person['name']==='', 'Patient sees professional dentist identity without reception profile disclosure');}
+
  $patch=Api::account(bw_core_request('PATCH',$ids['patient'],0,array('name'=>'Updated name','phone'=>'+20 000 000 000','language'=>'ar')));bw_assert($patch['saved'],'Save profile');$profile=Api::account(bw_core_request('GET',$ids['patient']));bw_assert('Updated name'===$profile['user']['name']&&'ar'===$profile['user']['language'],'Profile roundtrip');
  bw_assert(is_wp_error(Api::account(bw_core_request('DELETE',$ids['owner']))),'Owner cannot orphan workspace');
  $wpdb->delete(Store::table('members'),array('clinic_id'=>$clinic,'user_id'=>$ids['staff']));bw_assert(is_wp_error(Api::dashboard(bw_core_request('GET',$ids['staff'],$clinic))),'Revocation takes effect immediately');
