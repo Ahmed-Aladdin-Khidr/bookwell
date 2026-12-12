@@ -119,14 +119,43 @@ final class Api {
 			return false === $saved ? self::error( 'save_failed', 503 ) : array( 'saved' => true );
 		}
 		if ( 'DELETE' === $r->get_method() ) {
+			$data     = $r->get_json_params() ?? array();
+			$identity = Auth::user( $r );
+			$pending  = 'bw_delete_pending_' . $identity['firebase_uid'];
+			if ( true === ( $data['cancel'] ?? false ) ) {
+				delete_transient( $pending );
+				return array( 'cancelled' => true ); }
+			$users = Store::table( 'users' );
+			$wpdb->query( 'START TRANSACTION' );
+			if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$users} WHERE id=%d FOR UPDATE", $user ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::error( 'not_found', 404 ); }
 			if ( $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$members} WHERE user_id=%d AND is_owner=1 LIMIT 1", $user ) ) ) {
+				$wpdb->query( 'ROLLBACK' );
 				return self::error( 'delete_workspace_first', 409 ); }
+			if ( true === ( $data['prepare'] ?? false ) ) {
+				if ( ! set_transient( $pending, 1, 10 * MINUTE_IN_SECONDS ) && ! get_transient( $pending ) ) {
+					$wpdb->query( 'ROLLBACK' );
+					return self::error( 'save_failed', 503 ); }
+				$wpdb->query( 'COMMIT' );
+				return array( 'ready' => true ); }
+			if ( true !== ( $data['confirm'] ?? false ) || ! get_transient( $pending ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::error( 'deletion_not_prepared', 409 ); }
 			$appointments = Store::table( 'appointments' );
 			$signals      = Store::table( 'signals' );
-			$wpdb->query( $wpdb->prepare( "DELETE s FROM {$signals} s JOIN {$appointments} a ON a.id=s.appointment_id WHERE a.patient_id=%d", $user ) );
-			$wpdb->delete( $appointments, array( 'patient_id' => $user ), array( '%d' ) );
-			$wpdb->delete( $members, array( 'user_id' => $user ), array( '%d' ) );
-			$wpdb->delete( Store::table( 'users' ), array( 'id' => $user ), array( '%d' ) );
+			$ok           = false !== $wpdb->query( $wpdb->prepare( "DELETE s FROM {$signals} s JOIN {$appointments} a ON a.id=s.appointment_id WHERE a.patient_id=%d OR a.dentist_id=%d", $user, $user ) );
+			$ok           = ( false !== $wpdb->query( $wpdb->prepare( "UPDATE {$appointments} SET status='cancelled',version=version+1,call_epoch='' WHERE dentist_id=%d AND status NOT IN ('completed','cancelled')", $user ) ) ) && $ok;
+			foreach ( array( array( $appointments, 'patient_id' ), array( $members, 'user_id' ), array( $users, 'id' ) ) as $removal ) {
+				$ok = ( false !== $wpdb->delete( $removal[0], array( $removal[1] => $user ), array( '%d' ) ) ) && $ok; }
+			if ( ! $ok ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::error( 'save_failed', 503 ); }
+			if ( ! set_transient( 'bw_deleted_' . $identity['firebase_uid'], 1, HOUR_IN_SECONDS ) && ! get_transient( 'bw_deleted_' . $identity['firebase_uid'] ) ) {
+				$wpdb->query( 'ROLLBACK' );
+				return self::error( 'save_failed', 503 ); }
+			delete_transient( $pending );
+			$wpdb->query( 'COMMIT' );
 			return array( 'deleted' => true );
 		}
 		$rows     = $wpdb->get_results( $wpdb->prepare( "SELECT m.clinic_id,m.role,m.is_owner,c.name,c.slug,c.timezone,c.sample FROM {$members} m JOIN {$clinics} c ON c.id=m.clinic_id WHERE m.user_id=%d ORDER BY c.name", $user ), ARRAY_A );
@@ -169,6 +198,9 @@ final class Api {
 		if ( ! $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$users} WHERE id=%d FOR UPDATE", $user ) ) ) {
 			$wpdb->query( 'ROLLBACK' );
 			return self::error( 'not_allowed', 403 ); }
+		if ( get_transient( 'bw_delete_pending_' . Auth::user( $r )['firebase_uid'] ) ) {
+			$wpdb->query( 'ROLLBACK' );
+			return self::error( 'deletion_pending', 409 ); }
 		$existing = $wpdb->get_row( $wpdb->prepare( "SELECT c.id,c.slug,c.name,c.timezone FROM {$clinics} c JOIN {$members} m ON m.clinic_id=c.id WHERE m.user_id=%d AND m.is_owner=1 AND c.creation_key=%s", $user, $request_id ), ARRAY_A );
 		if ( $existing ) {
 			$wpdb->query( 'ROLLBACK' );
