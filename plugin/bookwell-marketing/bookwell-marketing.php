@@ -33,7 +33,14 @@ add_action(
 	'wp_head',
 	static function () {
 		$description = arabic() ? 'منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. من أحمد علاء الدين.' : 'A free clinic platform for dentists, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.';
-		$url         = is_front_page() ? home_url( '/' ) : get_permalink();
+		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
+			$description = arabic() ? 'استخدم بوكوِل مجانًا: تنزيل Android الموقّع وتثبيت تطبيق الويب على iPhone وiPad، بالعربية والإنجليزية.' : 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.';
+		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
+			$description = arabic() ? 'كيف يدير بوكوِل الحسابات وبيانات العيادة والاحتفاظ والحذف والتحليلات وصلاحيات المكالمات.' : 'How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions.';
+		} elseif ( is_page( 'contact' ) ) {
+			$description = 'Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry.';
+		}
+		$url = is_front_page() ? home_url( '/' ) : get_permalink();
 		foreach ( array(
 			'description'     => $description,
 			'og:title'        => wp_get_document_title(),
@@ -50,12 +57,25 @@ add_action(
 			printf( '<meta %s="%s" content="%s">' . "\n", str_starts_with( $key, 'og:' ) ? 'property' : 'name', esc_attr( $key ), esc_attr( $value ) );
 		}
 		printf( '<link rel="canonical" href="%s"><link rel="icon" type="image/svg+xml" href="%s"><link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $url ), esc_url( get_theme_file_uri( 'assets/favicon.svg' ) ), esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) ) );
+		$pair = null;
 		if ( is_front_page() || is_page( 'ar' ) ) {
-			printf( '<link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="ar" href="%s"><link rel="alternate" hreflang="x-default" href="%s">', esc_url( home_url( '/' ) ), esc_url( home_url( '/ar/' ) ), esc_url( home_url( '/' ) ) );
-			$graph = array(
+			$pair = array( '/', '/ar/' );
+		} elseif ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
+			$pair = array( '/downloads/', '/ar/downloads/' );
+		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
+			$pair = array( '/privacy/', '/ar/privacy/' );
+		}
+		if ( $pair ) {
+			printf( '<link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="ar" href="%s"><link rel="alternate" hreflang="x-default" href="%s">', esc_url( home_url( $pair[0] ) ), esc_url( home_url( $pair[1] ) ), esc_url( home_url( $pair[0] ) ) );
+		}
+		if ( is_front_page() || is_page( 'ar' ) ) {
+			$graph    = array(
 				'@context'            => 'https://schema.org',
 				'@type'               => 'SoftwareApplication',
 				'name'                => 'Bookwell',
+				'@id'                 => home_url( '/#software' ),
+				'inLanguage'          => array( 'en', 'ar' ),
+				'isAccessibleForFree' => true,
 				'applicationCategory' => 'BusinessApplication',
 				'operatingSystem'     => 'Web, Android, iOS web app',
 				'url'                 => home_url( '/' ),
@@ -71,7 +91,42 @@ add_action(
 					'url'   => 'https://aladdinpop.com/',
 				),
 			);
-			echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES ) . '</script>';
+			$entities = array(
+				$graph,
+				array(
+					'@type'      => 'WebSite',
+					'@id'        => home_url( '/#website' ),
+					'name'       => 'Bookwell',
+					'url'        => home_url( '/' ),
+					'inLanguage' => array( 'en', 'ar' ),
+				),
+			);
+			$content  = get_post_field( 'post_content', get_queried_object_id() );
+			if ( preg_match_all( '#<details class="bw-faq-item">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>#s', $content, $matches, PREG_SET_ORDER ) ) {
+				$questions = array();
+				foreach ( array_slice( $matches, 0, 20 ) as $match ) {
+					$questions[] = array(
+						'@type'          => 'Question',
+						'name'           => wp_strip_all_tags( $match[1] ),
+						'acceptedAnswer' => array(
+							'@type' => 'Answer',
+							'text'  => wp_strip_all_tags( $match[2] ),
+						),
+					);
+				}
+				$entities[] = array(
+					'@type'      => 'FAQPage',
+					'inLanguage' => arabic() ? 'ar' : 'en',
+					'mainEntity' => $questions,
+				);
+			}
+			echo '<script type="application/ld+json">' . wp_json_encode(
+				array(
+					'@context' => 'https://schema.org',
+					'@graph'   => $entities,
+				),
+				JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES
+			) . '</script>';
 		}
 	},
 	5
