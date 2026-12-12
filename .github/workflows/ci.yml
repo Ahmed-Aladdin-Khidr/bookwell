@@ -27,6 +27,8 @@ jobs:
         run: vendor/bin/phpcs -q
       - name: Managed rewrite block regression tests
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Public social preview policy scope
+        run: python3 tools/check-social-preview-policy.py
       - name: Anonymous usage client checks
         run: node --test tests/usage-client.test.mjs tests/pwa-worker.test.mjs tests/downloads-client.test.mjs tests/account-deletion.test.mjs
       - name: Unit tests
