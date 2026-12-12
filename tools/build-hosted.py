@@ -8,6 +8,8 @@ for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
 shutil.copytree(ROOT/'plugin/bookwell-marketing',content/'plugins/bookwell-marketing')
 shutil.copytree(ROOT/'plugin/bookwell-downloads',content/'plugins/bookwell-downloads')
+(content/'plugins/bookwell-downloads/migrations').mkdir()
+shutil.copy2(ROOT/'tools/install-download-pages.php',content/'plugins/bookwell-downloads/migrations/downloads.php')
 (content/'plugins/bookwell-marketing/migrations').mkdir()
 shutil.copy2(ROOT/'tools/install-clinic-marketing.php',content/'plugins/bookwell-marketing/migrations/marketing.php')
 shutil.copytree(ROOT/'plugin/bookwell-pwa',content/'plugins/bookwell-pwa')

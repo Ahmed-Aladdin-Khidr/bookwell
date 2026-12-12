@@ -65,3 +65,10 @@ add_shortcode(
 		return $out;
 	}
 );
+
+add_action(
+	'bookwell_platform_setup_complete',
+	static function () {
+		require __DIR__ . '/migrations/downloads.php';
+	}
+);
