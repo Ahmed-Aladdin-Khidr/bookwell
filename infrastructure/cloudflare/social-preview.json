@@ -1,0 +1,67 @@
+{
+  "publicPaths": [
+    "/",
+    "/ar",
+    "/ar/",
+    "/ar/downloads",
+    "/ar/downloads/",
+    "/ar/privacy",
+    "/ar/privacy/",
+    "/contact",
+    "/contact/",
+    "/downloads",
+    "/downloads/",
+    "/privacy",
+    "/privacy/",
+    "/robots.txt",
+    "/wp-sitemap.xml"
+  ],
+  "crawlerTokens": [
+    "linkedinbot",
+    "whatsapp",
+    "telegrambot",
+    "facebookexternalhit",
+    "facebot",
+    "meta-externalfetcher",
+    "twitterbot",
+    "slackbot",
+    "discordbot",
+    "pinterestbot",
+    "skypeuripreview",
+    "bingpreview",
+    "viber",
+    "googlebot",
+    "google-inspectiontool",
+    "bingbot",
+    "duckduckbot",
+    "applebot"
+  ],
+  "rule": {
+    "ref": "bookwell_public_social_preview_v1",
+    "description": "Bookwell public marketing: social preview origin compatibility",
+    "expression": "(http.host eq \"booking.aladdinpop.com\" and http.request.method in {\"GET\" \"HEAD\"} and (http.request.uri.path in {\"/\" \"/ar\" \"/ar/\" \"/ar/downloads\" \"/ar/downloads/\" \"/ar/privacy\" \"/ar/privacy/\" \"/contact\" \"/contact/\" \"/downloads\" \"/downloads/\" \"/privacy\" \"/privacy/\" \"/robots.txt\" \"/wp-sitemap.xml\"} or (starts_with(http.request.uri.path, \"/wp-sitemap-\") and ends_with(http.request.uri.path, \".xml\"))) and not ((http.request.uri.path eq \"/app\" or starts_with(http.request.uri.path, \"/app/\")) or (http.request.uri.path eq \"/ar/app\" or starts_with(http.request.uri.path, \"/ar/app/\")) or (http.request.uri.path eq \"/wp-admin\" or starts_with(http.request.uri.path, \"/wp-admin/\")) or (http.request.uri.path eq \"/wp-json\" or starts_with(http.request.uri.path, \"/wp-json/\")) or (http.request.uri.path eq \"/api\" or starts_with(http.request.uri.path, \"/api/\")) or (http.request.uri.path eq \"/v1\" or starts_with(http.request.uri.path, \"/v1/\")) or http.request.uri.path eq \"/wp-login.php\") and not (http.request.uri.query contains \"rest_route\" or http.request.uri.query contains \"preview\" or http.request.uri.query contains \"_wpnonce\" or http.request.uri.query contains \"page_id=\" or http.request.uri.query contains \"author=\") and not (http.cookie contains \"wordpress_logged_in_\" or http.cookie contains \"wordpress_sec_\") and (cf.client.bot or lower(http.user_agent) contains \"linkedinbot\" or lower(http.user_agent) contains \"whatsapp\" or lower(http.user_agent) contains \"telegrambot\" or lower(http.user_agent) contains \"facebookexternalhit\" or lower(http.user_agent) contains \"facebot\" or lower(http.user_agent) contains \"meta-externalfetcher\" or lower(http.user_agent) contains \"twitterbot\" or lower(http.user_agent) contains \"slackbot\" or lower(http.user_agent) contains \"discordbot\" or lower(http.user_agent) contains \"pinterestbot\" or lower(http.user_agent) contains \"skypeuripreview\" or lower(http.user_agent) contains \"bingpreview\" or lower(http.user_agent) contains \"viber\" or lower(http.user_agent) contains \"googlebot\" or lower(http.user_agent) contains \"google-inspectiontool\" or lower(http.user_agent) contains \"bingbot\" or lower(http.user_agent) contains \"duckduckbot\" or lower(http.user_agent) contains \"applebot\"))",
+    "action": "rewrite",
+    "action_parameters": {
+      "headers": {
+        "x-bookwell-original-user-agent": {
+          "operation": "set",
+          "expression": "http.user_agent"
+        },
+        "user-agent": {
+          "operation": "set",
+          "value": "facebookexternalhit/1.1"
+        }
+      }
+    },
+    "enabled": true
+  },
+  "excludedPrefixes": [
+    "/app",
+    "/ar/app",
+    "/wp-admin",
+    "/wp-json",
+    "/api",
+    "/v1"
+  ],
+  "allowedHost": "booking.aladdinpop.com"
+}
