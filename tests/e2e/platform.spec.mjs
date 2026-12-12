@@ -13,3 +13,19 @@ test('platform public pages are bilingual, crawlable and usable at both screen s
  for(const selector of ['script[src*="/app.js"]','link[href*="/app.css"]']){const node=page.locator(selector);const uri=await node.getAttribute(selector.startsWith('script')?'src':'href');expect(new URL(uri,page.url()).searchParams.get('ver')).toMatch(/^\d+$/);}
 
 });
+
+test('old demo links lead to the platform and demo API rejects writes',async({page,request})=>{
+ test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');
+ for(const path of ['/home/','/about/','/services/','/book/']){
+  await page.goto(path);
+  expect(new URL(page.url()).pathname).toBe(path==='/book/'?'/app/':'/');
+ }
+ for(const method of ['get','post']){
+  const response=await request[method]('/wp-json/bookwell/v1/bookings',{data:{}});
+  expect(response.status()).toBe(410);
+  expect((await response.json()).code).toBe('bookwell_demo_retired');
+ }
+ const sitemap=await request.get('/wp-sitemap-posts-page-1.xml');
+ expect(sitemap.status()).toBe(200);
+ expect(await sitemap.text()).not.toMatch(/<loc>[^<]*\/(?:home|about|services|book)\/<\/loc>/);
+});
