@@ -4,6 +4,7 @@ export async function verifyPwaLocalization(page,base){
  let worker;
  try{
   await page.goto(base+'/',{waitUntil:'load'});
+  if(new URL(page.url()).origin!==origin.origin)throw Error('QA redirected to another origin; use its configured canonical origin');
   await page.waitForFunction(()=>navigator.serviceWorker?.controller,{},{timeout:15000});
   const manifests=await page.evaluate(async()=>({en:await(await fetch('/manifest.webmanifest')).json(),ar:await(await fetch('/ar/manifest.webmanifest')).json(),caches:await caches.keys()}));
   if(manifests.en.name!=='Bookwell'||manifests.en.lang!=='en-US'||manifests.en.start_url!=='/app/'||manifests.ar.name!=='بوكوِل'||manifests.ar.lang!=='ar'||manifests.ar.dir!=='rtl'||manifests.ar.start_url!=='/ar/app/'||manifests.caches.length)throw Error('Localized installation metadata or empty-cache boundary differs');
