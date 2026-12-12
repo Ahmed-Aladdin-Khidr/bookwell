@@ -52,3 +52,5 @@ InfinityFree upload lesson (11 Dec 2026): a PNG sent with an image extension was
 
 ## Firebase identity foundation
 The clinic extension uses a pinned `firebase/php-jwt` verifier (BSD-3-Clause) to validate Google's RS256 signature and Firebase project issuer/audience, token times, UID and verified Google email. The verified identity deliberately contains no clinic role. Clinic membership/permissions are a separate server-side concern. This foundation is packaged but does not activate a clinic app or change public bookings. Do not describe it as completed Google signup until the client/provider integration is released and verified. Each subsequent SaaS feature has its own PR.
+
+WordPress localization follows [I18N.md](I18N.md). Before publishing the locale migration, verify the official Arabic core language pack is installed without changing the site's configured default language. Release artifacts include the early public-page locale MU plugin and bundled plugin catalogs. English uses WordPress's standard `en-US` HTML language attribute; Arabic uses core RTL. Do not restore the former custom language-attributes filter to satisfy an obsolete test.
