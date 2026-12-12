@@ -28,7 +28,7 @@ function manifest( bool $arabic ): array {
 		'theme_color'      => '#0e5e6f',
 		'icons'            => array(
 			array(
-				'src'     => get_theme_file_uri( 'assets/icon-512.png' ),
+				'src'     => get_theme_file_uri( 'assets/bookwell-icon-512.png' ),
 				'sizes'   => '512x512',
 				'type'    => 'image/png',
 				'purpose' => 'any',

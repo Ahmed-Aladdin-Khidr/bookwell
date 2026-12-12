@@ -34,7 +34,7 @@ add_filter(
 add_action(
 	'wp_head',
 	static function () {
-		$description = arabic() ? 'منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. من أحمد علاء الدين.' : 'A free clinic platform for dentists, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.';
+		$description = arabic() ? 'منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. من أحمد علاء الدين.' : 'A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.';
 		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
 			$description = arabic() ? 'استخدم بوكوِل مجانًا: تنزيل Android الموقّع وتثبيت تطبيق الويب على iPhone وiPad، بالعربية والإنجليزية.' : 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.';
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
@@ -58,7 +58,7 @@ add_action(
 		) as $key => $value ) {
 			printf( '<meta %s="%s" content="%s">' . "\n", str_starts_with( $key, 'og:' ) ? 'property' : 'name', esc_attr( $key ), esc_attr( $value ) );
 		}
-		printf( '<link rel="canonical" href="%s"><link rel="icon" type="image/svg+xml" href="%s"><link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $url ), esc_url( get_theme_file_uri( 'assets/favicon.svg' ) ), esc_url( get_theme_file_uri( 'assets/apple-touch-icon.png' ) ) );
+		printf( '<link rel="canonical" href="%s"><link rel="icon" type="image/svg+xml" href="%s"><link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $url ), esc_url( get_theme_file_uri( 'assets/bookwell-mark.svg' ) ), esc_url( get_theme_file_uri( 'assets/bookwell-apple-touch-icon.png' ) ) );
 		$pair = null;
 		if ( is_front_page() || is_page( 'ar' ) ) {
 			$pair = array( '/', '/ar/' );

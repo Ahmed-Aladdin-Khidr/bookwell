@@ -4,7 +4,7 @@ from pathlib import Path
 import hashlib,json,re,shutil,subprocess,os
 ROOT=Path(__file__).resolve().parents[1];out=ROOT/'dist';content=out/'wp-content'
 if out.exists():shutil.rmtree(out)
-for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
+for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile'),(ROOT/'theme/bookwell',content/'themes/bookwell')]:shutil.copytree(source,target)
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
 shutil.copytree(ROOT/'plugin/bookwell-marketing',content/'plugins/bookwell-marketing')
 shutil.copytree(ROOT/'plugin/bookwell-downloads',content/'plugins/bookwell-downloads')
