@@ -31,3 +31,21 @@ test('old demo links lead to the platform and demo API rejects writes',async({pa
  expect(sitemap.status()).toBe(200);
  expect(await sitemap.text()).not.toMatch(/<loc>[^<]*\/(?:home|about|services|book)\/<\/loc>/);
 });
+
+test('product landing uses wide desktop columns, usable tablet navigation and a real workflow anchor',async({page})=>{
+ test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');
+ test.setTimeout(90000);
+ for(const path of ['/','/ar/'])for(const width of [320,390,820,1024,1440,1920]){
+  await page.setViewportSize({width,height:1000});await page.goto(path,{waitUntil:'load'});
+  const layout=await page.evaluate(()=>{
+   const landing=document.querySelector('.bw-landing').getBoundingClientRect();const content=document.querySelector('.wp-block-post-content').getBoundingClientRect();const copy=document.querySelector('.bw-hero-copy').getBoundingClientRect();const h1=document.querySelector('.bw-hero h1');
+   return {landing:landing.width,content:content.width,copy:copy.width,lines:h1.getBoundingClientRect().height/parseFloat(getComputedStyle(h1).lineHeight),overflow:document.documentElement.scrollWidth>innerWidth};
+  });
+  expect(layout.overflow,`${path} ${width}px`).toBe(false);await expect(page.locator('header .bw-header-open a')).toBeVisible();
+  if(width>=1024){expect(layout.landing/layout.content).toBeGreaterThan(.93);expect(layout.copy).toBeGreaterThan(400);if(path==='/')expect(layout.lines).toBeLessThan(3.2);}
+  if(width===820)await expect(page.locator('header .wp-block-navigation__responsive-container-open')).toBeVisible();
+ }
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/');await page.locator('header a[href="/#workflow"]').click();
+ await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(300);
+ await expect.poll(()=>page.locator('#workflow').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(200);
+});
