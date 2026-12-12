@@ -106,7 +106,7 @@ final class Plugin {
 	public static function assets(): void {
 		if ( is_admin() || ( is_user_logged_in() && current_user_can( 'manage_options' ) ) ) {
 			return;}
-		wp_enqueue_script( 'bookwell-usage', plugins_url( 'assets/usage.js', __FILE__ ), array(), '0.1.0', true );
+		wp_enqueue_script( 'bookwell-usage', plugins_url( 'assets/usage.js', __FILE__ ), array(), (string) filemtime( __DIR__ . '/assets/usage.js' ), true );
 		wp_add_inline_script(
 			'bookwell-usage',
 			'window.bookwellUsageConfig=' . wp_json_encode(
