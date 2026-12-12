@@ -105,17 +105,21 @@ add_filter(
 	10,
 	2
 );
-// The original theme front-page template contains demo patterns; use editable page content for the platform.
-add_filter(
-	'get_block_template',
-	static function ( $template, $id ) {
-		if ( $template && str_ends_with( $id, '//front-page' ) ) {
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Fixed local theme template, never a remote URL.
-			$template->content = file_get_contents( get_theme_file_path( 'templates/platform.html' ) );
-		}
-		return $template;
-	},
-	10,
-	2
-);
+// WordPress discovers front-page templates through both individual and list queries.
+/** Replace demo patterns with editable platform page content.
+ *
+ * @param \WP_Block_Template|null $template Resolved theme template.
+ * @return \WP_Block_Template|null
+ */
+function platform_template( $template ) {
+	if ( $template && 'front-page' === $template->slug && 'wp_template' === $template->type ) {
+		$template = clone $template;
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Fixed local theme file.
+		$template->content = file_get_contents( get_theme_file_path( 'templates/platform.html' ) );
+	}
+	return $template;
+}
+add_filter( 'get_block_template', __NAMESPACE__ . '\\platform_template' );
+add_filter( 'get_block_file_template', __NAMESPACE__ . '\\platform_template' );
+add_filter( 'get_block_templates', static fn( $templates )=>array_map( __NAMESPACE__ . '\\platform_template', $templates ) );
 remove_action( 'wp_head', 'rel_canonical' );
