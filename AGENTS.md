@@ -13,3 +13,5 @@ Shared contact controls are nonmodal and must not cover other forms. Keep existi
 Record measured before/after evidence for security/performance stories. A blocked external crawler/browser check is blocked, not passed; never bypass human challenges or weaken zone-wide security shared with other sites. New posts stay drafts until Ahmed approves.
 
 Every Bookwell SaaS feature must have a separate PR with focused tests, declared dependencies and verification evidence (Ahmed, 11 Dec 2026). Launch post stays held until all promised free web/Android/iOS routes and features are released and verified. All releases remain mobile-first and theme-consistent.
+
+Production runtime: WordPress/PHP/MySQL on InfinityFree. Do not enable Cloudflare Pages Git builds, preview deployments, Playground package jobs or browser-WASM WordPress bootstrapping. Cloudflare DNS/proxy remains in use. tools/build-hosted.py and the hosted GitHub Actions checks/deploy are authoritative. Historical site/ assets are not a deployment target.

@@ -31,12 +31,10 @@ jobs:
         run: node --test tests/usage-client.test.mjs tests/pwa-worker.test.mjs
       - name: Unit tests
         run: vendor/bin/phpunit
-      - name: Blueprint and theme JSON
-        run: python3 -m json.tool site/blueprint.json > /dev/null && python3 -m json.tool theme/brightsmile/theme.json > /dev/null
+      - name: Theme JSON
+        run: python3 -m json.tool theme/brightsmile/theme.json > /dev/null
       - name: Build hosted release
         run: python3 tools/build-hosted.py
-      - name: Build optional Playground packages
-        run: ./build.sh
   hosted:
     name: Hosted WordPress checks
     runs-on: ubuntu-24.04
