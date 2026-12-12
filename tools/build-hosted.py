@@ -7,6 +7,7 @@ if out.exists():shutil.rmtree(out)
 for source,target in [(ROOT/'plugin/bookwell',content/'plugins/bookwell'),(ROOT/'theme/brightsmile',content/'themes/brightsmile')]:shutil.copytree(source,target)
 shutil.copytree(ROOT/'plugin/aladdin-site-tools',content/'plugins/aladdin-site-tools')
 shutil.copytree(ROOT/'plugin/bookwell-marketing',content/'plugins/bookwell-marketing')
+shutil.copytree(ROOT/'plugin/bookwell-downloads',content/'plugins/bookwell-downloads')
 shutil.copytree(ROOT/'plugin/bookwell-usage',content/'plugins/bookwell-usage')
 shutil.copytree(ROOT/'plugin/bookwell-clinic',content/'plugins/bookwell-clinic')
 jwt=content/'plugins/bookwell-clinic/vendor/php-jwt'

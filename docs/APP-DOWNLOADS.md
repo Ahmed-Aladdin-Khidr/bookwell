@@ -1,0 +1,9 @@
+# App downloads follow verified releases
+
+Dependency: platform marketing PR40. Activate bookwell-downloads and run tools/install-download-pages.php after platform acceptance. The EN/AR pages are ordinary editable WordPress pages containing a server-rendered shortcode. They offer the website and free iOS Safari installation immediately; Android appears only after an actual verified public app release exists. No placeholder APK or public native iOS download is advertised.
+
+The separate bookwell-app repository signs, checks and publishes APK/release.json/checksums atomically after both native checks pass on the exact main commit. WordPress refreshes the public manifest in a background WP-Cron task every 15 minutes on traffic. Rendering performs no external fetch, so GitHub availability never delays visitors. The last verified manifest remains through outages, malformed responses and version rollback. An explicit release warm-up can call Bookwell\\Downloads\\refresh after successful publication; scheduled refresh requires normal WordPress cron traffic.
+
+Manifest policy fixes the repository, release tag/commit/version, APK filename, certificate digest and bounded numeric metadata. Changing URLs, signer identity or decreasing version codes is rejected; equal codes cannot change source identity. Checksums and Android's minimum API level are shown. Installation clearly states that the APK is outside Google Play. iOS uses Safari Add to Home Screen; native iOS remains development-only.
+
+Validation: two policy tests / 11 assertions, dedicated MySQL fixture tests of initial refresh/outage/foreign asset/rollback/equal-code substitution, EN/AR mobile/desktop render checks. No fake manifest was published; synthetic metadata is removed in finally. The guarded fixture refuses non-QA databases.

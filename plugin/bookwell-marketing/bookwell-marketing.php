@@ -81,6 +81,7 @@ add_filter(
 		if ( ! arabic() ) {
 			return $html; }
 		$labels = array(
+			'Get the app'     => 'استخدم التطبيق',
 			'Platform'        => 'المنصة',
 			'Contact Aladdin' => 'تواصل مع علاء الدين',
 			'Open app'        => 'افتح التطبيق',
@@ -90,9 +91,10 @@ add_filter(
 		if ( isset( $labels[ $label ] ) ) {
 			$html = str_replace( $label, $labels[ $label ], $html ); }
 		$urls = array(
-			'/'     => '/ar/',
-			'/ar/'  => '/',
-			'/app/' => '/ar/app/',
+			'/'           => '/ar/',
+			'/ar/'        => '/',
+			'/app/'       => '/ar/app/',
+			'/downloads/' => '/ar/downloads/',
 		);
 		$url  = $block['attrs']['url'] ?? '';
 		if ( isset( $urls[ $url ] ) ) {
