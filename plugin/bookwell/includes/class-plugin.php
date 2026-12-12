@@ -34,8 +34,19 @@ final class Plugin {
 		if ( false === get_option( self::OPTION ) ) {
 			add_option( self::OPTION, self::defaults() );
 		}
-		self::register_service_type();
-		flush_rewrite_rules();
+		if ( did_action( 'init' ) ) {
+			self::register_service_type();
+			flush_rewrite_rules();
+		} else {
+			add_action(
+				'init',
+				static function () {
+					self::register_service_type();
+					flush_rewrite_rules();
+				},
+				99
+			);
+		}
 	}
 
 	/**
