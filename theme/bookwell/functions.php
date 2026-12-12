@@ -7,6 +7,7 @@
 add_action(
 	'after_setup_theme',
 	static function () {
+		load_theme_textdomain( 'bookwell-platform', get_template_directory() . '/languages' );
 		add_theme_support( 'wp-block-styles' );
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'assets/theme.css' );

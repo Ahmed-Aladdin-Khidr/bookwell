@@ -3,6 +3,8 @@
  * Plugin Name: Bookwell platform marketing
  * Description: Public bilingual platform identity, separate from private clinic records.
  * Version: 0.1.0
+ * Text Domain: bookwell-marketing
+ * Domain Path: /languages
  *
  * @package BookwellMarketing
  */
@@ -10,6 +12,12 @@
 namespace Bookwell\Marketing;
 
 defined( 'ABSPATH' ) || exit;
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'bookwell-marketing', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
 require_once __DIR__ . '/setup.php';
 require_once __DIR__ . '/home-design.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {
@@ -19,14 +27,13 @@ define( 'BOOKWELL_MARKETING_ACTIVE', true );
 require_once __DIR__ . '/platform-routes.php';
 /** Current public language. */
 function arabic(): bool {
-	return str_starts_with( wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH ), '/ar' );
+	return 'ar' === get_locale();
 }
-add_filter( 'language_attributes', static fn()=>arabic() ? 'lang="ar" dir="rtl"' : 'lang="en" dir="ltr"' );
 add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( is_front_page() || is_page( 'ar' ) ) {
-			$parts['title'] = arabic() ? 'بوكوِل — منصة إدارة العيادات' : 'Bookwell — Clinic management platform';
+			$parts['title'] = __( 'Bookwell — Clinic management platform', 'bookwell-marketing' );
 			unset( $parts['tagline'] );
 		}return $parts;
 	}
@@ -34,13 +41,13 @@ add_filter(
 add_action(
 	'wp_head',
 	static function () {
-		$description = arabic() ? 'منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. من أحمد علاء الدين.' : 'A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.';
+		$description = __( 'A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.', 'bookwell-marketing' );
 		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
-			$description = arabic() ? 'استخدم بوكوِل مجانًا: تنزيل Android الموقّع وتثبيت تطبيق الويب على iPhone وiPad، بالعربية والإنجليزية.' : 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.';
+			$description = __( 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.', 'bookwell-marketing' );
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
-			$description = arabic() ? 'كيف يدير بوكوِل الحسابات وبيانات العيادة والاحتفاظ والحذف والتحليلات وصلاحيات المكالمات.' : 'How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions.';
+			$description = __( 'How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions.', 'bookwell-marketing' );
 		} elseif ( is_page( 'contact' ) ) {
-			$description = 'Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry.';
+			$description = __( 'Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry.', 'bookwell-marketing' );
 		}
 		$url = is_front_page() ? home_url( '/' ) : get_permalink();
 		foreach ( array(
@@ -52,7 +59,7 @@ add_action(
 			'og:image'        => get_theme_file_uri( 'assets/og.jpg' ),
 			'og:image:width'  => '1200',
 			'og:image:height' => '630',
-			'og:image:alt'    => 'Bookwell clinic management by Ahmed Aladdin',
+			'og:image:alt'    => __( 'Bookwell clinic management by Ahmed Aladdin', 'bookwell-marketing' ),
 			'twitter:card'    => 'summary_large_image',
 			'twitter:image'   => get_theme_file_uri( 'assets/og.jpg' ),
 		) as $key => $value ) {
@@ -139,11 +146,11 @@ add_filter(
 		if ( ! arabic() ) {
 			return $html; }
 		$labels = array(
-			'Get the app'     => 'استخدم التطبيق',
-			'Platform'        => 'المنصة',
-			'How it works'    => 'كيف يعمل',
-			'Contact Aladdin' => 'تواصل مع علاء الدين',
-			'Open app'        => 'افتح التطبيق',
+			'Get the app'     => __( 'Get the app', 'bookwell-marketing' ),
+			'Platform'        => __( 'Platform', 'bookwell-marketing' ),
+			'How it works'    => __( 'How it works', 'bookwell-marketing' ),
+			'Contact Aladdin' => __( 'Contact Aladdin', 'bookwell-marketing' ),
+			'Open app'        => __( 'Open app', 'bookwell-marketing' ),
 			'العربية'         => 'English',
 		);
 		$label  = $block['attrs']['label'] ?? '';

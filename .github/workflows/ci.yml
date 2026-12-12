@@ -65,6 +65,9 @@ jobs:
           wp option update home http://127.0.0.1:9430 --path=/tmp/bookwell-wp
           python3 tools/build-hosted.py
           cp -R dist/wp-content/. /tmp/bookwell-wp/wp-content/
+          wp language core install ar --skip-plugins --skip-themes --path=/tmp/bookwell-wp
+          php tools/check-localization.php /tmp/bookwell-wp /
+          php tools/check-localization.php /tmp/bookwell-wp /ar/
           wp plugin activate bookwell --path=/tmp/bookwell-wp
           PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:9430 -t /tmp/bookwell-wp tools/router.php > /tmp/bookwell-php.log 2>&1 &
           for attempt in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:9430/ > /dev/null; then break; fi; sleep 1; done

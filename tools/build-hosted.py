@@ -26,6 +26,7 @@ for name in ['tokens.css','contact-dock.css','contact-dock.js','lamp-shield.svg'
 shutil.copytree(ui/'fonts',shared/'fonts')
 mu=content/'mu-plugins';(mu/'bookwell-demo').mkdir(parents=True)
 shutil.copy2(ROOT/'hosted/bookwell-demo.php',mu/'bookwell-demo.php')
+shutil.copy2(ROOT/'hosted/bookwell-locale.php',mu/'bookwell-locale.php')
 shutil.copy2(ROOT/'site/demo-content.php',mu/'bookwell-demo/seed.php')
 html=(ROOT/'site/index.html').read_text();match=re.search(r'<!-- Personal site analytics:.*?<script>(.*?)</script>',html,re.S)
 if not match:raise SystemExit('Shared analytics script missing')

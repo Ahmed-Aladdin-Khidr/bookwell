@@ -108,7 +108,7 @@ add_filter(
 	'render_block_core/button',
 	static function ( $html, $block ) {
 		if ( 'bw-header-open' === ( $block['attrs']['className'] ?? '' ) && function_exists( __NAMESPACE__ . '\\arabic' ) && arabic() ) {
-			return str_replace( array( 'href="/app/"', 'Open app' ), array( 'href="/ar/app/"', 'افتح التطبيق' ), $html );
+			return str_replace( array( 'href="/app/"', 'Open app' ), array( 'href="/ar/app/"', esc_html__( 'Open app', 'bookwell-marketing' ) ), $html );
 		}
 		return $html;
 	},

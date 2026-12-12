@@ -1,0 +1,70 @@
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Bookwell platform marketing plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-12T17:25:20+00:00\n"
+"Project-Id-Version: Bookwell platform marketing 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-marketing\n"
+"X-Domain: bookwell-marketing\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: bookwell-marketing.php:3
+msgid "Bookwell platform marketing"
+msgstr ""
+
+#. Description of the plugin
+#: bookwell-marketing.php:4
+msgid "Public bilingual platform identity, separate from private clinic records."
+msgstr ""
+
+#: bookwell-marketing.php:36
+msgid "Bookwell — Clinic management platform"
+msgstr ""
+
+#: bookwell-marketing.php:44
+msgid "A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin."
+msgstr ""
+
+#: bookwell-marketing.php:46
+msgid "Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic."
+msgstr ""
+
+#: bookwell-marketing.php:48
+msgid "How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions."
+msgstr ""
+
+#: bookwell-marketing.php:50
+msgid "Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry."
+msgstr ""
+
+#: bookwell-marketing.php:62
+msgid "Bookwell clinic management by Ahmed Aladdin"
+msgstr ""
+
+#: bookwell-marketing.php:149
+msgid "Get the app"
+msgstr ""
+
+#: bookwell-marketing.php:150
+msgid "Platform"
+msgstr ""
+
+#: bookwell-marketing.php:151
+msgid "How it works"
+msgstr ""
+
+#: bookwell-marketing.php:152
+msgid "Contact Aladdin"
+msgstr ""
+
+#: bookwell-marketing.php:153
+#: home-design.php:111
+msgid "Open app"
+msgstr ""
