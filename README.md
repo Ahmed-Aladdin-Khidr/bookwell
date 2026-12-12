@@ -1,58 +1,56 @@
-# Bookwell Appointments + Bright Smile theme
+# Bookwell clinic platform
 
-A complete WordPress website for a (fictional) dental studio: a **custom block theme** and an **appointment booking plugin**, built from scratch.
+A free, early-access clinic SaaS built with hosted WordPress, PHP and MySQL. Dentists can create a clinic, invite staff and coordinate appointments with patients in English or Arabic.
 
-**Live demo:** https://booking.aladdinpop.com. Server-hosted WordPress with a custom booking plugin and block theme. Explore the site and try a fictional booking; administrator access is private.
+**[Open Bookwell](https://booking.aladdinpop.com/)** · **[Clinic app](https://booking.aladdinpop.com/app/)** · **[Get the app](https://booking.aladdinpop.com/downloads/)** · **[Flutter source](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app)**
 
-| Home | Service page | Booking |
-|---|---|---|
-| ![Home](docs/screenshots/home.png) | ![Service](docs/screenshots/service.png) | ![Booking](docs/screenshots/booking.png) |
+## Clinic workflows
 
-| Confirmation | Contact (live hours) | Mobile |
-|---|---|---|
-| ![Confirmation](docs/screenshots/confirmation.png) | ![Contact](docs/screenshots/contact.png) | ![Mobile](docs/screenshots/mobile.png) |
+- Google or verified email/password accounts, profile settings and password recovery through Firebase Authentication.
+- Clinic owners create and configure workspaces, invite verified staff by email, and manage access. Dentist, receptionist and patient permissions are checked on the server.
+- Patients book a time and see their own appointments plus anonymous queue tickets. Reception confirms arrival and updates queue status; dentists access their assigned consultations.
+- Concurrent bookings use transactional checks, request identifiers and version guards. Visible clinic pages poll for changes and show in-app notifications.
+- Scheduled and on-demand video requests use WebRTC, with dentist admission and access revoked when the consultation ends. No recording or TURN relay is included; connectivity depends on the network.
+- Account deletion prepares a safe handoff to Firebase, preserves data if fresh sign-in is required, and prevents a deleted identity's old token from recreating its WordPress account.
 
-**Performance checks:** every PR tests real WordPress/MySQL, mobile/desktop layouts, concurrent booking, real enquiry UI and Lighthouse. Separate mobile and desktop median budgets: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms across three runs on Home and Book. These are controlled CI measurements, separate from real visitor results.
+Real clinic records are durable until an authorized deletion. This is appointment coordination, not a medical-records system or emergency service. Background push notifications and a compliance certification are not included in this release.
 
-## Theme: Bright Smile
-- Block theme (`theme.json` v3): palette, fluid type and spacing, self-hosted Plus Jakarta Sans (OFL)
-- Templates: home, page, landing (full width), services archive, single service, 404
-- Block patterns: hero, trust numbers, services, why us, testimonials, CTA, page hero, about story, team, contact (+ illustrated map)
-- Sticky header with mobile menu, accessible focus styles, SEO meta / Open Graph (steps aside for SEO plugins)
+## Website and apps
 
-## Plugin: Bookwell
-- **Services** post type with duration and price
-- **Opening hours** per weekday, slot step, how many days ahead people can book
-- **Free-slot engine** (`Slot_Calculator`): pure PHP, unit tested; respects closing time, existing bookings, past times
-- **No double booking:** each booking re-checks the slot inside a per-day MySQL lock (`GET_LOCK`); SQLite falls back to its own write lock
-- **REST API** (`/wp-json/bookwell/v1`): `GET /services`, `GET /slots?service=&date=`, `POST /bookings` (nonce-protected)
-- **`[bookwell]` shortcode**: accessible form, vanilla JS, no jQuery; `?service=<id>` preselects a service
-- **`bookwell/services` block** (or `[bookwell_services book_url="/book/"]`): service cards with duration, price and a Book link
-- **Admin:** bookings list with cancel, settings page; all actions capability- and nonce-checked
-- **`bookwell/hours` block:** opening hours from settings with today highlighted and an Open now / Closed now badge (compact mode groups days for footers)
-- **Booking flow:** three steps, next 14 open days as buttons, confirmation screen with an add-to-calendar (.ics) file
-- **HTML emails** to the customer and the business (plain-text fallback, `bookwell_email_html` filter), with a preview screen in wp-admin; `bookwell_booking_created` action for integrations
+WordPress provides editable EN/AR marketing pages, RTL layouts, structured SoftwareApplication data, social previews and the branded favicon. The private application uses no-store responses and excludes marketing recording scripts. The network-only PWA worker offers a generic offline page without caching patient records.
 
-## Development
+The website/installable web app is the universal free route, including iPhone and iPad. The download page shows the latest verified signed Android APK when published, retaining the last good release if metadata refresh fails. Android installation availability depends on device and regional requirements. Native Flutter iOS builds are tested development artifacts; there is no public App Store, TestFlight or IPA release.
+
+## Deployment and data
+
+| Component | Provider and responsibility |
+| --- | --- |
+| WordPress and clinic API | InfinityFree PHP hosting at `booking.aladdinpop.com` |
+| Durable clinic records | Hosting MySQL database; tenant-scoped REST access |
+| Authentication | Firebase Spark: Google and email/password; no Firestore, Storage, Firebase Analytics or billing dependency |
+| Mobile client | Separate Flutter repository with Android and iOS CI |
+| Public downloads | Verified GitHub Release assets, read by WordPress without blocking page rendering |
+| Domain | Cloudflare DNS/proxy; old Pages/Playground deployments and PR comments disabled |
+
+The shared Aladdin contact component keeps real project enquiries separately through the existing Brevo-backed service. The pinned Speed & Security Toolkit supplies shared hardening. Public marketing uses Clarity; private clinic screens exclude session recording. First-party engagement events contain approved categories and durations, not entered emails, passwords, patient details, URLs or video content.
+
+## Validation and development
+
 ```bash
 composer install
-vendor/bin/phpunit   # unit tests
-vendor/bin/phpcs     # WordPress Coding Standards
-python3 tools/build-hosted.py  # deterministic hosted WordPress release
+vendor/bin/phpunit
+vendor/bin/phpcs
+python3 tools/build-hosted.py
 ```
 
-CI runs lint, WPCS and tests on PHP 8.1 and 8.3, then real WordPress/MySQL browser and Lighthouse checks. `main` is protected; production deployment waits for all checks and uploads only the built Bookwell files to the isolated InfinityFree directory. WordPress core, configuration, database and other sites are outside the release. Deployment stages and verifies checksums, activates the loader last, and retains rollback files as a private Actions artifact. See [hosted operations](docs/HOSTING.md).
+Protected CI runs PHP 8.1/8.3 checks, real WordPress/MySQL workflows, role/tenant isolation, concurrent appointments, browser checks and mobile/desktop Lighthouse budgets. Public EN/AR Home and download pages use three runs per screen profile: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms. Controlled CI results are separate from real visitor measurements.
 
-## Hosting and archived prototype
-Production is WordPress/PHP/MySQL on InfinityFree, deployed only by the hosted GitHub Actions pipeline. Cloudflare remains the domain's DNS/proxy; Bookwell Pages Git builds, branch previews and PR comments are disabled.
+Production deployment stages and verifies managed `wp-content` files only, preserving WordPress core, configuration, database and other sites. See [hosted operations](docs/HOSTING.md), [mobile ownership and releases](docs/MOBILE-APP.md), [video behavior](docs/VIDEO.md) and [account deletion](docs/ACCOUNT-DELETION.md).
 
-The old browser-based Playground files are historical source, excluded from the hosted release. They are not built by CI or supported as the public runtime. The shared tracking snippet is still extracted from site/index.html by the hosted builder until it is moved into a dedicated source file.
+## Archived prototype
+
+Bookwell began as a fictional single-studio booking experiment in WordPress Playground. Its theme, sample-service plugin and tests remain historical source. Once SaaS mode is enabled, old public demo links redirect to the platform, the old anonymous booking API returns 410, and obsolete pages/services leave the sitemap. Sample-booking expiry rules do not apply to real clinic records. Playground is excluded from production builds.
 
 ## License
-GPL-2.0-or-later
 
-Shared capabilities: the pinned Speed & Security Toolkit hardens the demo; the shared Aladdin contact component stores real enquiries through the existing Brevo-backed service. Demo bookings remain fictional and temporary, while their non-PII completion events are tracked separately from genuine enquiries.
-
-## Mobile app
-
-Flutter Android/iOS development and native CI live in [bookwell-app](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app). This repository remains the WordPress website and clinic API. See [the ownership and release contract](docs/MOBILE-APP.md).
+GPL-2.0-or-later.
