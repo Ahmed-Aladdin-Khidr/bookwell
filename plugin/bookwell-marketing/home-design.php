@@ -104,14 +104,3 @@ add_filter(
 		return in_array( get_option( 'bookwell_home_design_version' ), array( '1', '2' ), true ) && ( is_front_page() || is_page( 'ar' ) ) ? '' : $html;
 	}
 );
-add_filter(
-	'render_block_core/button',
-	static function ( $html, $block ) {
-		if ( 'bw-header-open' === ( $block['attrs']['className'] ?? '' ) && function_exists( __NAMESPACE__ . '\\arabic' ) && arabic() ) {
-			return str_replace( array( 'href="/app/"', 'Open app' ), array( 'href="/ar/app/"', esc_html__( 'Open app', 'bookwell-marketing' ) ), $html );
-		}
-		return $html;
-	},
-	10,
-	2
-);

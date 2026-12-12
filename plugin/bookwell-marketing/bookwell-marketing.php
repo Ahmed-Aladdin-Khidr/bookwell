@@ -140,37 +140,6 @@ add_action(
 	},
 	5
 );
-add_filter(
-	'render_block_core/navigation-link',
-	static function ( $html, $block ) {
-		if ( ! arabic() ) {
-			return $html; }
-		$labels = array(
-			'Get the app'     => __( 'Get the app', 'bookwell-marketing' ),
-			'Platform'        => __( 'Platform', 'bookwell-marketing' ),
-			'How it works'    => __( 'How it works', 'bookwell-marketing' ),
-			'Contact Aladdin' => __( 'Contact Aladdin', 'bookwell-marketing' ),
-			'Open app'        => __( 'Open app', 'bookwell-marketing' ),
-			'العربية'         => 'English',
-		);
-		$label  = $block['attrs']['label'] ?? '';
-		if ( isset( $labels[ $label ] ) ) {
-			$html = str_replace( $label, $labels[ $label ], $html ); }
-		$urls = array(
-			'/'           => '/ar/',
-			'/#workflow'  => '/ar/#workflow',
-			'/ar/'        => '/',
-			'/app/'       => '/ar/app/',
-			'/downloads/' => '/ar/downloads/',
-		);
-		$url  = $block['attrs']['url'] ?? '';
-		if ( isset( $urls[ $url ] ) ) {
-			$html = str_replace( 'href="' . $url . '"', 'href="' . $urls[ $url ] . '"', $html ); }
-		return $html;
-	},
-	10,
-	2
-);
 // WordPress discovers front-page templates through both individual and list queries.
 /** Replace demo patterns with editable platform page content.
  *

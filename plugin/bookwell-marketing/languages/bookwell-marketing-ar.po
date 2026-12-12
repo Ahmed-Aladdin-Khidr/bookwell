@@ -1,37 +1,81 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Bookwell marketing 0.1.0\nPO-Revision-Date: 2026-12-12 00:00+0000\nLast-Translator: Ahmed Aladdin\nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Project-Id-Version: Bookwell marketing 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-"
+"marketing\n"
+"POT-Creation-Date: 2026-12-12T17:49:06+00:00\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: Ahmed Aladdin\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
+#. Plugin Name of the plugin
+#: bookwell-marketing.php:3
+msgid "Bookwell platform marketing"
+msgstr ""
+
+#. Description of the plugin
+#: bookwell-marketing.php:4
+msgid ""
+"Public bilingual platform identity, separate from private clinic records."
+msgstr ""
+
+#: bookwell-marketing.php:36
 msgid "Bookwell — Clinic management platform"
 msgstr "بوكوِل — منصة إدارة العيادات"
 
-msgid "A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin."
-msgstr "منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. من أحمد علاء الدين."
+#: bookwell-marketing.php:44
+msgid ""
+"A free clinic platform for clinicians, receptionists and patients: booking, "
+"confirmed arrival and private queues. Built by Ahmed Aladdin."
+msgstr ""
+"منصة مجانية للعيادات: حسابات الفريق وحجز المرضى وتأكيد الوصول ومتابعة الدور. "
+"من أحمد علاء الدين."
 
-msgid "Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic."
-msgstr "استخدم بوكوِل مجانًا: تنزيل Android الموقّع وتثبيت تطبيق الويب على iPhone وiPad، بالعربية والإنجليزية."
+#: bookwell-marketing.php:46
+msgid ""
+"Get Bookwell for free: verified signed Android APK downloads and installable "
+"web app instructions for iPhone and iPad. English and Arabic."
+msgstr ""
+"استخدم بوكوِل مجانًا: تنزيل Android الموقّع وتثبيت تطبيق الويب على iPhone "
+"وiPad، بالعربية والإنجليزية."
 
-msgid "How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions."
-msgstr "كيف يدير بوكوِل الحسابات وبيانات العيادة والاحتفاظ والحذف والتحليلات وصلاحيات المكالمات."
+#: bookwell-marketing.php:48
+msgid ""
+"How Bookwell handles accounts, clinic records, retention, deletion, privacy-"
+"aware analytics and video call permissions."
+msgstr ""
+"كيف يدير بوكوِل الحسابات وبيانات العيادة والاحتفاظ والحذف والتحليلات وصلاحيات "
+"المكالمات."
 
-msgid "Get the app"
-msgstr "استخدم التطبيق"
+#: bookwell-marketing.php:50
+msgid ""
+"Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next "
+"platform project. Explore the portfolio and send a project enquiry."
+msgstr ""
+"تواصل مع أحمد علاء الدين بشأن بوكوِل ووردبريس وتطبيقات الهاتف أو مشروع منصتك "
+"القادم. استكشف معرض الأعمال وأرسل استفسارًا عن مشروعك."
 
-msgid "Platform"
-msgstr "المنصة"
-
-msgid "How it works"
-msgstr "كيف يعمل"
-
-msgid "Contact Aladdin"
-msgstr "تواصل مع علاء الدين"
-
-msgid "Open app"
-msgstr "افتح التطبيق"
-
-msgid "Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry."
-msgstr "تواصل مع أحمد علاء الدين بشأن بوكوِل ووردبريس وتطبيقات الهاتف أو مشروع منصتك القادم. استكشف معرض الأعمال وأرسل استفسارًا عن مشروعك."
-
+#: bookwell-marketing.php:62
 msgid "Bookwell clinic management by Ahmed Aladdin"
 msgstr "بوكوِل لإدارة العيادات من أحمد علاء الدين"
 
+#~ msgid "Get the app"
+#~ msgstr "استخدم التطبيق"
+
+#~ msgid "Platform"
+#~ msgstr "المنصة"
+
+#~ msgid "How it works"
+#~ msgstr "كيف يعمل"
+
+#~ msgid "Contact Aladdin"
+#~ msgstr "تواصل مع علاء الدين"
+
+#~ msgid "Open app"
+#~ msgstr "افتح التطبيق"

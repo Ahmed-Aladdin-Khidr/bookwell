@@ -92,6 +92,8 @@ jobs:
         run: |
           wp --path=/tmp/bookwell-wp plugin activate bookwell-clinic bookwell-marketing
           wp --path=/tmp/bookwell-wp eval-file tools/install-clinic-marketing.php
+          php tools/check-theme-localization.php /tmp/bookwell-wp /
+          php tools/check-theme-localization.php /tmp/bookwell-wp /ar/
           BOOKWELL_PLATFORM=1 npx playwright test platform.spec.mjs platform-seo.spec.mjs
           wp --path=/tmp/bookwell-wp plugin activate bookwell-downloads
           wp --path=/tmp/bookwell-wp eval-file tools/install-download-pages.php
