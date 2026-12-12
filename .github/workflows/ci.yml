@@ -70,6 +70,8 @@ jobs:
           php tools/check-localization.php /tmp/bookwell-wp /ar/
           php tools/check-download-localization.php /tmp/bookwell-wp /
           php tools/check-download-localization.php /tmp/bookwell-wp /ar/
+          php tools/check-contact-localization.php /tmp/bookwell-wp /
+          php tools/check-contact-localization.php /tmp/bookwell-wp /ar/
           wp plugin activate bookwell --path=/tmp/bookwell-wp
           PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:9430 -t /tmp/bookwell-wp tools/router.php > /tmp/bookwell-php.log 2>&1 &
           for attempt in $(seq 1 30); do if curl --fail --silent http://127.0.0.1:9430/ > /dev/null; then break; fi; sleep 1; done
@@ -94,7 +96,7 @@ jobs:
           wp --path=/tmp/bookwell-wp eval-file tools/install-clinic-marketing.php
           php tools/check-theme-localization.php /tmp/bookwell-wp /
           php tools/check-theme-localization.php /tmp/bookwell-wp /ar/
-          BOOKWELL_PLATFORM=1 npx playwright test platform.spec.mjs platform-seo.spec.mjs
+          BOOKWELL_PLATFORM=1 npx playwright test platform.spec.mjs platform-seo.spec.mjs contact-localization.spec.mjs
           wp --path=/tmp/bookwell-wp plugin activate bookwell-downloads
           wp --path=/tmp/bookwell-wp eval-file tools/install-download-pages.php
           wp --path=/tmp/bookwell-wp eval-file tools/download-release-check.php
