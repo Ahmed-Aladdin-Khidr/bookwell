@@ -1,0 +1,2 @@
+/* Bookwell uses WordPress theme.json and the shared Aladdin tokens. */
+.bw-header .wp-block-navigation a{text-decoration:none}.bw-header .wp-block-navigation a:hover{color:var(--wp--preset--color--primary)}:where(a,button,input,select,textarea):focus-visible{outline:3px solid var(--wp--preset--color--accent);outline-offset:3px}.wp-block-button.is-style-outline>.wp-block-button__link{border:2px solid var(--wp--preset--color--primary);background:transparent;color:var(--wp--preset--color--primary)}

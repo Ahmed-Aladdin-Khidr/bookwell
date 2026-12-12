@@ -1,10 +1,21 @@
 # Bookwell clinic platform
 
-A free, early-access clinic SaaS built with hosted WordPress, PHP and MySQL. Dentists can create a clinic, invite staff and coordinate appointments with patients in English or Arabic.
+Bookwell coordinates clinic appointments in English and Arabic. This repository owns editable WordPress marketing, public downloads and the transitional PHP/MySQL application. The new dedicated Bookwell theme replaces the BrightSmile dental prototype; clinic marketing is specialty-neutral.
+
+**Architecture transition in progress:** React web, native Flutter screens and a separate JavaScript API are being implemented in independent repositories. The currently published hybrid APK is a prototype; these foundations are not a completed native release.
 
 **[Open Bookwell](https://booking.aladdinpop.com/)** · **[Clinic app](https://booking.aladdinpop.com/app/)** · **[Get the app](https://booking.aladdinpop.com/downloads/)** · **[Flutter source](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app)**
 
-## Clinic workflows
+## Separate platform repositories
+
+- [Web application](https://github.com/Ahmed-Aladdin-Khidr/bookwell-web): React/PWA implementation.
+- [Mobile application](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app): Flutter Android/iOS implementation.
+- [Backend](https://github.com/Ahmed-Aladdin-Khidr/bookwell-api): Node-compatible API with a Workers deployment adapter.
+- [Shared contract](https://github.com/Ahmed-Aladdin-Khidr/bookwell-sdk): OpenAPI, generated TypeScript/Dart clients and validators.
+
+The planned public directory lists only clinics that explicitly publish a listing; private patients and staff records are excluded. Analytics acceptance and skippable EN/AR tutorials are release gates for each new client.
+
+## Existing transitional clinic workflows
 
 - Google or verified email/password accounts, profile settings and password recovery through Firebase Authentication.
 - Clinic owners create and configure workspaces, invite verified staff by email, and manage access. Dentist, receptionist and patient permissions are checked on the server.

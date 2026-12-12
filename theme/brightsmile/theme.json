@@ -35,22 +35,22 @@
         {
           "slug": "primary",
           "name": "Deep teal",
-          "color": "#0E5E6F"
+          "color": "#0F766E"
         },
         {
           "slug": "primary-dark",
           "name": "Night teal",
-          "color": "#0A4552"
+          "color": "#0B0B2B"
         },
         {
           "slug": "accent",
           "name": "Mint",
-          "color": "#3AB4A0"
+          "color": "#E7B54A"
         },
         {
           "slug": "accent-soft",
           "name": "Mint wash",
-          "color": "#E3F4F0"
+          "color": "#EAF5F1"
         },
         {
           "slug": "line",
