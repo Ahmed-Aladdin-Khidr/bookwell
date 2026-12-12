@@ -15,7 +15,7 @@
         {
           "slug": "base",
           "name": "Sand",
-          "color": "#FBF8F3"
+          "color": "#F7FAF9"
         },
         {
           "slug": "surface",
@@ -35,17 +35,17 @@
         {
           "slug": "primary",
           "name": "Deep teal",
-          "color": "#0F766E"
+          "color": "#176B64"
         },
         {
           "slug": "primary-dark",
           "name": "Night teal",
-          "color": "#0B0B2B"
+          "color": "#173E43"
         },
         {
           "slug": "accent",
           "name": "Mint",
-          "color": "#E7B54A"
+          "color": "#176B64"
         },
         {
           "slug": "accent-soft",
