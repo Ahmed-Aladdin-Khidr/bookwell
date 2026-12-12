@@ -16,6 +16,7 @@ if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }
 define( 'BOOKWELL_MARKETING_ACTIVE', true );
+require_once __DIR__ . '/platform-routes.php';
 /** Current public language. */
 function arabic(): bool {
 	return str_starts_with( wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '/' ) ), PHP_URL_PATH ), '/ar' );
