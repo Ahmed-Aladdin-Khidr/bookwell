@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {deleteAccount} from '../plugin/bookwell-clinic/assets/account-deletion.js';
+function scenario(fail){const calls=[];const callback=name=>async()=>{calls.push(name);if(fail===name)throw Error(name);};return{calls,operations:{prepare:callback('prepare'),deleteIdentity:callback('identity'),confirm:callback('confirm'),cancel:callback('cancel')}};}
+test('ownership/preflight rejection never deletes either account',async()=>{const s=scenario('prepare');await assert.rejects(deleteAccount(s.operations));assert.deepEqual(s.calls,['prepare']);});
+test('expired Firebase login preserves clinic data and clears preparation',async()=>{const s=scenario('identity');await assert.rejects(deleteAccount(s.operations));assert.deepEqual(s.calls,['prepare','identity','cancel']);});
+test('cleanup outage is reported as an identity-deleted retry state',async()=>{const s=scenario('confirm');await assert.rejects(deleteAccount(s.operations),error=>error.identityDeleted===true);assert.deepEqual(s.calls,['prepare','identity','confirm']);});
+test('successful deletion removes identity before confirming clinic cleanup',async()=>{const s=scenario();await deleteAccount(s.operations);assert.deepEqual(s.calls,['prepare','identity','confirm']);});

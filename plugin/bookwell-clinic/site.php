@@ -26,10 +26,11 @@ add_action(
 		header( "Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://securetoken.googleapis.com; frame-src https://bookwell-77703.firebaseapp.com https://accounts.google.com; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'", true );
 		$assets = plugins_url( 'assets/', BOOKWELL_CLINIC_FILE );
 		$config = array(
-			'features' => array( 'video' => class_exists( Calls::class ) ),
-			'api'      => rest_url( 'bookwell-clinic/v1/' ),
-			'language' => $arabic ? 'ar' : 'en',
-			'home'     => home_url( '/' ),
+			'features'             => array( 'video' => class_exists( Calls::class ) ),
+			'accountDeletionAsset' => add_query_arg( 'ver', (string) filemtime( __DIR__ . '/assets/account-deletion.js' ), plugins_url( 'assets/account-deletion.js', BOOKWELL_CLINIC_FILE ) ),
+			'api'                  => rest_url( 'bookwell-clinic/v1/' ),
+			'language'             => $arabic ? 'ar' : 'en',
+			'home'                 => home_url( '/' ),
 		);
 		?><!doctype html>
 <html lang="<?php echo $arabic ? 'ar' : 'en'; ?>" dir="<?php echo $arabic ? 'rtl' : 'ltr'; ?>">
