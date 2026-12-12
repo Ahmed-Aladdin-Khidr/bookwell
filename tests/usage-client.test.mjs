@@ -24,3 +24,16 @@ test('tracking opt-out, Do Not Track and external collectors prevent collection'
 test('transient failures retry once with the same IDs, then stop',async()=>{
  const {requests,flush}=setup({status:503});await flush();await flush();await flush();assert.equal(requests.length,2);assert.equal(requests[0].request.body,requests[1].request.body);
 });
+
+test('one browser installation produces one event with both clients loaded',async()=>{
+ const {ctx,requests,events,flush}=setup();
+ ctx.navigator.serviceWorker={register:async()=>({update:async()=>{}})};
+ ctx.isSecureContext=true;
+ const listeners={};
+ ctx.addEventListener=(name,fn)=>{(listeners[name] ||= []).push(fn);};
+ ctx.dispatchEvent=event=>{for(const fn of listeners[event.type]||[])fn(event);if(events[event.type])events[event.type](event);};
+ vm.runInContext(fs.readFileSync(new URL('../plugin/bookwell-pwa/assets/install.js',import.meta.url),'utf8'),ctx);
+ ctx.dispatchEvent({type:'appinstalled'});
+ await flush();
+ assert.equal(JSON.parse(requests[0].request.body).events.filter(event=>event.event==='install').length,1);
+});
