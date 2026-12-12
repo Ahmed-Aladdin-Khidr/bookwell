@@ -39,9 +39,9 @@ test('product landing uses wide desktop columns, usable tablet navigation and a 
   await page.setViewportSize({width,height:1000});await page.goto(path,{waitUntil:'load'});
   const layout=await page.evaluate(()=>{
    const landing=document.querySelector('.bw-landing').getBoundingClientRect();const content=document.querySelector('.wp-block-post-content').getBoundingClientRect();const copy=document.querySelector('.bw-hero-copy').getBoundingClientRect();const h1=document.querySelector('.bw-hero h1');
-   return {landing:landing.width,content:content.width,copy:copy.width,lines:h1.getBoundingClientRect().height/parseFloat(getComputedStyle(h1).lineHeight),overflow:document.documentElement.scrollWidth>innerWidth};
+   return {landing:landing.width,content:content.width,copy:copy.width,lines:h1.getBoundingClientRect().height/parseFloat(getComputedStyle(h1).lineHeight),overflow:document.documentElement.scrollWidth>innerWidth,overflowing:[...document.querySelectorAll('body *')].map(el=>({el,r:el.getBoundingClientRect()})).filter(({el,r})=>r.width>1&&getComputedStyle(el).visibility!=='hidden'&&(r.right>innerWidth+1||r.left< -1)).slice(0,12).map(({el,r})=>({tag:el.tagName,cls:el.className,left:r.left,right:r.right}))};
   });
-  expect(layout.overflow,`${path} ${width}px`).toBe(false);await expect(page.locator('header .bw-header-open a')).toBeVisible();
+  expect(layout.overflow,`${path} ${width}px ${JSON.stringify(layout.overflowing)}`).toBe(false);await expect(page.locator('header .bw-header-open a')).toBeVisible();
   if(width>=1024){expect(layout.landing/layout.content).toBeGreaterThan(.93);expect(layout.copy).toBeGreaterThan(400);if(path==='/')expect(layout.lines).toBeLessThan(3.2);}
   if(width===820)await expect(page.locator('header .wp-block-navigation__responsive-container-open')).toBeVisible();
  }
