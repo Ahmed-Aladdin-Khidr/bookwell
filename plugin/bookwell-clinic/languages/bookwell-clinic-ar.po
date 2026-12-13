@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bookwell Clinic 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-clinic\n"
-"POT-Creation-Date: 2026-12-13T03:00:36+00:00\n"
+"POT-Creation-Date: 2026-12-13T03:39:55+00:00\n"
 "PO-Revision-Date: 2026-12-13 05:00+0200\n"
 "Last-Translator: Ahmed Aladdin\n"
 "Language-Team: Arabic\n"
@@ -35,13 +35,45 @@ msgstr ""
 msgid "Ahmed Aladdin"
 msgstr "أحمد علاء الدين"
 
-#: class-migration-inventory.php:16 class-migration-inventory.php:25
-msgid "Migration inventory"
-msgstr "جرد الترحيل"
+#: class-cutover-gate.php:20 class-cutover-gate.php:28
+msgid "Clinic migration gate"
+msgstr "بوابة ترحيل العيادات"
 
+#: class-cutover-gate.php:25 class-cutover-gate.php:41
 #: class-migration-inventory.php:22
 msgid "You are not allowed to access this page."
 msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
+
+#: class-cutover-gate.php:29
+msgid "New clinic API requests are paused."
+msgstr "طلبات واجهة العيادات الجديدة متوقفة مؤقتًا."
+
+#: class-cutover-gate.php:29
+msgid "The clinic migration gate is open."
+msgstr "بوابة ترحيل العيادات مفتوحة."
+
+#: class-cutover-gate.php:30
+msgid ""
+"Marketing, contact forms and analytics remain available. Pausing does not "
+"prove existing requests have finished or approve migration."
+msgstr "تبقى صفحات التسويق ونماذج التواصل والتحليلات متاحة. الإيقاف لا يثبت انتهاء الطلبات السابقة ولا يعتمد الترحيل."
+
+#: class-cutover-gate.php:34
+msgid "Resume clinic API requests"
+msgstr "استئناف طلبات واجهة العيادات"
+
+#: class-cutover-gate.php:34
+msgid "Pause clinic API requests"
+msgstr "إيقاف طلبات واجهة العيادات مؤقتًا"
+
+#: class-cutover-gate.php:70
+msgid ""
+"Clinic access is temporarily paused for migration. Please try again later."
+msgstr "الوصول إلى العيادات متوقف مؤقتًا للترحيل. يرجى المحاولة لاحقًا."
+
+#: class-migration-inventory.php:16 class-migration-inventory.php:25
+msgid "Migration inventory"
+msgstr "جرد الترحيل"
 
 #: class-migration-inventory.php:25
 msgid ""

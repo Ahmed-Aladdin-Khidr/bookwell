@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T03:00:36+00:00\n"
+"POT-Creation-Date: 2026-12-13T03:39:55+00:00\n"
 "Project-Id-Version: Bookwell Clinic 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-clinic\n"
 "X-Domain: bookwell-clinic\n"
@@ -29,13 +29,44 @@ msgstr ""
 msgid "Ahmed Aladdin"
 msgstr ""
 
+#: class-cutover-gate.php:20
+#: class-cutover-gate.php:28
+msgid "Clinic migration gate"
+msgstr ""
+
+#: class-cutover-gate.php:25
+#: class-cutover-gate.php:41
+#: class-migration-inventory.php:22
+msgid "You are not allowed to access this page."
+msgstr ""
+
+#: class-cutover-gate.php:29
+msgid "New clinic API requests are paused."
+msgstr ""
+
+#: class-cutover-gate.php:29
+msgid "The clinic migration gate is open."
+msgstr ""
+
+#: class-cutover-gate.php:30
+msgid "Marketing, contact forms and analytics remain available. Pausing does not prove existing requests have finished or approve migration."
+msgstr ""
+
+#: class-cutover-gate.php:34
+msgid "Resume clinic API requests"
+msgstr ""
+
+#: class-cutover-gate.php:34
+msgid "Pause clinic API requests"
+msgstr ""
+
+#: class-cutover-gate.php:70
+msgid "Clinic access is temporarily paused for migration. Please try again later."
+msgstr ""
+
 #: class-migration-inventory.php:16
 #: class-migration-inventory.php:25
 msgid "Migration inventory"
-msgstr ""
-
-#: class-migration-inventory.php:22
-msgid "You are not allowed to access this page."
 msgstr ""
 
 #: class-migration-inventory.php:25
