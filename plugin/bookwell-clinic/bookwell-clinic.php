@@ -33,6 +33,8 @@ require_once __DIR__ . '/class-workflow.php';
 require_once __DIR__ . '/class-identity.php';
 require_once __DIR__ . '/class-store.php';
 require_once __DIR__ . '/class-migration-inventory.php';
+require_once __DIR__ . '/class-profile-snapshot.php';
+add_action( 'admin_post_bookwell_profile_snapshot', array( Profile_Snapshot::class, 'download' ) );
 add_action( 'admin_menu', array( Migration_Inventory::class, 'menu' ) );
 add_action(
 	'init',
