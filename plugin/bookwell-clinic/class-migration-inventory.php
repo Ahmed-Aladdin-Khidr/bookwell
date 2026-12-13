@@ -34,6 +34,7 @@ final class Migration_Inventory {
 		} catch ( \RuntimeException $error ) {
 			echo '<p role="alert">' . esc_html__( 'Inventory unavailable. No records have been changed.', 'bookwell-clinic' ) . '</p>';
 		}
+		Profile_Snapshot::form();
 		echo '</div>';
 	}
 
