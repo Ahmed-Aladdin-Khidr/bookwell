@@ -9,6 +9,7 @@ $prefix=$wpdb->prefix;$wpdb->prefix='bwusage_'.bin2hex(random_bytes(6)).'_';$tab
 try{
  $schema=get_option('bookwell_usage_schema');Plugin::install(true);bw_usage_assert($schema===get_option('bookwell_usage_schema'),'Test schema must not change live metadata');
  $event=array('id'=>'12345678-1234-4234-8234-123456789abc','session'=>'12345678-1234-4234-8234-123456789abd','event'=>'action_success','screen'=>'booking','outcome'=>'success','duration'=>140,'platform'=>'web','device'=>'mobile','language'=>'ar','mode'=>'browser');
+ foreach(array('dnt','sec-gpc')as$header){$request=bw_usage_request(array($event));$request->set_header($header,'1');$response=Plugin::collect($request);bw_usage_assert($response instanceof WP_REST_Response&&204===$response->get_status(),'Respect explicit browser privacy signal');bw_usage_assert(0===(int)$wpdb->get_var("SELECT COUNT(*) FROM {$table}"),'Privacy signal must prevent any event insertion');}
  $first=Plugin::collect(bw_usage_request(array($event)));bw_usage_assert($first instanceof WP_REST_Response&&1===$first->get_data()['accepted'],'Accept valid event');
  $retry=Plugin::collect(bw_usage_request(array($event)));bw_usage_assert(0===$retry->get_data()['accepted'],'Deduplicate retries');
  $bad=$event;$bad['email']='private@example.invalid';bw_usage_assert(is_wp_error(Plugin::collect(bw_usage_request(array($bad)))),'Reject sensitive fields');

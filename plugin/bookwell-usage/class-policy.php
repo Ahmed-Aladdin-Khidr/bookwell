@@ -10,6 +10,16 @@ namespace Bookwell\Usage;
 defined( 'ABSPATH' ) || defined( 'BOOKWELL_TESTS' ) || exit;
 /** Validate anonymous interaction records before storage. */
 final class Policy {
+	/** Whether optional analytics may proceed for explicit browser privacy signals.
+	 *
+	 * @param string $dnt Do Not Track header.
+	 * @param string $gpc Global Privacy Control header.
+	 * @return bool
+	 */
+	public static function tracking_allowed( string $dnt, string $gpc ): bool {
+		return '1' !== trim( $dnt ) && '1' !== trim( $gpc );
+	}
+
 	/** Validate and return an allowlisted event, or fail without echoing its values.
 	 *
 	 * @param array $data Candidate usage event.
