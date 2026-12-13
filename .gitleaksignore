@@ -1,0 +1,15 @@
+
+# Reviewed exact public Firebase identifiers and CocoaPods SPEC CHECKSUMS.
+067b406712dfa0d3f70e0036197bfb34444e9316:plugin/bookwell-clinic/firebase.json:gcp-api-key:2
+067b406712dfa0d3f70e0036197bfb34444e9316:plugin/bookwell-clinic/firebase.json:gcp-api-key:12
+067b406712dfa0d3f70e0036197bfb34444e9316:plugin/bookwell-clinic/firebase.json:gcp-api-key:13
+079cc2de01bd058205eeb6255decf8745bb74710:apps/bookwell/ios/Podfile.lock:generic-api-key:151
+079cc2de01bd058205eeb6255decf8745bb74710:apps/bookwell/ios/Podfile.lock:generic-api-key:154
+079cc2de01bd058205eeb6255decf8745bb74710:apps/bookwell/ios/Podfile.lock:generic-api-key:157
+079cc2de01bd058205eeb6255decf8745bb74710:apps/bookwell/ios/Podfile.lock:generic-api-key:158
+079cc2de01bd058205eeb6255decf8745bb74710:apps/bookwell/ios/Podfile.lock:generic-api-key:166
+44506055a8d4f331cab8be0f7cb97df448f2ec90:ios/Podfile.lock:generic-api-key:151
+44506055a8d4f331cab8be0f7cb97df448f2ec90:ios/Podfile.lock:generic-api-key:154
+44506055a8d4f331cab8be0f7cb97df448f2ec90:ios/Podfile.lock:generic-api-key:157
+44506055a8d4f331cab8be0f7cb97df448f2ec90:ios/Podfile.lock:generic-api-key:158
+44506055a8d4f331cab8be0f7cb97df448f2ec90:ios/Podfile.lock:generic-api-key:166
