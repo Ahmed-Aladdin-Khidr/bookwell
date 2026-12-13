@@ -6,6 +6,7 @@
  * Requires PHP: 8.1
  * Author: Ahmed Aladdin
  * License: GPL-2.0-or-later
+ * Domain Path: /languages
  * Text Domain: bookwell-clinic
  *
  * @package BookwellClinic
@@ -31,6 +32,14 @@ spl_autoload_register(
 require_once __DIR__ . '/class-workflow.php';
 require_once __DIR__ . '/class-identity.php';
 require_once __DIR__ . '/class-store.php';
+require_once __DIR__ . '/class-migration-inventory.php';
+add_action( 'admin_menu', array( Migration_Inventory::class, 'menu' ) );
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'bookwell-clinic', false, dirname( plugin_basename( BOOKWELL_CLINIC_FILE ) ) . '/languages' );
+	}
+);
 require_once __DIR__ . '/class-auth.php';
 require_once __DIR__ . '/class-api.php';
 require_once __DIR__ . '/class-appointments.php';
