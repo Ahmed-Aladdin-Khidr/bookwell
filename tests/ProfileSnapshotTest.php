@@ -27,11 +27,13 @@ final class SnapshotDatabase {
 final class ProfileSnapshotTest extends TestCase {
  private function capture( SnapshotDatabase $db ): array {
   $names = array( 'users', 'clinics', 'members', 'appointments', 'events', 'signals', 'invites' );
-  return Profile_Snapshot::capture( $db, array_combine( $names, array_map( static fn( $name ) => 'wp_bw_clinic_' . $name, $names ) ), '3', 123, 'https://booking.aladdinpop.com' );
+  return Profile_Snapshot::capture( $db, array_combine( $names, array_map( static fn( $name ) => 'wp_bw_clinic_' . $name, $names ) ), '3', 123, 'https://booking.aladdinpop.com', 'bookwell-77703' );
  }
  public function test_snapshot_preserves_identity_and_always_rolls_back_without_accepting_cutover(): void {
   $db = new SnapshotDatabase(); $snapshot = $this->capture( $db );
   self::assertSame( $db->profiles, $snapshot['profiles'] );
+  self::assertSame( 'sha256-project-colon-uid', $snapshot['identity_encoding'] );
+  self::assertSame( 'bookwell-77703', $snapshot['firebase_project'] );
   self::assertFalse( $snapshot['writes_frozen'] );
   self::assertFalse( $snapshot['migration_accepted'] );
   self::assertSame( array( 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ', 'START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY', 'ROLLBACK' ), $db->commands );
@@ -62,4 +64,17 @@ final class ProfileSnapshotTest extends TestCase {
   $db = new SnapshotDatabase(); $db->fail = 'ROLLBACK';
   $this->expectExceptionMessage( 'snapshot_close_failed' ); $this->capture( $db );
  }
+ public function test_missing_project_is_rejected_before_database_access(): void {
+  $db = new SnapshotDatabase();
+  try { Profile_Snapshot::capture( $db, array(), '3', 123, 'https://booking.aladdinpop.com', '' ); self::fail( 'Unknown project accepted' ); }
+  catch ( RuntimeException $error ) { self::assertSame( 'snapshot_project_required', $error->getMessage() ); }
+  self::assertSame( array(), $db->commands );
+ }
+ public function test_isolation_failure_never_starts_a_transaction(): void {
+  $db = new SnapshotDatabase(); $db->fail = 'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ';
+  try { $this->capture( $db ); self::fail( 'Isolation failure ignored' ); }
+  catch ( RuntimeException $error ) { self::assertSame( 'snapshot_isolation_failed', $error->getMessage() ); }
+  self::assertCount( 1, $db->commands );
+ }
+
 }

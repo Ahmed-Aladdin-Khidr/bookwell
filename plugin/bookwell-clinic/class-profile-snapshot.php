@@ -36,7 +36,7 @@ final class Profile_Snapshot {
 			foreach ( array( 'users', 'clinics', 'members', 'appointments', 'events', 'signals', 'invites' ) as $name ) {
 				$tables[ $name ] = Store::table( $name );
 			}
-			$snapshot = self::capture( $wpdb, $tables, (string) get_option( 'bw_clinic_schema', '' ), time(), rtrim( home_url(), '/' ) );
+			$snapshot = self::capture( $wpdb, $tables, (string) get_option( 'bw_clinic_schema', '' ), time(), rtrim( home_url(), '/' ), (string) ( Auth::config()['projectId'] ?? '' ) );
 			$encoded  = wp_json_encode( $snapshot, JSON_HEX_TAG | JSON_HEX_AMP );
 			if ( ! is_string( $encoded ) || strlen( $encoded ) > 2097152 ) {
 				throw new \RuntimeException( 'snapshot_encoding_failed' );
@@ -62,10 +62,14 @@ final class Profile_Snapshot {
 	 * @param string $schema Known source schema.
 	 * @param int    $now Snapshot timestamp, seconds since epoch.
 	 * @param string $site Source site for import provenance.
+	 * @param string $project Source Firebase project used by the identity hash.
 	 * @return array Private versioned snapshot; contains personal data.
 	 * @throws \RuntimeException For a failed, unsupported or incomplete snapshot.
 	 */
-	public static function capture( object $database, array $tables, string $schema, int $now, string $site ): array {
+	public static function capture( object $database, array $tables, string $schema, int $now, string $site, string $project ): array {
+		if ( ! preg_match( '/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/', $project ) ) {
+			throw new \RuntimeException( 'snapshot_project_required' );
+		}
 		$started = false;
 		try {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- next transaction only; no persisted settings.
@@ -104,6 +108,8 @@ final class Profile_Snapshot {
 				'source'             => 'bookwell-wordpress-profiles',
 				'source_site'        => $site,
 				'source_schema'      => $schema,
+				'firebase_project'   => $project,
+				'identity_encoding'  => 'sha256-project-colon-uid',
 				'created_at'         => $now,
 				'read_only'          => true,
 				'writes_frozen'      => false,
