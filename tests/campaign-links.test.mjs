@@ -30,5 +30,5 @@ test('respects privacy signals and unavailable preference storage', () => {
  assert.deepEqual(run(['/app/'], campaign + '&ap_notrack=1'), ['/app/']);
 });
 test('does not alter the app itself', () => {
- assert.deepEqual(run(['/app/'], campaign, { location: new URL('https://booking.aladdinpop.com/app/' + campaign) }), ['/app/']);
+ for (const path of ['/app', '/app/', '/app/profile/', '/ar/app/', '/ar/app/appointments/private/']) assert.deepEqual(run(['/app/'], campaign, { location: new URL('https://booking.aladdinpop.com' + path + campaign) }), ['/app/']);
 });
