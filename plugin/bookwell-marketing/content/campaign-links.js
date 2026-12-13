@@ -3,7 +3,7 @@
  'use strict';
  const entries = new Set(['/app/', '/ar/app/']);
  const campaigns = new Set(['bookwell_mvp_launch', 'bookwell_scheduled_video', 'bookwell_notifications', 'bookwell_calendly', 'bookwell_on_demand']);
- if (entries.has(location.pathname) || location.search.length > 4096) return;
+ if (/^\/(?:ar\/)?app(?:\/|$)/.test(location.pathname) || location.search.length > 4096) return;
  const params = new URLSearchParams(location.search);
  if (window.apTrackingDisabled || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true || params.getAll('ap_notrack').includes('1')) return;
  try {
