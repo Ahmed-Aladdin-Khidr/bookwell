@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Bookwell Clinic 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-clinic\n"
-"POT-Creation-Date: 2026-12-13T03:39:55+00:00\n"
+"POT-Creation-Date: 2026-12-13T03:44:51+00:00\n"
 "PO-Revision-Date: 2026-12-13 05:00+0200\n"
 "Last-Translator: Ahmed Aladdin\n"
 "Language-Team: Arabic\n"
@@ -40,7 +40,7 @@ msgid "Clinic migration gate"
 msgstr "بوابة ترحيل العيادات"
 
 #: class-cutover-gate.php:25 class-cutover-gate.php:41
-#: class-migration-inventory.php:22
+#: class-migration-inventory.php:22 class-profile-snapshot.php:30
 msgid "You are not allowed to access this page."
 msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
 
@@ -56,7 +56,9 @@ msgstr "بوابة ترحيل العيادات مفتوحة."
 msgid ""
 "Marketing, contact forms and analytics remain available. Pausing does not "
 "prove existing requests have finished or approve migration."
-msgstr "تبقى صفحات التسويق ونماذج التواصل والتحليلات متاحة. الإيقاف لا يثبت انتهاء الطلبات السابقة ولا يعتمد الترحيل."
+msgstr ""
+"تبقى صفحات التسويق ونماذج التواصل والتحليلات متاحة. الإيقاف لا يثبت انتهاء "
+"الطلبات السابقة ولا يعتمد الترحيل."
 
 #: class-cutover-gate.php:34
 msgid "Resume clinic API requests"
@@ -84,3 +86,23 @@ msgstr "أعداد وفحوص سلامة للقراءة فقط. لا تُصدَ�
 #: class-migration-inventory.php:35
 msgid "Inventory unavailable. No records have been changed."
 msgstr "الجرد غير متاح. لم تُغيَّر أي سجلات."
+
+#: class-profile-snapshot.php:16
+msgid "Private profile snapshot"
+msgstr "نسخة خاصة من الملفات الشخصية"
+
+#: class-profile-snapshot.php:16
+msgid ""
+"This download contains personal profile data. Keep it private. It does not "
+"freeze clinic writes or approve migration."
+msgstr ""
+"يحتوي هذا التنزيل على بيانات شخصية. احتفظ به بشكل خاص. لا يوقف تعديل بيانات "
+"العيادات ولا يعتمد الترحيل."
+
+#: class-profile-snapshot.php:19
+msgid "Download private snapshot"
+msgstr "تنزيل النسخة الخاصة"
+
+#: class-profile-snapshot.php:45
+msgid "Snapshot unavailable. No records have been changed."
+msgstr "النسخة غير متاحة. لم تُغيَّر أي سجلات."

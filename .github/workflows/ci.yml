@@ -82,6 +82,8 @@ jobs:
         run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-usage eval-file tools/usage-db-check.php "$GITHUB_WORKSPACE"
       - name: Clinic-only migration gate
         run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-clinic eval-file tools/clinic-cutover-check.php "$GITHUB_WORKSPACE"
+      - name: Private profile snapshot against isolated MySQL
+        run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-clinic eval-file tools/profile-snapshot-check.php "$GITHUB_WORKSPACE"
       - name: Clinic workspace and account isolation
         run: wp --path=/tmp/bookwell-wp --skip-plugins=bookwell-clinic eval-file tools/clinic-core-check.php "$GITHUB_WORKSPACE"
       - name: Concurrent clinic appointments and role workflow

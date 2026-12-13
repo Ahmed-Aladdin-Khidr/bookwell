@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T03:39:55+00:00\n"
+"POT-Creation-Date: 2026-12-13T03:44:51+00:00\n"
 "Project-Id-Version: Bookwell Clinic 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-clinic\n"
 "X-Domain: bookwell-clinic\n"
@@ -37,6 +37,7 @@ msgstr ""
 #: class-cutover-gate.php:25
 #: class-cutover-gate.php:41
 #: class-migration-inventory.php:22
+#: class-profile-snapshot.php:30
 msgid "You are not allowed to access this page."
 msgstr ""
 
@@ -75,4 +76,20 @@ msgstr ""
 
 #: class-migration-inventory.php:35
 msgid "Inventory unavailable. No records have been changed."
+msgstr ""
+
+#: class-profile-snapshot.php:16
+msgid "Private profile snapshot"
+msgstr ""
+
+#: class-profile-snapshot.php:16
+msgid "This download contains personal profile data. Keep it private. It does not freeze clinic writes or approve migration."
+msgstr ""
+
+#: class-profile-snapshot.php:19
+msgid "Download private snapshot"
+msgstr ""
+
+#: class-profile-snapshot.php:45
+msgid "Snapshot unavailable. No records have been changed."
 msgstr ""
