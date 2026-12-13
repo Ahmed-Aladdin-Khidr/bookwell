@@ -79,3 +79,21 @@ msgstr "بوكوِل لإدارة العيادات من أحمد علاء الد
 
 #~ msgid "Open app"
 #~ msgstr "افتح التطبيق"
+
+msgid "Bookwell | Arabic and English clinic management"
+msgstr "بوكوِل | إدارة العيادات بالعربية والإنجليزية"
+
+msgid "Bookwell by Ahmed Aladdin is an Arabic and English clinic management platform for Egypt, Saudi Arabia and worldwide: appointments, reception check-in and private queues."
+msgstr "بوكوِل من أحمد علاء الدين منصة لإدارة العيادات بالعربية والإنجليزية في مصر والسعودية وحول العالم: المواعيد وتأكيد الحضور وقوائم الانتظار الخاصة."
+
+msgid "Bookwell in Egypt | Clinic management in Arabic and English"
+msgstr "بوكوِل في مصر | إدارة العيادات بالعربية والإنجليزية"
+
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone."
+msgstr "تعرّف على بوكوِل من أحمد علاء الدين لفرق العيادات في مصر: حجز المواعيد وتأكيد الحضور وقوائم الانتظار الخاصة بالعربية والإنجليزية، حسب توقيت العيادة."
+
+msgid "Bookwell in Saudi Arabia | Arabic and English clinic management"
+msgstr "بوكوِل في السعودية | إدارة العيادات بالعربية والإنجليزية"
+
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
+msgstr "تعرّف على بوكوِل من أحمد علاء الدين لفرق العيادات في السعودية: الحجز وتأكيد الحضور وقوائم الانتظار الخاصة بالعربية والإنجليزية، مع إعداد توقيت العيادة."
