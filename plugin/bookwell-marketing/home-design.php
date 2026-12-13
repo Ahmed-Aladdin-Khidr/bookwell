@@ -95,6 +95,8 @@ add_action(
 	static function () {
 		if ( get_option( 'bookwell_saas_enabled' ) ) {
 			wp_enqueue_style( 'bookwell-marketing-design', plugins_url( 'content/marketing.css', __FILE__ ), array(), (string) filemtime( __DIR__ . '/content/marketing.css' ) );
+			wp_enqueue_script( 'bookwell-campaign-links', plugins_url( 'content/campaign-links.js', __FILE__ ), array(), (string) filemtime( __DIR__ . '/content/campaign-links.js' ), true );
+			wp_script_add_data( 'bookwell-campaign-links', 'strategy', 'defer' );
 		}
 	}
 );
