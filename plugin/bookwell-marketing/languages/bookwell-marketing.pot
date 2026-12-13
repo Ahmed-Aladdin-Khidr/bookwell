@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T17:49:06+00:00\n"
+"POT-Creation-Date: 2026-12-13T22:16:32+00:00\n"
 "Project-Id-Version: Bookwell platform marketing 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-marketing\n"
 "X-Domain: bookwell-marketing\n"
@@ -24,26 +24,42 @@ msgstr ""
 msgid "Public bilingual platform identity, separate from private clinic records."
 msgstr ""
 
-#: bookwell-marketing.php:36
-msgid "Bookwell — Clinic management platform"
+#: bookwell-marketing.php:37
+msgid "Bookwell | Arabic and English clinic management"
 msgstr ""
 
-#: bookwell-marketing.php:44
-msgid "A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin."
+#: bookwell-marketing.php:51
+msgid "Bookwell by Ahmed Aladdin is an Arabic and English clinic management platform for Egypt, Saudi Arabia and worldwide: appointments, reception check-in and private queues."
 msgstr ""
 
-#: bookwell-marketing.php:46
+#: bookwell-marketing.php:53
 msgid "Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic."
 msgstr ""
 
-#: bookwell-marketing.php:48
+#: bookwell-marketing.php:55
 msgid "How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions."
 msgstr ""
 
-#: bookwell-marketing.php:50
+#: bookwell-marketing.php:57
 msgid "Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry."
 msgstr ""
 
-#: bookwell-marketing.php:62
+#: bookwell-marketing.php:73
 msgid "Bookwell clinic management by Ahmed Aladdin"
+msgstr ""
+
+#: regional.php:17
+msgid "Bookwell in Egypt | Clinic management in Arabic and English"
+msgstr ""
+
+#: regional.php:18
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone."
+msgstr ""
+
+#: regional.php:25
+msgid "Bookwell in Saudi Arabia | Arabic and English clinic management"
+msgstr ""
+
+#: regional.php:26
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
 msgstr ""

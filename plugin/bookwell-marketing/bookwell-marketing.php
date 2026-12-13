@@ -20,6 +20,7 @@ add_action(
 );
 require_once __DIR__ . '/setup.php';
 require_once __DIR__ . '/home-design.php';
+require_once __DIR__ . '/regional.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }
@@ -33,15 +34,21 @@ add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( is_front_page() || is_page( 'ar' ) ) {
-			$parts['title'] = __( 'Bookwell — Clinic management platform', 'bookwell-marketing' );
+			$parts['title'] = __( 'Bookwell | Arabic and English clinic management', 'bookwell-marketing' );
 			unset( $parts['tagline'] );
-		}return $parts;
+		}
+		$region = regional_context();
+		if ( $region ) {
+			$parts['title'] = $region['title'];
+			unset( $parts['tagline'] );
+		}
+		return $parts;
 	}
 );
 add_action(
 	'wp_head',
 	static function () {
-		$description = __( 'A free clinic platform for clinicians, receptionists and patients: booking, confirmed arrival and private queues. Built by Ahmed Aladdin.', 'bookwell-marketing' );
+		$description = __( 'Bookwell by Ahmed Aladdin is an Arabic and English clinic management platform for Egypt, Saudi Arabia and worldwide: appointments, reception check-in and private queues.', 'bookwell-marketing' );
 		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
 			$description = __( 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.', 'bookwell-marketing' );
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
@@ -49,19 +56,25 @@ add_action(
 		} elseif ( is_page( 'contact' ) ) {
 			$description = __( 'Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry.', 'bookwell-marketing' );
 		}
+		$region = regional_context();
+		if ( $region ) {
+			$description = $region['description'];
+		}
 		$url = is_front_page() ? home_url( '/' ) : get_permalink();
 		foreach ( array(
-			'description'     => $description,
-			'og:title'        => wp_get_document_title(),
-			'og:description'  => $description,
-			'og:type'         => 'website',
-			'og:url'          => $url,
-			'og:image'        => get_theme_file_uri( 'assets/og.jpg' ),
-			'og:image:width'  => '1200',
-			'og:image:height' => '630',
-			'og:image:alt'    => __( 'Bookwell clinic management by Ahmed Aladdin', 'bookwell-marketing' ),
-			'twitter:card'    => 'summary_large_image',
-			'twitter:image'   => get_theme_file_uri( 'assets/og.jpg' ),
+			'description'         => $description,
+			'og:title'            => wp_get_document_title(),
+			'og:description'      => $description,
+			'og:type'             => 'website',
+			'og:url'              => $url,
+			'og:image'            => get_theme_file_uri( 'assets/og.jpg' ),
+			'og:image:width'      => '1200',
+			'og:image:height'     => '630',
+			'og:image:alt'        => __( 'Bookwell clinic management by Ahmed Aladdin', 'bookwell-marketing' ),
+			'twitter:title'       => wp_get_document_title(),
+			'twitter:description' => $description,
+			'twitter:card'        => 'summary_large_image',
+			'twitter:image'       => get_theme_file_uri( 'assets/og.jpg' ),
 		) as $key => $value ) {
 			printf( '<meta %s="%s" content="%s">' . "\n", str_starts_with( $key, 'og:' ) ? 'property' : 'name', esc_attr( $key ), esc_attr( $value ) );
 		}
@@ -74,14 +87,18 @@ add_action(
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
 			$pair = array( '/privacy/', '/ar/privacy/' );
 		}
+		if ( $region ) {
+			$pair = $region['pair'];
+		}
 		if ( $pair ) {
 			printf( '<link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="ar" href="%s"><link rel="alternate" hreflang="x-default" href="%s">', esc_url( home_url( $pair[0] ) ), esc_url( home_url( $pair[1] ) ), esc_url( home_url( $pair[0] ) ) );
 		}
-		if ( is_front_page() || is_page( 'ar' ) ) {
+		if ( is_front_page() || is_page( 'ar' ) || $region ) {
 			$graph    = array(
 				'@context'            => 'https://schema.org',
 				'@type'               => 'SoftwareApplication',
 				'name'                => 'Bookwell',
+				'alternateName'       => 'Bookwell by Ahmed Aladdin',
 				'@id'                 => home_url( '/#software' ),
 				'inLanguage'          => array( 'en', 'ar' ),
 				'isAccessibleForFree' => true,
@@ -110,7 +127,21 @@ add_action(
 					'inLanguage' => array( 'en', 'ar' ),
 				),
 			);
-			$content  = get_post_field( 'post_content', get_queried_object_id() );
+			if ( $region ) {
+				$entities[] = array(
+					'@type'           => 'WebPage',
+					'@id'             => $url . '#webpage',
+					'url'             => $url,
+					'name'            => wp_get_document_title(),
+					'inLanguage'      => get_bloginfo( 'language' ),
+					'about'           => array( '@id' => home_url( '/#software' ) ),
+					'spatialCoverage' => array(
+						'@type' => 'Country',
+						'name'  => $region['country'],
+					),
+				);
+			}
+			$content = get_post_field( 'post_content', get_queried_object_id() );
 			if ( preg_match_all( '#<details class="bw-faq-item">\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>#s', $content, $matches, PREG_SET_ORDER ) ) {
 				$questions = array();
 				foreach ( array_slice( $matches, 0, 20 ) as $match ) {
