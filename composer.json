@@ -11,5 +11,8 @@
   "scripts": {
     "test": "phpunit",
     "lint": "phpcs"
+  },
+  "require": {
+    "firebase/php-jwt": "7.3.0"
   }
 }
