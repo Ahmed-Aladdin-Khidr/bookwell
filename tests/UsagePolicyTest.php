@@ -3,6 +3,10 @@ use Bookwell\Usage\Policy;
 use PHPUnit\Framework\TestCase;
 require_once __DIR__.'/../plugin/bookwell-usage/class-policy.php';
 final class UsagePolicyTest extends TestCase {
+ public function test_privacy_signals_prevent_collection(): void {
+  foreach([['1',''],['','1'],[' 1 ','0'],['1','1']] as [$dnt,$gpc])self::assertFalse(Policy::tracking_allowed($dnt,$gpc));
+  self::assertTrue(Policy::tracking_allowed('',''));self::assertTrue(Policy::tracking_allowed('0','0'));
+ }
  private function event(): array { return ['id'=>'12345678-1234-4234-8234-123456789abc','session'=>'12345678-1234-4234-8234-123456789abd','event'=>'action_success','screen'=>'booking','outcome'=>'success','duration'=>150,'platform'=>'web','device'=>'mobile','language'=>'ar','mode'=>'browser']; }
  public function test_structured_anonymous_event_is_accepted(): void { self::assertSame($this->event(),Policy::event($this->event())); }
  public function test_sensitive_and_arbitrary_fields_are_rejected(): void {
