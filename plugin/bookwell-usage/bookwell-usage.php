@@ -53,6 +53,11 @@ final class Plugin {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public static function collect( \WP_REST_Request $request ) {
+		if ( ! Policy::tracking_allowed( (string) $request->get_header( 'dnt' ), (string) $request->get_header( 'sec-gpc' ) ) ) {
+			$response = new \WP_REST_Response( null, 204 );
+			$response->header( 'Cache-Control', 'private, no-store' );
+			return $response;
+		}
 		if ( strlen( $request->get_body() ) > 20000 ) {
 			return new \WP_Error( 'usage_size', 'Invalid usage batch.', array( 'status' => 413 ) ); }
 		$data = $request->get_json_params();
