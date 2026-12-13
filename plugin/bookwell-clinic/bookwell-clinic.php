@@ -31,6 +31,10 @@ spl_autoload_register(
 );
 require_once __DIR__ . '/class-workflow.php';
 require_once __DIR__ . '/class-identity.php';
+require_once __DIR__ . '/class-cutover-gate.php';
+add_filter( 'rest_pre_dispatch', array( Cutover_Gate::class, 'dispatch' ), 0, 3 );
+add_action( 'admin_menu', array( Cutover_Gate::class, 'menu' ) );
+add_action( 'admin_post_bookwell_clinic_cutover', array( Cutover_Gate::class, 'change' ) );
 require_once __DIR__ . '/class-store.php';
 require_once __DIR__ . '/class-migration-inventory.php';
 require_once __DIR__ . '/class-profile-snapshot.php';

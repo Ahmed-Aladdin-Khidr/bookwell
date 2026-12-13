@@ -28,6 +28,9 @@ final class Store {
 	 * @param bool $force Install for an isolated test prefix even when the schema version is current.
 	 */
 	public static function install( bool $force = false ): void {
+		if ( false !== get_option( 'bw_clinic_cutover', false ) ) {
+			return;
+		}
 		if ( ! $force && '3' === get_option( 'bw_clinic_schema' ) ) {
 			return; }
 		global $wpdb;
@@ -90,6 +93,9 @@ final class Store {
 	/** Keep signalling ephemeral and sample appointments temporary; accounts are retained.
 	 */
 	public static function cleanup(): void {
+		if ( false !== get_option( 'bw_clinic_cutover', false ) ) {
+			return;
+		}
 		if ( get_transient( 'bw_clinic_cleanup' ) ) {
 			return; }
 		global $wpdb;
