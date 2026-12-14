@@ -18,5 +18,5 @@ $bookwell_ar = 'ar' === get_locale();
 echo wp_kses_post( sprintf( __( 'Bookwell · Built by %s', 'bookwell-platform' ), '<a href="https://aladdinpop.com/">Ahmed Aladdin</a>' ) );
 ?>
 · <a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/">LinkedIn</a></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p><a href="<?php echo esc_url( $bookwell_ar ? '/ar/privacy/' : '/privacy/' ); ?>"><?php esc_html_e( 'Privacy', 'bookwell-platform' ); ?></a> · <a href="<?php echo esc_url( 'https://app.bookwell.aladdinpop.com' . ( $bookwell_ar ? '/ar/app/' : '/app/' ) ); ?>"><?php esc_html_e( 'Open app', 'bookwell-platform' ); ?></a></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p><a href="<?php echo esc_url( $bookwell_ar ? '/ar/privacy/' : '/privacy/' ); ?>"><?php esc_html_e( 'Privacy', 'bookwell-platform' ); ?></a> · <a href="<?php echo esc_url( 'https://app.bookwell.aladdinpop.com' . ( $bookwell_ar ? '/ar/app/' : '/app/' ) ); ?>"><?php esc_html_e( 'Open app', 'bookwell-platform' ); ?></a> · <a class="bw-facebook-link" href="https://www.facebook.com/bookwellclinicplatform/">Facebook</a></p><!-- /wp:paragraph -->
 </div><!-- /wp:group -->
