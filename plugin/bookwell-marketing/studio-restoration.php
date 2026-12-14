@@ -1,5 +1,5 @@
 <?php
-/** Capability- and nonce-protected studio restoration for hosts without SSH. *
+/** Capability- and nonce-protected studio restoration for hosts without SSH.
  *
  * @package BookwellMarketing
  */

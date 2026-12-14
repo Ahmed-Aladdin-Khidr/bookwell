@@ -1,5 +1,5 @@
 <?php
-/** Guarded studio restoration operation; loaded only by explicit admin/CLI entry points. *
+/** Guarded studio restoration operation; loaded only by explicit admin/CLI entry points.
  *
  * @package BookwellMarketing
  */
