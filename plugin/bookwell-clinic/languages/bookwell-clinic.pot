@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T03:44:51+00:00\n"
+"POT-Creation-Date: 2026-12-14T02:24:28+00:00\n"
 "Project-Id-Version: Bookwell Clinic 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-clinic\n"
 "X-Domain: bookwell-clinic\n"
@@ -37,7 +37,7 @@ msgstr ""
 #: class-cutover-gate.php:25
 #: class-cutover-gate.php:41
 #: class-migration-inventory.php:22
-#: class-profile-snapshot.php:30
+#: class-profile-snapshot.php:40
 msgid "You are not allowed to access this page."
 msgstr ""
 
@@ -90,6 +90,14 @@ msgstr ""
 msgid "Download private snapshot"
 msgstr ""
 
-#: class-profile-snapshot.php:45
+#: class-profile-snapshot.php:21
+msgid "Final archive requires a paused clinic gate and no other database connections. It does not activate migration."
+msgstr ""
+
+#: class-profile-snapshot.php:24
+msgid "Download final private archive"
+msgstr ""
+
+#: class-profile-snapshot.php:58
 msgid "Snapshot unavailable. No records have been changed."
 msgstr ""
