@@ -39,6 +39,8 @@ def build():
     mu = content / 'mu-plugins'
     mu.mkdir()
     shutil.copy2(ROOT / 'hosted/bookwell-locale.php', mu / 'bookwell-locale.php')
+    shutil.copy2(ROOT / 'hosted/bookwell-app-redirect.php', mu / 'bookwell-app-redirect.php')
+    shutil.copytree(ROOT / 'hosted/bookwell-app-redirect', mu / 'bookwell-app-redirect')
     shutil.copy2(ROOT / 'hosted/wordpress-rewrites.conf', OUT / 'wordpress-rewrites.conf')
     manifest = {str(p.relative_to(OUT)): hashlib.sha256(p.read_bytes()).hexdigest()
                 for p in sorted(OUT.rglob('*')) if p.is_file()}
