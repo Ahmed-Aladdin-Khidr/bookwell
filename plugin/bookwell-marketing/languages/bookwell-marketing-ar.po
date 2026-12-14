@@ -97,3 +97,7 @@ msgstr "بوكوِل في السعودية | إدارة العيادات بال�
 
 msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
 msgstr "تعرّف على بوكوِل من أحمد علاء الدين لفرق العيادات في السعودية: الحجز وتأكيد الحضور وقوائم الانتظار الخاصة بالعربية والإنجليزية، مع إعداد توقيت العيادة."
+
+#: setup.php:35
+msgid "Bookwell marketing setup requires its separate approved host."
+msgstr "يتطلب إعداد تسويق بوكوِل نطاقه المنفصل المعتمد."
