@@ -1,0 +1,11 @@
+# Real product showcase
+
+The landing hero and product tour use actual React and Flutter screens, captured with isolated synthetic data. Web source755b207f1a1e926264ace2aa3ce3f4c6248af959 renders the real AuthScreen and queue components with a synthetic gateway on an isolated browser, blocking external traffic; no production writes or tracking. Native source85b401d357c8d6b1b7de61ec5c31be0f11c84dae runs the real queue widgets on the owned Android35 emulator with a synthetic generated-client transport and analytics off. Four native captures passed; the runner verified host PNGs/hashes and stopped its emulator. Test labels and debug banners are disabled in this capture fixture, not erased from screenshots.
+
+The image manifest records original screenshot hashes, source commits and responsive dimensions. Images are resized/compressed to WebP; product UI is not redrawn. Decorative browser/phone frames and Open Graph artwork are browser-rendered CSS around intact screenshots. Captions identify sample data; no real patient information or fabricated customer/usage claims. The layout has no new JavaScript dependency, reserves image dimensions, lazy-loads below-fold screens and disables motion under prefers-reduced-motion.
+
+English/Arabic content remains separate editable WordPress blocks. Code strings continue to use the existing gettext lifecycle; no custom language attributes or runtime phrase switches are introduced. Social previews have actual1200x630English/Arabic JPEGs. SoftwareApplication screenshot URLs and the canonical Ahmed Aladdin person entity connect the visible product evidence to the portfolio and verified social identities. No review/rating claims are added.
+
+Standalone marketing build contains102files with no legacy clinic/demo runtime. Required CI checks include actual WordPress image loading, phone/desktop layouts, reduced motion, keyboard access, metadata and existing separate three-run mobile/desktop Lighthouse budgets for marketing pages. The old studio is a separately preserved/restored project.
+
+Public activation and search submission remain separate release steps. A local capture does not prove production clinic, video or push delivery acceptance. The launch post remains a draft until verified public release.
