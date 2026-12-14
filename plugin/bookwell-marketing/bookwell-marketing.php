@@ -25,6 +25,8 @@ if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }
 define( 'BOOKWELL_MARKETING_ACTIVE', true );
+require_once __DIR__ . '/class-crawler-robots.php';
+add_filter( 'robots_txt', array( __NAMESPACE__ . '\\CrawlerRobots', 'extend' ), 20, 2 );
 require_once __DIR__ . '/platform-routes.php';
 /** Current public language. */
 function arabic(): bool {
