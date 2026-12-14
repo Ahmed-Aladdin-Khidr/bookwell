@@ -5,6 +5,7 @@ import hashlib
 import json
 import shutil
 import subprocess
+from deployment_policy import validate_deployment, MARKETING_ROOT
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist-marketing'
@@ -55,6 +56,7 @@ def build():
         'purpose': 'public-marketing-only', 'runtimeAcceptance': False,
         'automaticDeployment': False, 'requiresSeparateWordPressSetup': True,
     }, indent=2) + '\n')
+    validate_deployment(MARKETING_ROOT, OUT, manifest)
     print(json.dumps({'files': len(manifest), 'output': str(OUT), 'legacyRuntimeIncluded': False}))
 
 if __name__ == '__main__':

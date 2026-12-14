@@ -11,6 +11,11 @@ class DeploymentPolicyTests(unittest.TestCase):
   self.manifest={name:'fixture' for name in ['wordpress-rewrites.conf','wp-content/themes/bookwell/functions.php','wp-content/plugins/bookwell-marketing/bookwell-marketing.php','wp-content/mu-plugins/bookwell-locale.php']}
  def save(self): (self.path/'site-scope.json').write_text(json.dumps(self.scope))
  def test_exact_marketing_destination(self): self.assertTrue(validate_deployment(MARKETING_ROOT,self.path,self.manifest))
+ def test_reviewed_app_redirect_files_allowed_without_broad_mu_access(self):
+  manifest={**self.manifest,'wp-content/mu-plugins/bookwell-app-redirect.php':'fixture','wp-content/mu-plugins/bookwell-app-redirect/class-policy.php':'fixture'}
+  self.assertTrue(validate_deployment(MARKETING_ROOT,self.path,manifest))
+  for name in ['wp-content/mu-plugins/bookwell-app-redirect/unreviewed.php','wp-content/mu-plugins/bookwell-app-redirect-private.php']:
+   with self.subTest(name=name),self.assertRaises(ValueError):validate_deployment(MARKETING_ROOT,self.path,{**manifest,name:'fixture'})
  def test_marketing_cannot_overwrite_studio(self):
   with self.assertRaises(ValueError): validate_deployment(STUDIO_ROOT,self.path,self.manifest)
  def test_app_api_foreign_and_parent_roots_rejected(self):
