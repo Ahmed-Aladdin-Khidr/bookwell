@@ -60,7 +60,7 @@ python3 tools/build-hosted.py
 
 Protected CI runs PHP 8.1/8.3 checks, real WordPress/MySQL workflows, role/tenant isolation, concurrent appointments, browser checks and mobile/desktop Lighthouse budgets. Public EN/AR Home and download pages use three runs per screen profile: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms. Controlled CI results are separate from real visitor measurements.
 
-Production deployment stages and verifies managed `wp-content` files only, preserving WordPress core, configuration, database and other sites. See [hosted operations](docs/HOSTING.md), [mobile ownership and releases](docs/MOBILE-APP.md), [video behavior](docs/VIDEO.md) and [account deletion](docs/ACCOUNT-DELETION.md).
+Production deployment stages and verifies managed `wp-content` files only, preserving WordPress core, configuration, database and other sites. See [hosted operations](../../docs/HOSTING.md), [mobile ownership and releases](../../docs/MOBILE-APP.md), [video behavior](../../docs/VIDEO.md) and [account deletion](../../docs/ACCOUNT-DELETION.md).
 
 ## Archived prototype
 
