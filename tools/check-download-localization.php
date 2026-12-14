@@ -29,6 +29,19 @@ $bookwell_assert( $bookwell_before === get_locale(), 'Arabic rendering leaked it
 $bookwell_en = Bookwell\Downloads\android_content( false );
 $bookwell_assert( str_contains( $bookwell_en, 'Download signed Android APK' ) && str_contains( $bookwell_en, 'Version 0.1.0' ), 'English download fallback failed.' );
 $bookwell_assert( $bookwell_before === get_locale(), 'English rendering leaked its locale.' );
+// App navigation belongs to the whole download shortcode, not the APK fragment.
+foreach ( array( 'ar' => '/ar/app/', 'en_US' => '/app/' ) as $bookwell_locale => $bookwell_path ) {
+	$bookwell_switched = switch_to_locale( $bookwell_locale );
+	try {
+		$bookwell_download_page = do_shortcode( '[bookwell_downloads]' );
+		$bookwell_assert( str_contains( $bookwell_download_page, 'href="https://app.bookwell.aladdinpop.com' . $bookwell_path . '"' ), 'Download app navigation must use the separate live origin and scoped locale.' );
+	} finally {
+		if ( $bookwell_switched ) {
+			restore_previous_locale();
+		}
+	}
+	$bookwell_assert( $bookwell_before === get_locale(), 'Download shortcode link check leaked its locale.' );
+}
 remove_filter( 'pre_option_bookwell_verified_app_release', $bookwell_fixture );
 $bookwell_throw = static function () { throw new RuntimeException( 'synthetic_download_failure' ); };
 add_filter( 'pre_option_bookwell_verified_app_release', $bookwell_throw );
