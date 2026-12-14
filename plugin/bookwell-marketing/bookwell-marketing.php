@@ -61,21 +61,23 @@ add_action(
 		if ( $region ) {
 			$description = $region['description'];
 		}
-		$url = is_front_page() ? home_url( '/' ) : get_permalink();
+		$url             = is_front_page() ? home_url( '/' ) : get_permalink();
+		$screen_language = is_rtl() ? 'ar' : 'en';
+		$preview_image   = get_theme_file_uri( is_rtl() ? 'assets/og-ar.jpg' : 'assets/og.jpg' );
 		foreach ( array(
 			'description'         => $description,
 			'og:title'            => wp_get_document_title(),
 			'og:description'      => $description,
 			'og:type'             => 'website',
 			'og:url'              => $url,
-			'og:image'            => get_theme_file_uri( 'assets/og.jpg' ),
+			'og:image'            => $preview_image,
 			'og:image:width'      => '1200',
 			'og:image:height'     => '630',
 			'og:image:alt'        => __( 'Bookwell clinic management by Ahmed Aladdin', 'bookwell-marketing' ),
 			'twitter:title'       => wp_get_document_title(),
 			'twitter:description' => $description,
 			'twitter:card'        => 'summary_large_image',
-			'twitter:image'       => get_theme_file_uri( 'assets/og.jpg' ),
+			'twitter:image'       => $preview_image,
 		) as $key => $value ) {
 			printf( '<meta %s="%s" content="%s">' . "\n", str_starts_with( $key, 'og:' ) ? 'property' : 'name', esc_attr( $key ), esc_attr( $value ) );
 		}
@@ -107,15 +109,25 @@ add_action(
 				'operatingSystem'     => 'Web, Android, iOS web app',
 				'url'                 => home_url( '/' ),
 				'description'         => $description,
+				'image'               => $preview_image,
+				'screenshot'          => array(
+					get_theme_file_uri( 'assets/product/web-clinic-' . $screen_language . '-1440.webp' ),
+					get_theme_file_uri( 'assets/product/bookwell-marketing-patient-' . $screen_language . '-720.webp' ),
+				),
 				'offers'              => array(
 					'@type'         => 'Offer',
 					'price'         => '0',
 					'priceCurrency' => 'USD',
 				),
 				'author'              => array(
-					'@type' => 'Person',
-					'name'  => 'Ahmed Aladdin',
-					'url'   => 'https://aladdinpop.com/',
+					'@type'  => 'Person',
+					'@id'    => 'https://aladdinpop.com/#person',
+					'name'   => 'Ahmed Aladdin',
+					'url'    => 'https://aladdinpop.com/',
+					'sameAs' => array(
+						'https://github.com/Ahmed-Aladdin-Khidr',
+						'https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab',
+					),
 				),
 			);
 			$entities = array(

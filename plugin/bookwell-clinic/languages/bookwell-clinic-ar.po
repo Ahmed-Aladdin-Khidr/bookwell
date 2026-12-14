@@ -106,3 +106,11 @@ msgstr "تنزيل النسخة الخاصة"
 #: class-profile-snapshot.php:45
 msgid "Snapshot unavailable. No records have been changed."
 msgstr "النسخة غير متاحة. لم تُغيَّر أي سجلات."
+
+#: class-profile-snapshot.php
+msgid "Final archive requires a paused clinic gate and no other database connections. It does not activate migration."
+msgstr "يتطلب الأرشيف النهائي إيقاف طلبات العيادة وعدم وجود اتصالات أخرى بقاعدة البيانات. لا يؤدي ذلك إلى تفعيل الترحيل."
+
+#: class-profile-snapshot.php
+msgid "Download final private archive"
+msgstr "تنزيل الأرشيف الخاص النهائي"

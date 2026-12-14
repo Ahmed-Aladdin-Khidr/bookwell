@@ -38,7 +38,9 @@ add_action( 'admin_post_bookwell_clinic_cutover', array( Cutover_Gate::class, 'c
 require_once __DIR__ . '/class-store.php';
 require_once __DIR__ . '/class-migration-inventory.php';
 require_once __DIR__ . '/class-profile-snapshot.php';
+require_once __DIR__ . '/class-frozen-archive.php';
 add_action( 'admin_post_bookwell_profile_snapshot', array( Profile_Snapshot::class, 'download' ) );
+add_action( 'admin_post_bookwell_frozen_profile_snapshot', array( Profile_Snapshot::class, 'download_frozen' ) );
 add_action( 'admin_menu', array( Migration_Inventory::class, 'menu' ) );
 add_action(
 	'init',
