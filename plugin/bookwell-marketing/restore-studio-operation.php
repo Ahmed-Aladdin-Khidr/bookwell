@@ -39,7 +39,15 @@ $restore      = array();
 foreach ( array( 'privacy', 'contact' ) as $slug ) {
 	$studio_page = get_page_by_path( $slug );
 	$content     = get_option( 'bookwell_previous_' . $slug . '_content', null );
-	if ( ! $studio_page || ! is_string( $content ) ) {
+	if ( ! $studio_page ) {
+		throw new RuntimeException( 'Expected managed page is missing.' ); }
+	if ( 'privacy' === $slug && null === $content ) {
+		$original_policy_id = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( '1' !== get_post_meta( $studio_page->ID, '_bookwell_marketing_migration', true ) || $original_policy_id === $studio_page->ID || ! get_post( $original_policy_id ) || '1' === get_post_meta( $original_policy_id, '_bookwell_marketing_migration', true ) ) {
+			throw new RuntimeException( 'Unchanged original privacy policy required.' ); }
+		continue;
+	}
+	if ( ! is_string( $content ) ) {
 		throw new RuntimeException( 'Original privacy/contact backup required.' ); }
 	$restore[ $studio_page->ID ] = $content;
 }
@@ -88,12 +96,17 @@ foreach ( $restore as $studio_id => $content ) {
 		array(
 			'ID'           => $studio_id,
 			'post_content' => wp_slash( $content ),
+			'post_title'   => get_page_by_path( 'contact' )->ID === $studio_id ? 'Contact' : get_post_field( 'post_title', $studio_id ),
 		),
 		true
 	);
 	if ( is_wp_error( $result ) ) {
 		throw new RuntimeException( 'Content restoration failed.' ); }
-	delete_post_meta( $studio_id, '_wp_page_template' );
+	if ( get_page_by_path( 'contact' )->ID === $studio_id ) {
+		update_post_meta( $studio_id, '_wp_page_template', 'page-landing' );
+	} else {
+		delete_post_meta( $studio_id, '_wp_page_template' );
+	}
 }
 foreach ( $managed as $studio_id ) {
 	$result = wp_update_post(
