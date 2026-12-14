@@ -51,3 +51,17 @@ test('product landing uses wide desktop columns, usable tablet navigation and a 
  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(300);
  await expect.poll(()=>page.locator('#workflow').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(200);
 });
+
+test('hero actions fit the first laptop and mobile viewport and footer links to Bookwell Facebook',async({page})=>{
+ test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');
+ for(const path of ['/','/ar/'])for(const [width,height]of [[1440,632],[1280,620],[390,744],[320,640]]){
+  await page.setViewportSize({width,height});await page.goto(path,{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
+  const actions=page.locator('.bw-hero .wp-block-buttons a');await expect(actions).toHaveCount(2);
+  for(const action of await actions.all()){
+   const box=await action.boundingBox();expect(box.y).toBeGreaterThanOrEqual(0);expect(box.y+box.height).toBeLessThanOrEqual(height);expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+  const social=page.locator('footer a.bw-facebook-link');await expect(social).toHaveAttribute('href','https://www.facebook.com/bookwellclinicplatform/');
+  expect((await social.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+});
