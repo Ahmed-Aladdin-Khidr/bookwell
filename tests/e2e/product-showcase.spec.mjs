@@ -3,10 +3,16 @@ import {test,expect} from '@playwright/test';
 test('real product screens load in both languages, fit phones and respect reduced motion',async({page},testInfo)=>{
  test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit isolated marketing setup required');
  test.setTimeout(90000);
- for(const path of ['/','/ar/'])for(const width of [390,1440]){
+ for(const path of ['/','/ar/'])for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:1000});
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(path,{waitUntil:'load'});
+  const header=page.locator('.bw-header-row');
+  await expect(header).toBeVisible();
+  for(const control of await header.locator('.bw-brand,.bw-header-open a,.wp-block-navigation__responsive-container-open').all()){
+   if(!await control.isVisible())continue;
+   const bounds=await control.boundingBox();expect(bounds.x).toBeGreaterThanOrEqual(0);expect(bounds.x+bounds.width).toBeLessThanOrEqual(width);
+  }
   const hero=page.locator('.bw-product-stage');await expect(hero).toBeVisible();
   await expect(hero.locator('img')).toHaveCount(2);
   const tour=page.locator('#product-tour');await tour.scrollIntoViewIfNeeded();

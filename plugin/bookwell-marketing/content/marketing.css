@@ -24,3 +24,6 @@
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.bw-shot-link,.bw-mobile-frame{transition:transform .25s ease,box-shadow .25s ease}.bw-shot-link:hover{transform:translateY(-3px);box-shadow:0 12px 25px #173e4312}.bw-product-stage:hover .bw-mobile-frame{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:no-preference){@keyframes bw-screen-arrive{from{opacity:.72;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.bw-desktop-frame{animation:bw-screen-arrive .65s ease-out both}.bw-mobile-frame{animation:bw-screen-arrive .8s ease-out both}}
 @media(prefers-reduced-motion:reduce){.bw-product-stage *,.bw-showcase-grid *,.bw-language-proof *{animation:none!important;transition:none!important;transform:none!important}}
+
+/* Keep the full brand and 44px controls inside narrow EN/RTL headers. */
+@media(max-width:360px){.bw-header-row{column-gap:8px!important;row-gap:12px!important;flex-wrap:wrap!important}.bw-header-actions{margin-inline-start:auto!important}}
