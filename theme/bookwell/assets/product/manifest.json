@@ -1,0 +1,136 @@
+{
+  "syntheticData": true,
+  "uiPixelsRedrawn": false,
+  "webSource": "755b207f1a1e926264ace2aa3ce3f4c6248af959",
+  "nativeSource": "85b401d357c8d6b1b7de61ec5c31be0f11c84dae",
+  "images": [
+    {
+      "file": "web-clinic-en-960.webp",
+      "width": 960,
+      "height": 700,
+      "bytes": 23426,
+      "sha256": "10d58d9a9b5b931a5957d6564b6dc1ff6e8906f80d656d3e3cc2712945f5d094",
+      "sourceSha256": "83ec5645e24e8e69f000ea6be178a8b9397b65791cf53beeed2f2cf25f6d013f"
+    },
+    {
+      "file": "web-clinic-en-1440.webp",
+      "width": 1440,
+      "height": 1050,
+      "bytes": 43682,
+      "sha256": "dc0224ddf9e44887422f39f671f250d312906f8b5b94bcd248523c8ca5deb157",
+      "sourceSha256": "83ec5645e24e8e69f000ea6be178a8b9397b65791cf53beeed2f2cf25f6d013f"
+    },
+    {
+      "file": "web-queue-en-960.webp",
+      "width": 960,
+      "height": 638,
+      "bytes": 25330,
+      "sha256": "4a2b5528be4e80937ca48e7322f0b5f86b4c780957e466f8b9c721eb35d5a196",
+      "sourceSha256": "8fa812eb43c425b0076dd366bca4d6313555e59a9b6be41dca2e8bda9d8c742b"
+    },
+    {
+      "file": "web-queue-en-1440.webp",
+      "width": 1440,
+      "height": 956,
+      "bytes": 42590,
+      "sha256": "ad346ef4e29ad2c9eb0f5e2ecbc3adbdf3019fe87b86c60a977334bc9f817416",
+      "sourceSha256": "8fa812eb43c425b0076dd366bca4d6313555e59a9b6be41dca2e8bda9d8c742b"
+    },
+    {
+      "file": "web-clinic-ar-960.webp",
+      "width": 960,
+      "height": 700,
+      "bytes": 21734,
+      "sha256": "1f2585582521d3b55530b444c87ee4f6dfa702fb8d2f00a6ac440f40ecabd09c",
+      "sourceSha256": "f00c27b88792de646de9773a0db8f49712546ff4c53a901ce18318514ac26d25"
+    },
+    {
+      "file": "web-clinic-ar-1440.webp",
+      "width": 1440,
+      "height": 1050,
+      "bytes": 37306,
+      "sha256": "08ad8cd142f40bb556ce102e2dfc860c601ab244ebb14852817ff6fd2deaf739",
+      "sourceSha256": "f00c27b88792de646de9773a0db8f49712546ff4c53a901ce18318514ac26d25"
+    },
+    {
+      "file": "web-queue-ar-960.webp",
+      "width": 960,
+      "height": 638,
+      "bytes": 21148,
+      "sha256": "e795e6efef8b7b1d5850ad536ffae91d3d800e7ece5ea66e127c3e2767f1ed2d",
+      "sourceSha256": "d0b3220d66a55cd9331bb7038c7b1bf0048c02344ed206738a8940e839bc997e"
+    },
+    {
+      "file": "web-queue-ar-1440.webp",
+      "width": 1440,
+      "height": 956,
+      "bytes": 35924,
+      "sha256": "43ae1245f020f06deea20ab0c520031b2ad29d0ce98c40af0716b2f0b3520c30",
+      "sourceSha256": "d0b3220d66a55cd9331bb7038c7b1bf0048c02344ed206738a8940e839bc997e"
+    },
+    {
+      "file": "bookwell-marketing-patient-ar-360.webp",
+      "width": 360,
+      "height": 800,
+      "bytes": 13700,
+      "sha256": "e849ca6ba0ba5618d5e7db688bd37ad4b3b7c3312fd356d63d178a69911710db",
+      "sourceSha256": "53acc0a14b1d02d65bc3753ed4b526fc82509984062b22c624d5311da19742f9"
+    },
+    {
+      "file": "bookwell-marketing-patient-ar-720.webp",
+      "width": 720,
+      "height": 1600,
+      "bytes": 33988,
+      "sha256": "62b3f7adf1522c69ba411c7d695309c7cc6f37751c7c057b28552c866b1fd463",
+      "sourceSha256": "53acc0a14b1d02d65bc3753ed4b526fc82509984062b22c624d5311da19742f9"
+    },
+    {
+      "file": "bookwell-marketing-staff-en-360.webp",
+      "width": 360,
+      "height": 800,
+      "bytes": 21152,
+      "sha256": "951c38af5ea02786d4ea2588418862a693d6e0e155daa38c86e34be6c72f4d1b",
+      "sourceSha256": "963bfaa3a8d2522fe433b3a2700c680fb896ea773dfa424ae65882994330c7ff"
+    },
+    {
+      "file": "bookwell-marketing-staff-en-720.webp",
+      "width": 720,
+      "height": 1600,
+      "bytes": 50474,
+      "sha256": "ce0394b58fa7c35e387fe9a6462bf3f48e2d38d62f666c746023d7b8eaa2865f",
+      "sourceSha256": "963bfaa3a8d2522fe433b3a2700c680fb896ea773dfa424ae65882994330c7ff"
+    },
+    {
+      "file": "bookwell-marketing-patient-en-360.webp",
+      "width": 360,
+      "height": 800,
+      "bytes": 17832,
+      "sha256": "43c72945897aa5f486830379a96d5ccd2ca4798c8a517a40532e8c3335b9f651",
+      "sourceSha256": "b13678a63c0a5d7b1724bf6ccc8da457bf1114b4a24e718f9ca89df1046ad52e"
+    },
+    {
+      "file": "bookwell-marketing-patient-en-720.webp",
+      "width": 720,
+      "height": 1600,
+      "bytes": 42044,
+      "sha256": "2112f393c0bd012808ef0fc7d2dffe5b4ac5a73aa64b34ce3afb132c13621774",
+      "sourceSha256": "b13678a63c0a5d7b1724bf6ccc8da457bf1114b4a24e718f9ca89df1046ad52e"
+    },
+    {
+      "file": "bookwell-marketing-staff-ar-360.webp",
+      "width": 360,
+      "height": 800,
+      "bytes": 17118,
+      "sha256": "54c320b5cfc249ea9d0367be00460c4a463ae3d4b38204231e2576dd4d2e93e1",
+      "sourceSha256": "1b6a0e2eda3525b8eaba0ba84d26faea2f19397d95e2290d2c6130aba0b83338"
+    },
+    {
+      "file": "bookwell-marketing-staff-ar-720.webp",
+      "width": 720,
+      "height": 1600,
+      "bytes": 42612,
+      "sha256": "cb4d7d82d84ba60eded5d4fa2cd0c0f6eb0fb3779822db7bf884ed371b21956a",
+      "sourceSha256": "1b6a0e2eda3525b8eaba0ba84d26faea2f19397d95e2290d2c6130aba0b83338"
+    }
+  ]
+}
