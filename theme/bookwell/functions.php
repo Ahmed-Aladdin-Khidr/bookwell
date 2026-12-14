@@ -19,3 +19,19 @@ add_action(
 		wp_enqueue_style( 'bookwell-platform', get_theme_file_uri( 'assets/theme.css' ), array(), (string) filemtime( get_theme_file_path( 'assets/theme.css' ) ) );
 	}
 );
+
+// Load the Latin face early; optional rendering prevents a late first-visit text reflow.
+add_filter(
+	'wp_preload_resources',
+	static function ( $resources ) {
+		if ( ! is_rtl() ) {
+			$resources[] = array(
+				'href'        => get_theme_file_uri( 'assets/fonts/plus-jakarta-sans.woff2' ),
+				'as'          => 'font',
+				'type'        => 'font/woff2',
+				'crossorigin' => 'anonymous',
+			);
+		}
+		return $resources;
+	}
+);

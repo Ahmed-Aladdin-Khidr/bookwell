@@ -72,7 +72,7 @@
               "fontFamily": "Plus Jakarta Sans",
               "fontWeight": "400 800",
               "fontStyle": "normal",
-              "fontDisplay": "swap",
+              "fontDisplay": "optional",
               "src": [
                 "file:./assets/fonts/plus-jakarta-sans.woff2"
               ]
