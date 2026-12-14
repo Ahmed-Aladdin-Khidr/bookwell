@@ -19,7 +19,7 @@
   let target;
   try { target = new URL(link.getAttribute('href'), location.href); } catch (_) { return; }
   if (target.protocol !== 'https:' || target.username || target.password || target.port || target.search || target.hash || !entries.has(target.pathname)) return;
-  if (target.origin !== location.origin && target.origin !== 'https://app.booking.aladdinpop.com') return;
+  if (target.origin !== location.origin && target.origin !== 'https://app.booking.aladdinpop.com' && target.origin !== 'https://app.bookwell.aladdinpop.com') return;
   target.search = approved.toString();
   link.setAttribute('href', target.href);
  });
