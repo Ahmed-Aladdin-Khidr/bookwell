@@ -3,10 +3,11 @@
 import argparse,ftplib,hashlib,io,json,os,time
 from pathlib import Path
 from rewrites import merge_wordpress_rules
+from deployment_policy import validate_deployment
 p=argparse.ArgumentParser();p.add_argument('--artifact',default='dist');p.add_argument('--remote-root',required=True);p.add_argument('--backup',required=True);p.add_argument('--credentials');p.add_argument('--dry-run',action='store_true');p.add_argument('--rewrites-only',action='store_true');a=p.parse_args()
 root='/'+a.remote_root.strip('/')
-if root!='/booking.aladdinpop.com/htdocs':raise SystemExit('Bookwell deploy refuses unrelated roots')
 artifact=Path(a.artifact);manifest=json.loads((artifact/'manifest.json').read_text());backup=Path(a.backup);backup.mkdir(parents=True,exist_ok=True)
+marketing=validate_deployment(root,artifact,manifest)
 settings={'host':os.getenv('FTP_SERVER'),'user':os.getenv('FTP_USERNAME'),'pass':os.getenv('FTP_PASSWORD')}
 if a.credentials:
  for line in Path(a.credentials).expanduser().read_text().splitlines():
@@ -21,7 +22,7 @@ for name,digest in manifest.items():
  if sha((artifact/name).read_bytes())!=digest:raise SystemExit('Release manifest mismatch')
 # Loader last so its dependencies are present before the first request can activate it.
 payload={name:(artifact/name).read_bytes() for name in manifest}
-entrypoints={'wp-content/plugins/bookwell/bookwell.php','wp-content/plugins/aladdin-site-tools/aladdin-site-tools.php','wp-content/plugins/speed-security-toolkit/speed-security-toolkit.php','wp-content/themes/brightsmile/functions.php'}
+entrypoints={'wp-content/plugins/bookwell/bookwell.php','wp-content/plugins/aladdin-site-tools/aladdin-site-tools.php','wp-content/plugins/speed-security-toolkit/speed-security-toolkit.php','wp-content/themes/brightsmile/functions.php','wp-content/themes/bookwell/functions.php','wp-content/plugins/bookwell-marketing/bookwell-marketing.php','wp-content/plugins/bookwell-downloads/bookwell-downloads.php'}
 names=sorted((n for n in manifest if n not in ['wordpress-rewrites.conf','cache-policy.json']),key=lambda n:(2 if n=='wp-content/mu-plugins/bookwell-demo.php' else 1 if n in entrypoints else 0,n))
 state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
 with ftplib.FTP(timeout=30) as ftp:
@@ -40,10 +41,11 @@ with ftplib.FTP(timeout=30) as ftp:
    try:ftp.mkd(base)
    except ftplib.error_perm:
     ftp.cwd(base)
- cache_policy=json.loads(payload.pop('cache-policy.json'));manifest.pop('cache-policy.json')
+ cache_policy={} if marketing else json.loads(payload.pop('cache-policy.json'))
+ if not marketing:manifest.pop('cache-policy.json')
  cache_path=root+'/wp-content/w3tc-config/master.php';cache_before=read(cache_path)
  cache_change=None
- if cache_before is not None:
+ if cache_policy and cache_before is not None:
   text=cache_before.decode();offset=text.index('{');prefix=text[:offset]
   if '<?php' not in prefix or not any(x in prefix for x in ['exit','die']):raise RuntimeError('Unrecognized protected W3TC config format')
   config=json.loads(text[offset:]);prior={k:config.get(k) for k in cache_policy}
