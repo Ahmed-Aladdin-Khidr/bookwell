@@ -56,6 +56,10 @@ function aladdin_site_tools_contact_markup(): string {
 				<a href="https://aladdinpop.com/?utm_source=bookwell&amp;utm_medium=crosslink&amp;utm_campaign=portfolio"><?php esc_html_e( 'Portfolio', 'aladdin-site-tools' ); ?></a>
 				<a href="https://secure.aladdinpop.com/?utm_source=bookwell&amp;utm_medium=crosslink">WP Secure</a>
 				<a href="https://bloom.aladdinpop.com/?utm_source=bookwell&amp;utm_medium=crosslink">Bloom &amp; Root</a>
+				<?php if ( defined( 'BOOKWELL_MARKETING_ACTIVE' ) ) : ?>
+					<a href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/">Ahmed Aladdin · LinkedIn</a>
+					<a href="https://www.facebook.com/bookwellclinicplatform/">Bookwell · Facebook</a>
+				<?php endif; ?>
 				<a href="mailto:ahmed3laa3132@gmail.com?subject=Bookwell%20project%20enquiry"><?php esc_html_e( 'Email Ahmed', 'aladdin-site-tools' ); ?></a>
 			</nav>
 			<form class="au-contact-form">

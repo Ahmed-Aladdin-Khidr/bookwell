@@ -110,6 +110,7 @@ add_action(
 				'applicationCategory' => 'BusinessApplication',
 				'operatingSystem'     => 'Web, Android, iOS web app',
 				'url'                 => home_url( '/' ),
+				'sameAs'              => array( 'https://www.facebook.com/bookwellclinicplatform/' ),
 				'description'         => $description,
 				'image'               => $preview_image,
 				'screenshot'          => array(

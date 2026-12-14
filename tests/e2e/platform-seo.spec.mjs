@@ -12,6 +12,10 @@ test('public metadata is page-specific with bilingual canonical pairs and visibl
   if(path==='/'||path==='/ar/'){
    const data=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
    expect(data['@graph'].some(node=>node['@type']==='SoftwareApplication')).toBe(true);expect(data['@graph'].some(node=>node['@type']==='WebSite')).toBe(true);
+   const product=data['@graph'].find(node=>node['@type']==='SoftwareApplication');
+   expect(product.sameAs).toEqual(['https://www.facebook.com/bookwellclinicplatform/']);
+   expect(product.author.sameAs).toContain('https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab');
+   expect(product.author.sameAs).not.toContain('https://www.facebook.com/bookwellclinicplatform/');
    const questions=await page.locator('.bw-faq-item summary').allTextContents();
    if(questions.length)expect(data['@graph'].find(node=>node['@type']==='FAQPage').mainEntity.map(node=>node.name)).toEqual(questions);
   }
