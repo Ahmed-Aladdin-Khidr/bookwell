@@ -1,0 +1,11 @@
+# Final private legacy archive
+
+Use the administrator-only Migration inventory page after pausing the separate clinic migration gate. Ordinary private snapshots retain format1, writes_frozen=false and migration_accepted=false. The separate final archive action uses its own nonce and requires manage_options and POST.
+
+Final capture reads the gate marker directly from this site's options table, bypassing request-local option caches, and requires zero other connections to the current database (including idle connections) both before and after the existing read-only InnoDB snapshot. A missing/changed marker, failed/unsupported connection observation or any other connection rejects the download. It never reads or displays query text, database users or other database names. The existing bounded profile/integrity checks still reject clinical records rather than silently omitting them.
+
+Format2 records the opaque gate marker hash and the two aggregate connection observations. It does not import profiles, link identities by email, activate the new API or approve migration. These are point-in-time observations under the paused API gate, not a guarantee against later manual database changes. Keep the gate paused after export; independently verify legacy clinic REST503, preserve rollback evidence and hash the private download. Do not infer request drain from PHP execution timeout alone. If the provider cannot support the aggregate observation, leave cutover blocked and investigate the capability; never substitute a waiting timer.
+
+The download uses the existing private/no-store JSON attachment path, two-megabyte bound and no server export file. It leaves studio booking, contact and analytics routes unchanged. Preserve the user's unmatched legacy identity privately and start the approved fresh SaaS profile; this archive is not an identity migration.
+
+The isolated CI MySQL fixture tests an actual second idle connection blocking export, a quiet paused capture, explicit resume blocking export and unchanged synthetic profile preservation. Unit regressions cover gate changes, invalid identifiers, unavailable observations and clinical-data rejection. Production freeze/export and exercised rollback remain separate release steps.
