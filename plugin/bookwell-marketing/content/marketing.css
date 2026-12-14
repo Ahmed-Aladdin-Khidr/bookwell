@@ -41,3 +41,5 @@
 
 /* Keep the branded social link comfortable to tap in both footer directions. */
 .bw-facebook-link{display:inline-flex;align-items:center;min-height:44px}
+/* Arabic fallback fonts can wrap taller on the narrowest supported phones. */
+@media(max-width:360px){.bw-hero h1{font-size:36px}.bw-hero .bw-lead{font-size:17px}.bw-hero .wp-block-buttons{margin-block-start:18px}}
