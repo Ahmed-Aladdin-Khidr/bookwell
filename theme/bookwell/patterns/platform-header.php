@@ -53,5 +53,5 @@ foreach ( $bookwell_links as $bookwell_link ) {
 }
 ?>
 <!-- /wp:navigation -->
-<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"bw-header-open"} --><div class="wp-block-button bw-header-open"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $bookwell_ar ? '/ar/app/' : '/app/' ); ?>"><?php esc_html_e( 'Open app', 'bookwell-platform' ); ?></a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"bw-header-open"} --><div class="wp-block-button bw-header-open"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( 'https://app.bookwell.aladdinpop.com' . ( $bookwell_ar ? '/ar/app/' : '/app/' ) ); ?>"><?php esc_html_e( 'Open app', 'bookwell-platform' ); ?></a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 </div><!-- /wp:group --></div><!-- /wp:group --></div><!-- /wp:group -->

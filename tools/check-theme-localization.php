@@ -16,7 +16,7 @@ $bookwell_header_html = do_blocks( $bookwell_header['content'] );
 $bookwell_footer_html = do_blocks( $bookwell_footer['content'] );
 $bookwell_assert( str_contains( $bookwell_header_html, $bookwell_ar ? 'كيف يعمل' : 'How it works' ), 'Navigation gettext catalog did not render.' );
 $bookwell_assert( str_contains( $bookwell_header_html, $bookwell_ar ? 'افتح التطبيق' : 'Open app' ), 'Header app label did not translate.' );
-$bookwell_assert( str_contains( $bookwell_header_html, 'href="' . ( $bookwell_ar ? '/ar/app/' : '/app/' ) . '"' ), 'Header app destination does not match the locale.' );
+$bookwell_assert( str_contains( $bookwell_header_html, 'href="https://app.bookwell.aladdinpop.com' . ( $bookwell_ar ? '/ar/app/' : '/app/' ) . '"' ), 'Header app destination does not match the locale.' );
 $bookwell_assert( str_contains( $bookwell_header_html, 'href="' . ( $bookwell_ar ? '/ar/#workflow' : '/#workflow' ) . '"' ), 'Navigation block JSON lost the workflow URL.' );
 $bookwell_assert( str_contains( $bookwell_footer_html, $bookwell_ar ? 'الخصوصية' : 'Privacy' ), 'Footer catalog did not render.' );
 $bookwell_assert( str_contains( $bookwell_footer_html, $bookwell_ar ? 'بوكوِل · من تطوير' : 'Bookwell · Built by' ), 'Developer attribution placeholder did not translate.' );
