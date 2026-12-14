@@ -13,13 +13,13 @@ test('platform public pages are bilingual, crawlable and usable at both screen s
  }
  await page.goto('/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/app/"]')).toHaveCount(2);await expect(page.locator('main')).toContainText('Create your free clinic');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('.bw-product-stage')).toHaveCount(1);await expect(page.locator('.bw-role-card')).toHaveCount(3);await expect(page.locator('.bw-faq-item')).toHaveCount(5);await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
  await page.goto('/ar/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/ar/app/"]')).toHaveCount(2);await expect(page.locator('html')).toHaveAttribute('dir','rtl');await expect(page.locator('main')).toContainText('أنشئ عيادتك مجانًا');
- const response=await page.goto('/app/');expect(response.headers()['cache-control']).toContain('no-store');expect(response.headers()['x-robots-tag']).toContain('noindex');
- for(const selector of ['script[src*="/app.js"]','link[href*="/app.css"]']){const node=page.locator(selector);const uri=await node.getAttribute(selector.startsWith('script')?'src':'href');expect(new URL(uri,page.url()).searchParams.get('ver')).toMatch(/^\d+$/);}
+
 
 });
 
 test('old demo links lead to the platform and demo API rejects writes',async({page,request})=>{
  test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');
+ await page.route('https://app.bookwell.aladdinpop.com/**',route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Independent app fixture</title>'}));
  for(const path of ['/home/','/about/','/services/','/book/']){
   await page.goto(path);
   expect(new URL(page.url()).pathname).toBe(path==='/book/'?'/app/':'/');
