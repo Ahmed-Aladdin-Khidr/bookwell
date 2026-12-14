@@ -53,6 +53,10 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: Build isolated public marketing artifact
+        run: python3 tools/build-marketing.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: standalone-marketing-preparation, path: dist-marketing/ }
       - name: Build and start isolated WordPress
         env:
           WP_CLI_ALLOW_ROOT: '1'
