@@ -7,6 +7,7 @@ $mode=getenv('BOOKWELL_STUDIO_FRONT_MODE') ?: 'page';if(!in_array($mode,array('p
 update_option('bookwell_previous_front_settings',array('show_on_front'=>$mode,'page_on_front'=>$old,'blogname'=>'Bright Smile Studio','blogdescription'=>'Fictional studio'));
 update_option('bookwell_previous_theme','brightsmile');
 foreach(array('privacy','contact')as$slug){update_option('bookwell_previous_'.$slug.'_content','Original '.$slug);}
+$separate=getenv('BOOKWELL_STUDIO_SEPARATE_PRIVACY')==='1';$policy=null;if($separate){$policy=get_page_by_path('privacy-policy');if(!$policy){$id=wp_insert_post(array('post_type'=>'page','post_status'=>'draft','post_name'=>'privacy-policy','post_title'=>'Original policy','post_content'=>'Unchanged original policy'));$policy=get_post($id);}update_option('wp_page_for_privacy_policy',$policy->ID);delete_option('bookwell_previous_privacy_content');$policy_before=get_post($policy->ID,ARRAY_A);}
 global $wpdb;
 $before_users=$wpdb->get_results("SELECT ID,user_login,user_email FROM {$wpdb->users} ORDER BY ID",ARRAY_A);
 $before_options=array();foreach(array('show_on_front','page_on_front','blogname','blogdescription','site_icon','bookwell_saas_enabled')as$key)$before_options[$key]=get_option($key);
@@ -17,7 +18,8 @@ define('BOOKWELL_RESTORE_STUDIO',true);include $script;
 ensure_studio(get_stylesheet()==='brightsmile','Theme not restored');
 ensure_studio((int)get_option('page_on_front')===$old && get_option('show_on_front')===$mode,'Front not restored');
 ensure_studio(!get_option('bookwell_saas_enabled'),'SaaS presentation still enabled');
-foreach(array('privacy','contact')as$slug){$p=get_page_by_path($slug);ensure_studio($p->post_content==='Original '.$slug,'Content not restored');}
+foreach(array('privacy','contact')as$slug){$p=get_page_by_path($slug);if($slug==='privacy'&&$separate){ensure_studio($p->post_status==='draft','Created marketing privacy remains published');ensure_studio(get_post($policy->ID,ARRAY_A)===$policy_before,'Original policy changed');}else{ensure_studio($p->post_content==='Original '.$slug,'Content not restored');}}
+ensure_studio(get_post_meta(get_page_by_path('contact')->ID,'_wp_page_template',true)==='page-landing','Original contact template not restored');
 ensure_studio($before_users===$wpdb->get_results("SELECT ID,user_login,user_email FROM {$wpdb->users} ORDER BY ID",ARRAY_A),'Users changed');
 $snapshot=get_option('bookwell_before_studio_restoration');ensure_studio(is_array($snapshot)&&count($snapshot['pages'])>2,'Missing rollback snapshot');
 foreach($snapshot['pages']as$id=>$entry){if(!in_array($id,array(get_page_by_path('privacy')->ID,get_page_by_path('contact')->ID)))ensure_studio(get_post_status($id)==='draft','Marketing remains published');}
