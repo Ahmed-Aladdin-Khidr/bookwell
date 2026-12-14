@@ -1,67 +1,48 @@
-# Bookwell clinic platform
+# Bookwell WordPress marketing
 
-Bookwell coordinates clinic appointments in English and Arabic. This repository owns editable WordPress marketing, public downloads and the transitional PHP/MySQL application. The new dedicated Bookwell theme replaces the BrightSmile dental prototype; clinic marketing is specialty-neutral.
+This repository owns editable EN/AR marketing, shared Contact Aladdin integration, download publication, the Bookwell theme and the separate historical Bright Smile Studio. The SaaS UI and API have independent repositories; WordPress is not the application backend.
 
-**Architecture transition in progress:** React web, native Flutter screens and a separate JavaScript API are being implemented in independent repositories. The currently published hybrid APK is a prototype; these foundations are not a completed native release.
+## Try Bookwell
 
-**[Open Bookwell](https://booking.aladdinpop.com/)** · **[Clinic app](https://booking.aladdinpop.com/app/)** · **[Get the app](https://booking.aladdinpop.com/downloads/)** · **[Flutter source](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app)**
+[Website](https://bookwell.aladdinpop.com/) · [Web app / PWA](https://app.bookwell.aladdinpop.com/app/) · [Android downloads](https://bookwell.aladdinpop.com/downloads/) · [Arabic](https://bookwell.aladdinpop.com/ar/) · [Portfolio case study](https://aladdinpop.com/projects/bookwell-clinic-platform/)
 
-## Separate platform repositories
+Free early access supports clinic appointments, staff roles, reception check-in, private live queues, scheduled video consultations and notifications in English and Arabic. Public listings require explicit clinic publication. Patients see their own records and anonymous queue counts; they do not browse other patients’ details.
 
-- [Web application](https://github.com/Ahmed-Aladdin-Khidr/bookwell-web): React/PWA implementation.
-- [Mobile application](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app): Flutter Android/iOS implementation.
-- [Backend](https://github.com/Ahmed-Aladdin-Khidr/bookwell-api): Node-compatible API with a Workers deployment adapter.
-- [Shared contract](https://github.com/Ahmed-Aladdin-Khidr/bookwell-sdk): OpenAPI, generated TypeScript/Dart clients and validators.
+The signed native Android MVP is available as an APK. iPhone/iPad public access uses the installable web app. Native iOS development builds are not an App Store or TestFlight release. Push delivery depends on platform support, permission and browser/OS conditions; it is not guaranteed on every device. Scheduled WebRTC connectivity depends on the participants’ networks; no video recording or guaranteed TURN relay is promised.
 
-The planned public directory lists only clinics that explicitly publish a listing; private patients and staff records are excluded. Analytics acceptance and skippable EN/AR tutorials are release gates for each new client.
+Calendly and on-demand consultations are preserved in separate development branches and excluded from this MVP. Each later feature needs its own reviewed PR, acceptance and announcement.
 
-## Existing transitional clinic workflows
+## Components and ownership
 
-- Google or verified email/password accounts, profile settings and password recovery through Firebase Authentication.
-- Clinic owners create and configure workspaces, invite verified staff by email, and manage access. Dentist, receptionist and patient permissions are checked on the server.
-- Patients book a time and see their own appointments plus anonymous queue tickets. Reception confirms arrival and updates queue status; dentists access their assigned consultations.
-- Concurrent bookings use transactional checks, request identifiers and version guards. Visible clinic pages poll for changes and show in-app notifications.
-- Scheduled and on-demand video requests use WebRTC, with dentist admission and access revoked when the consultation ends. No recording or TURN relay is included; connectivity depends on the network.
-- Account deletion prepares a safe handoff to Firebase, preserves data if fresh sign-in is required, and prevents a deleted identity's old token from recreating its WordPress account.
-
-Real clinic records are durable until an authorized deletion. This is appointment coordination, not a medical-records system or emergency service. Background push notifications and a compliance certification are not included in this release.
-
-## Website and apps
-
-WordPress provides editable EN/AR marketing pages, RTL layouts, structured SoftwareApplication data, social previews and the branded favicon. The private application uses no-store responses and excludes marketing recording scripts. The network-only PWA worker offers a generic offline page without caching patient records.
-
-The website/installable web app is the universal free route, including iPhone and iPad. The download page shows the latest verified signed Android APK when published, retaining the last good release if metadata refresh fails. Android installation availability depends on device and regional requirements. Native Flutter iOS builds are tested development artifacts; there is no public App Store, TestFlight or IPA release.
-
-## Deployment and data
-
-| Component | Provider and responsibility |
+| Repository | Responsibility |
 | --- | --- |
-| WordPress and clinic API | InfinityFree PHP hosting at `booking.aladdinpop.com` |
-| Durable clinic records | Hosting MySQL database; tenant-scoped REST access |
-| Authentication | Firebase Spark: Google and email/password; no Firestore, Storage, Firebase Analytics or billing dependency |
-| Mobile client | Separate Flutter repository with Android and iOS CI |
-| Public downloads | Verified GitHub Release assets, read by WordPress without blocking page rendering |
-| Domain | Cloudflare DNS/proxy; old Pages/Playground deployments and PR comments disabled |
+| [bookwell](https://github.com/Ahmed-Aladdin-Khidr/bookwell) | Editable WordPress marketing and verified download metadata |
+| [bookwell-web](https://github.com/Ahmed-Aladdin-Khidr/bookwell-web) | React web client and installable PWA |
+| [bookwell-app](https://github.com/Ahmed-Aladdin-Khidr/bookwell-app) | Native Flutter Android/iOS implementation |
+| [bookwell-api](https://github.com/Ahmed-Aladdin-Khidr/bookwell-api) | JavaScript API, Cloudflare Workers deployment and D1 storage |
+| [bookwell-sdk](https://github.com/Ahmed-Aladdin-Khidr/bookwell-sdk) | OpenAPI contract and generated TypeScript/Dart clients |
 
-The shared Aladdin contact component keeps real project enquiries separately through the existing Brevo-backed service. The pinned Speed & Security Toolkit supplies shared hardening. Public marketing uses Clarity; private clinic screens exclude session recording. First-party engagement events contain approved categories and durations, not entered emails, passwords, patient details, URLs or video content.
+Firebase Authentication supplies Google and verified email/password identity. The production API is `https://api.bookwell.aladdinpop.com/v1`; private clinic data is in tenant-scoped D1 records, not WordPress or Firebase client storage. Personal services are owned through Ahmed’s personal account. The original fictional studio remains separate at booking.aladdinpop.com; its sample-booking rules do not apply to real SaaS records.
 
-## Validation and development
+## Privacy and release boundaries
 
-```bash
+Authenticated app/API routes are private, noindex and no-store. App analytics require permitted consent and exclude credentials, entered contact details, patient records and video content. Marketing recording scripts are excluded from private clinic screens. Analytics campaigns use categorical, approved labels; campaign attribution does not authorize collecting personal data.
+
+Release acceptance includes real-provider account checks, scoped production clinic/video/inbox/web-push journeys with synthetic data and cleanup, security gates, EN/AR layouts, and mobile/desktop marketing performance. Emulator, generated-media and controlled CI evidence do not establish universal physical-device or network behavior. Account recovery uses Firebase; clinic roles and identity liveness are checked by the backend.
+
+Signed APK metadata and checksums are verified before public download links update, with the last good release retained if refresh fails. Public marketing has canonical/hreflang, structured data, social previews and sitemaps. Search submission is not a guarantee of indexing, rankings or AI citations.
+
+Built by [Ahmed Aladdin](https://aladdinpop.com/). See the [Bookwell case study](https://aladdinpop.com/projects/bookwell-clinic-platform/) for the project’s purpose and stack.
+
+## Development and deployment
+
+```sh
 composer install
 vendor/bin/phpunit
 vendor/bin/phpcs
 python3 tools/build-hosted.py
 ```
 
-Protected CI runs PHP 8.1/8.3 checks, real WordPress/MySQL workflows, role/tenant isolation, concurrent appointments, browser checks and mobile/desktop Lighthouse budgets. Public EN/AR Home and download pages use three runs per screen profile: performance/accessibility/best practices/SEO ≥95, LCP ≤2.5 s, CLS ≤0.1 and TBT ≤200 ms. Controlled CI results are separate from real visitor measurements.
+Protected CI covers PHP8.1/8.3, actual WordPress workflows, security, accessibility and mobile/desktop Lighthouse budgets. Deployment stages only allowlisted managed files with hash verification and rollback backups; core, wp-config, databases and unrelated sites are preserved. [Hosting runbook](docs/HOSTING.md).
 
-Production deployment stages and verifies managed `wp-content` files only, preserving WordPress core, configuration, database and other sites. See [hosted operations](docs/HOSTING.md), [mobile ownership and releases](docs/MOBILE-APP.md), [video behavior](docs/VIDEO.md) and [account deletion](docs/ACCOUNT-DELETION.md).
-
-## Archived prototype
-
-Bookwell began as a fictional single-studio booking experiment in WordPress Playground. Its theme, sample-service plugin and tests remain historical source. Once SaaS mode is enabled, old public demo links redirect to the platform, the old anonymous booking API returns 410, and obsolete pages/services leave the sitemap. Sample-booking expiry rules do not apply to real clinic records. Playground is excluded from production builds.
-
-## License
-
-GPL-2.0-or-later.
+[Earlier implementation notes](docs/history/README-pre-mvp-20261214.md) are retained as a dated historical snapshot; their old disabled/prototype status and domain references are superseded by this release overview.
