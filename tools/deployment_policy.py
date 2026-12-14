@@ -28,7 +28,7 @@ def validate_deployment(root, artifact, manifest):
         path = Path(name)
         if path.is_absolute() or '..' in path.parts or '\\' in name:
             raise ValueError('Unsafe marketing path')
-        if name not in ('wordpress-rewrites.conf', 'wp-content/mu-plugins/bookwell-locale.php') and not name.startswith(MARKETING_PREFIXES):
+        if name not in ('wordpress-rewrites.conf', 'wp-content/mu-plugins/bookwell-locale.php', 'wp-content/mu-plugins/bookwell-app-redirect.php', 'wp-content/mu-plugins/bookwell-app-redirect/class-policy.php') and not name.startswith(MARKETING_PREFIXES):
             raise ValueError('Private/demo/unreviewed runtime excluded from marketing')
     for entry in ('wp-content/themes/bookwell/functions.php', 'wp-content/plugins/bookwell-marketing/bookwell-marketing.php'):
         if entry not in manifest:

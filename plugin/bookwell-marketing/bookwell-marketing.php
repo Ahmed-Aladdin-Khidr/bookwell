@@ -19,6 +19,7 @@ add_action(
 	}
 );
 require_once __DIR__ . '/setup.php';
+require_once __DIR__ . '/studio-restoration.php';
 require_once __DIR__ . '/home-design.php';
 require_once __DIR__ . '/regional.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {

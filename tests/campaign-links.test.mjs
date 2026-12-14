@@ -32,3 +32,13 @@ test('respects privacy signals and unavailable preference storage', () => {
 test('does not alter the app itself', () => {
  for (const path of ['/app', '/app/', '/app/profile/', '/ar/app/', '/ar/app/appointments/private/']) assert.deepEqual(run(['/app/'], campaign, { location: new URL('https://booking.aladdinpop.com' + path + campaign) }), ['/app/']);
 });
+
+test('new marketing domain carries bounded campaign labels to current EN/AR app links', () => {
+ const links=['https://app.bookwell.aladdinpop.com/app/','https://app.bookwell.aladdinpop.com/ar/app/'];
+ const location=new URL('https://bookwell.aladdinpop.com/'+campaign+'&email=private@example.invalid');
+ const output=run(links, campaign, {location});
+ for(const href of output){const url=new URL(href);assert.equal(url.origin,'https://app.bookwell.aladdinpop.com');assert.equal(url.search,campaign);assert.equal(url.searchParams.size,3);}
+ for(const privacy of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{window:{apTrackingDisabled:true}}])assert.deepEqual(run(links,campaign,{location,...privacy}),links);
+ const unsafe=['https://app.bookwell.aladdinpop.com.evil.invalid/app/','https://user@app.bookwell.aladdinpop.com/app/','https://app.bookwell.aladdinpop.com/app/?invitation=private'];
+ assert.deepEqual(run(unsafe,campaign,{location}),unsafe);
+});
