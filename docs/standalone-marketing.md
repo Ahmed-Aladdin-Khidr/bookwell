@@ -1,0 +1,7 @@
+# Separate WordPress marketing artifact
+
+Run `python3 tools/build-marketing.py` after initializing the pinned shared UI/security submodules. CI publishes `standalone-marketing-preparation`, separate from the existing studio release and its deployment job. No deployment consumes this new artifact.
+
+The package contains only the Bookwell theme, marketing/download plugins, owned Contact Aladdin service, security toolkit and core WordPress locale adapter. It omits the clinic API, legacy booking plugin, fictional demo bootstrap/content/tracking, native/PWA wrapper and usage collector. Its file manifest records hashes; `site-scope.json` identifies bookwell.aladdinpop.com and explicitly marks runtime acceptance/deployment false. WordPress core/config/database/credentials are not packaged.
+
+This is packaging preparation, not an installable accepted launch. The existing content installer still requires the legacy clinic class; a separate setup PR must remove that dependency, update old database/privacy copy and app links, and verify full real WordPress English/Arabic/administrator/scoped locales. Hosting identity, isolated document root, backups, actual contact delivery/storage, SEO/preview crawling and mobile/desktop checks are required before enabling the new destination. The current studio deployment is unchanged. Never install this package on booking.aladdinpop.com or claim the studio has been restored.
