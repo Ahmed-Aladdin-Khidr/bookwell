@@ -3,7 +3,8 @@ if (!defined('BOOKWELL_LOCAL_DEMO') || !BOOKWELL_LOCAL_DEMO || DB_NAME !== 'book
 $script=__DIR__.'/restore-studio.php';
 function ensure_studio($ok,$message){if(!$ok)throw new RuntimeException($message);}
 $old=wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_title'=>'Original studio','post_content'=>'Original synthetic studio'));
-update_option('bookwell_previous_front_settings',array('show_on_front'=>'page','page_on_front'=>$old,'blogname'=>'Bright Smile Studio','blogdescription'=>'Fictional studio'));
+$mode=getenv('BOOKWELL_STUDIO_FRONT_MODE') ?: 'page';if(!in_array($mode,array('page','posts'),true)){throw new RuntimeException('Known original front mode required.');}if('posts'===$mode){$old=0;}
+update_option('bookwell_previous_front_settings',array('show_on_front'=>$mode,'page_on_front'=>$old,'blogname'=>'Bright Smile Studio','blogdescription'=>'Fictional studio'));
 update_option('bookwell_previous_theme','brightsmile');
 foreach(array('privacy','contact')as$slug){update_option('bookwell_previous_'.$slug.'_content','Original '.$slug);}
 global $wpdb;
@@ -14,7 +15,7 @@ foreach($before_options as$key=>$value)ensure_studio(get_option($key)===$value,'
 ensure_studio(!get_option('bookwell_before_studio_restoration'),'Preview made snapshot');
 define('BOOKWELL_RESTORE_STUDIO',true);include $script;
 ensure_studio(get_stylesheet()==='brightsmile','Theme not restored');
-ensure_studio((int)get_option('page_on_front')===$old,'Front not restored');
+ensure_studio((int)get_option('page_on_front')===$old && get_option('show_on_front')===$mode,'Front not restored');
 ensure_studio(!get_option('bookwell_saas_enabled'),'SaaS presentation still enabled');
 foreach(array('privacy','contact')as$slug){$p=get_page_by_path($slug);ensure_studio($p->post_content==='Original '.$slug,'Content not restored');}
 ensure_studio($before_users===$wpdb->get_results("SELECT ID,user_login,user_email FROM {$wpdb->users} ORDER BY ID",ARRAY_A),'Users changed');

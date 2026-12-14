@@ -23,7 +23,9 @@ foreach ( array( 'show_on_front', 'page_on_front', 'blogname', 'blogdescription'
 	if ( ! array_key_exists( $key, $previous ) ) {
 		throw new RuntimeException( 'Incomplete original settings.' ); }
 }
-if ( 'page' !== $previous['show_on_front'] || ! get_post( (int) $previous['page_on_front'] ) || 'Bright Smile Studio' !== $previous['blogname'] ) {
+$studio_static_front = 'page' === $previous['show_on_front'] && get_post( (int) $previous['page_on_front'] );
+$studio_theme_front  = 'posts' === $previous['show_on_front'] && 0 === (int) $previous['page_on_front'] && is_file( get_theme_root() . '/brightsmile/templates/front-page.html' );
+if ( ( ! $studio_static_front && ! $studio_theme_front ) || 'Bright Smile Studio' !== $previous['blogname'] ) {
 	throw new RuntimeException( 'Unexpected original front page.' ); }
 $studio_pages = get_posts(
 	array(
