@@ -8,6 +8,7 @@
 namespace Bookwell\Marketing;
 
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/class-installation-policy.php';
 add_action(
 	'admin_menu',
 	static function () {
@@ -30,8 +31,8 @@ add_action(
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Administrator required.', '', array( 'response' => 403 ) ); }
 		check_admin_referer( 'bookwell_platform_setup' );
-		if ( ! class_exists( 'Bookwell\Clinic\Api' ) ) {
-			wp_die( 'Activate the accepted Bookwell Clinic plugin first.' ); }
+		if ( ! InstallationPolicy::allows( home_url( '/' ), defined( 'BOOKWELL_LOCAL_DEMO' ) && BOOKWELL_LOCAL_DEMO ) ) {
+			wp_die( esc_html__( 'Bookwell marketing setup requires its separate approved host.', 'bookwell-marketing' ) ); }
 		if ( ! add_option( 'bookwell_platform_migration_lock', time(), '', false ) ) {
 			wp_die( 'Platform setup is already running. Review its status before retrying.' ); }
 		try {

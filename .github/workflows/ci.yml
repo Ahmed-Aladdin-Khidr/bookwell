@@ -111,6 +111,11 @@ jobs:
           BOOKWELL_DOWNLOADS=1 BOOKWELL_PLATFORM=1 npx playwright test downloads.spec.mjs platform-seo.spec.mjs
           mv performance-reports performance-reports-legacy
           BOOKWELL_PERFORMANCE_PATHS='["/","/ar/","/downloads/","/ar/downloads/","/egypt/","/ar/saudi-arabia/"]' npm run test:performance
+          wp --path=/tmp/bookwell-wp plugin deactivate bookwell-clinic
+          wp --path=/tmp/bookwell-wp eval 'if(class_exists("Bookwell\\Clinic\\Api")){throw new RuntimeException("Legacy clinic API must be absent for standalone marketing acceptance.");}'
+          wp --path=/tmp/bookwell-wp option delete bookwell_marketing_version
+          wp --path=/tmp/bookwell-wp eval-file tools/install-clinic-marketing.php
+          wp --path=/tmp/bookwell-wp eval-file tools/check-regional-marketing.php
       - name: Preserve browser and Lighthouse evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

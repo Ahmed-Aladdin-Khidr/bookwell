@@ -63,3 +63,7 @@ msgstr ""
 #: regional.php:26
 msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
 msgstr ""
+
+#: setup.php:35
+msgid "Bookwell marketing setup requires its separate approved host."
+msgstr ""
