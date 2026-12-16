@@ -8,10 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-12T17:40:22+00:00\n"
+"POT-Creation-Date: 2026-12-16T19:51:09+00:00\n"
 "Project-Id-Version: Bookwell release downloads 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-"
-"downloads\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-downloads\n"
 "X-Domain: bookwell-downloads\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -22,100 +21,148 @@ msgstr ""
 
 #. Description of the plugin
 #: bookwell-downloads.php:4
-msgid ""
-"Last-good verified Android downloads and free iOS/web installation guidance."
+msgid "Last-good verified Android downloads and free iOS/web installation guidance."
 msgstr ""
 
-#: bookwell-downloads.php:47
+#: bookwell-downloads.php:49
 msgid "Every fifteen minutes"
 msgstr ""
 
-#: bookwell-downloads.php:80
-msgid "Download signed Android APK"
+#: bookwell-downloads.php:82
+msgid "Download Bookwell for Android"
 msgstr ""
 
 #. translators: 1: app version, 2: download size in megabytes, 3: minimum Android API level.
-#: bookwell-downloads.php:83
+#: bookwell-downloads.php:85
 #, php-format
 msgid "Version %1$s · %2$s MB · Android API %3$s+"
 msgstr ""
 
-#: bookwell-downloads.php:88
+#: bookwell-downloads.php:90
 msgid "Verify the download"
 msgstr ""
 
-#: bookwell-downloads.php:90
+#: bookwell-downloads.php:92
 msgid "The verified Android download is being prepared. Use the web app now."
 msgstr ""
 
-#: bookwell-downloads.php:119
+#: bookwell-downloads.php:121
 msgid "Bookwell downloads"
 msgstr ""
 
-#: bookwell-downloads.php:122
-msgid ""
-"APK installation is outside Google Play. Your Android device may ask you to "
-"allow installation from your browser. Install only this signed download; "
-"future updates use the same app and signing certificate."
+#: bookwell-downloads.php:125
+msgid "APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate."
 msgstr ""
 
-#: bookwell-downloads.php:122
-msgid ""
-"Installation availability also depends on your device and region’s Android "
-"developer-verification requirements. Use the web app if APK installation is "
-"unavailable."
+#: bookwell-downloads.php:125
+msgid "Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable."
 msgstr ""
 
-#: bookwell-downloads.php:122
+#: bookwell-downloads.php:125
 msgid "Android installation requirements"
 msgstr ""
 
-#: bookwell-downloads.php:122
-msgid ""
-"Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the "
-"free installed web app. A public native iOS download is not available."
+#: bookwell-downloads.php:125
+msgid "Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available."
 msgstr ""
 
-#: bookwell-downloads.php:122
+#: bookwell-downloads.php:125
 msgid "Web app"
 msgstr ""
 
-#: bookwell-downloads.php:122
+#: bookwell-downloads.php:125
+#: iphone-install-guide.php:23
 msgid "Open Bookwell"
 msgstr ""
 
-#: bookwell-downloads.php:122
-msgid ""
-"Your account and clinic records stay on the same platform across supported "
-"screens. An internet connection is required."
+#: bookwell-downloads.php:125
+msgid "Your account and clinic records stay on the same platform across supported screens. An internet connection is required."
 msgstr ""
 
-#: plugin/bookwell-downloads/bookwell-downloads.php:81
-msgid "Download Bookwell for Android"
-msgstr ""
-
-#: plugin/bookwell-downloads/campaign-routes.php:40
+#: campaign-routes.php:52
 msgid "Continue to your clinic"
 msgstr ""
 
-#: plugin/bookwell-downloads/campaign-routes.php:40
+#: campaign-routes.php:52
 msgid "This clinic could not be verified. You can still get Bookwell below."
 msgstr ""
 
-#: plugin/bookwell-downloads/campaign-routes.php:40
+#: campaign-routes.php:52
 msgid "Checking this clinic’s public page…"
 msgstr ""
 
-#: plugin/bookwell-downloads/campaign-routes.php:40
-msgid ""
-"Download and install Bookwell, then return here to open your clinic. Your "
-"browser may ask before opening the app."
+#: campaign-routes.php:52
+msgid "Download and install Bookwell, then return here to open your clinic. Your browser may ask before opening the app."
 msgstr ""
 
-#: plugin/bookwell-downloads/campaign-routes.php:40
+#: campaign-routes.php:52
 msgid "Open your clinic in the installed app"
 msgstr ""
 
-#: plugin/bookwell-downloads/campaign-routes.php:40
+#: campaign-routes.php:52
 msgid "Continue to your clinic in the browser"
+msgstr ""
+
+#: iphone-install-guide.php:13
+msgid "Open Bookwell in Safari"
+msgstr ""
+
+#: iphone-install-guide.php:13
+msgid "Use Safari on your iPhone, then open the Bookwell link below."
+msgstr ""
+
+#: iphone-install-guide.php:14
+msgid "Tap the three dots, if needed"
+msgstr ""
+
+#: iphone-install-guide.php:14
+msgid "If Share is already visible, go to the next step."
+msgstr ""
+
+#: iphone-install-guide.php:15
+msgid "Tap Share"
+msgstr ""
+
+#: iphone-install-guide.php:15
+msgid "Look for the square with an arrow pointing up."
+msgstr ""
+
+#: iphone-install-guide.php:16
+msgid "Tap View More, if shown"
+msgstr ""
+
+#: iphone-install-guide.php:16
+msgid "This opens the rest of the sharing actions. On some versions, scroll down instead."
+msgstr ""
+
+#: iphone-install-guide.php:17
+msgid "Choose Add to Home Screen"
+msgstr ""
+
+#: iphone-install-guide.php:17
+msgid "Choose the action with the plus symbol."
+msgstr ""
+
+#: iphone-install-guide.php:18
+msgid "Tap Add. You’re done!"
+msgstr ""
+
+#: iphone-install-guide.php:18
+msgid "Keep Open as Web App on if shown. Bookwell will appear on your home screen."
+msgstr ""
+
+#: iphone-install-guide.php:20
+msgid "Bookwell on iPhone, in pictures"
+msgstr ""
+
+#: iphone-install-guide.php:21
+msgid "Free, without the App Store. This installs the web app; you need internet to use it."
+msgstr ""
+
+#: iphone-install-guide.php:22
+msgid "Real iPhone Safari screenshots. Your menu may look slightly different; look for the same button names."
+msgstr ""
+
+#: iphone-install-guide.php:24
+msgid "After adding it, tap the Bookwell icon on your home screen to open it."
 msgstr ""
