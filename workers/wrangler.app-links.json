@@ -1,0 +1,10 @@
+{
+ "name":"bookwell-app-links",
+ "main":"app-links.mjs",
+ "account_id":"0a5d47483e3cd5cbe0cd31f6b93fbd48",
+ "compatibility_date":"2026-12-16",
+ "workers_dev":false,
+ "preview_urls":false,
+ "routes":[{"pattern":"bookwell.aladdinpop.com/.well-known/assetlinks.json","zone_id":"fcf6e980e9f83cf8d3c6f468500e7054"}],
+ "observability":{"enabled":false}
+}

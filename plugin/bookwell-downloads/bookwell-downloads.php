@@ -13,6 +13,7 @@ namespace Bookwell\Downloads;
 
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/class-release.php';
+require_once __DIR__ . '/campaign-routes.php';
 add_action(
 	'init',
 	static function () {
@@ -77,7 +78,7 @@ function render_android_content(): string {
 	$out     = '';
 	if ( is_array( $release ) && Release::valid( $release ) ) {
 		$apk  = $release['android'];
-		$out .= '<p><a class="wp-element-button" data-bookwell-download="android" href="' . esc_url( $apk['url'] ) . '">' . esc_html( __( 'Download signed Android APK', 'bookwell-downloads' ) ) . '</a></p><p>' . esc_html(
+		$out .= '<p><a class="wp-element-button" data-bookwell-download="android" href="' . esc_url( $apk['url'] ) . '">' . esc_html( __( 'Download Bookwell for Android', 'bookwell-downloads' ) ) . '</a></p><p>' . esc_html(
 			sprintf(
 			/* translators: 1: app version, 2: download size in megabytes, 3: minimum Android API level. */
 				__( 'Version %1$s · %2$s MB · Android API %3$s+', 'bookwell-downloads' ),
@@ -119,6 +120,7 @@ add_shortcode(
 		$out    = '<section aria-label="' . esc_attr( __( 'Bookwell downloads', 'bookwell-downloads' ) ) . '"><h2>Android</h2>';
 		wp_enqueue_script( 'bookwell-download-refresh', plugins_url( 'assets/downloads.js', __FILE__ ), array(), '0.1.0', true );
 		$out .= '<div data-bookwell-android data-endpoint="' . esc_url( rest_url( 'bookwell-downloads/v1/latest' ) ) . '" data-language="' . ( $arabic ? 'ar' : 'en' ) . '" style="min-height:256px">' . android_content( $arabic ) . '</div>';
+		$out .= campaign_context();
 		$out .= '<p>' . esc_html( __( 'APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate.', 'bookwell-downloads' ) ) . '</p><p>' . esc_html( __( 'Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable.', 'bookwell-downloads' ) ) . ' <a href="https://developer.android.com/developer-verification">' . esc_html__( 'Android installation requirements', 'bookwell-downloads' ) . '</a></p><h2>iPhone / iPad</h2><p>' . esc_html( __( 'Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available.', 'bookwell-downloads' ) ) . '</p><h2>' . esc_html( __( 'Web app', 'bookwell-downloads' ) ) . '</h2><p><a class="wp-element-button" href="' . esc_url( 'https://app.bookwell.aladdinpop.com' . ( $arabic ? '/ar/app/' : '/app/' ) ) . '">' . esc_html( __( 'Open Bookwell', 'bookwell-downloads' ) ) . '</a></p><p>' . esc_html( __( 'Your account and clinic records stay on the same platform across supported screens. An internet connection is required.', 'bookwell-downloads' ) ) . '</p></section>';
 		return $out;
 	}
