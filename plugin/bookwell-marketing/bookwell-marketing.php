@@ -22,6 +22,7 @@ require_once __DIR__ . '/setup.php';
 require_once __DIR__ . '/studio-restoration.php';
 require_once __DIR__ . '/home-design.php';
 require_once __DIR__ . '/regional.php';
+require_once __DIR__ . '/ai-content.php';
 if ( ! get_option( 'bookwell_saas_enabled' ) ) {
 	return;
 }
@@ -37,7 +38,7 @@ add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( is_front_page() || is_page( 'ar' ) ) {
-			$parts['title'] = __( 'Bookwell | Arabic and English clinic management', 'bookwell-marketing' );
+			$parts['title'] = __( 'Bookwell | Easy booking with AI', 'bookwell-marketing' );
 			unset( $parts['tagline'] );
 		}
 		$region = regional_context();
@@ -51,12 +52,12 @@ add_filter(
 add_action(
 	'wp_head',
 	static function () {
-		$description = __( 'Bookwell by Ahmed Aladdin is an Arabic and English clinic management platform for Egypt, Saudi Arabia and worldwide: appointments, reception check-in and private queues.', 'bookwell-marketing' );
+		$description = __( 'Bookwell by Ahmed Aladdin brings AI-assisted clinic booking into English and Arabic: editable suggestions, private clinic workspaces, appointments and direct clinic links.', 'bookwell-marketing' );
 		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
-			$description = __( 'Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic.', 'bookwell-marketing' );
+			$description = __( 'Get Bookwell for free: direct signed Android APK downloads and a screenshot guide to installing the iPhone and iPad web app.', 'bookwell-marketing' );
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
-			$description = __( 'How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions.', 'bookwell-marketing' );
-		} elseif ( is_page( 'contact' ) ) {
+			$description = __( 'How Bookwell handles AI providers, requests, clinic permissions, account records, retention, deletion and optional analytics.', 'bookwell-marketing' );
+		} elseif ( is_page( array( 'contact', 'ar/contact' ) ) ) {
 			$description = __( 'Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry.', 'bookwell-marketing' );
 		}
 		$region = regional_context();
@@ -75,7 +76,7 @@ add_action(
 			'og:image'            => $preview_image,
 			'og:image:width'      => '1200',
 			'og:image:height'     => '630',
-			'og:image:alt'        => __( 'Bookwell clinic management by Ahmed Aladdin', 'bookwell-marketing' ),
+			'og:image:alt'        => __( 'Bookwell AI-assisted clinic booking by Ahmed Aladdin', 'bookwell-marketing' ),
 			'twitter:title'       => wp_get_document_title(),
 			'twitter:description' => $description,
 			'twitter:card'        => 'summary_large_image',
@@ -91,6 +92,8 @@ add_action(
 			$pair = array( '/downloads/', '/ar/downloads/' );
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
 			$pair = array( '/privacy/', '/ar/privacy/' );
+		} elseif ( is_page( array( 'contact', 'ar/contact' ) ) ) {
+			$pair = array( '/contact/', '/ar/contact/' );
 		}
 		if ( $region ) {
 			$pair = $region['pair'];
@@ -109,13 +112,14 @@ add_action(
 				'isAccessibleForFree' => true,
 				'applicationCategory' => 'BusinessApplication',
 				'operatingSystem'     => 'Web, Android, iOS web app',
+				'featureList'         => array( __( 'AI-assisted clinic booking with editable suggestions', 'bookwell-marketing' ), __( 'Patient-first access and separate clinic management', 'bookwell-marketing' ), __( 'Provider and privacy disclosure before sending', 'bookwell-marketing' ), __( 'English and Arabic with right-to-left layouts', 'bookwell-marketing' ), __( 'Direct clinic campaign links', 'bookwell-marketing' ) ),
 				'url'                 => home_url( '/' ),
 				'sameAs'              => array( 'https://www.facebook.com/bookwellclinicplatform/' ),
 				'description'         => $description,
 				'image'               => $preview_image,
 				'screenshot'          => array(
-					get_theme_file_uri( 'assets/product/web-clinic-' . $screen_language . '-1440.webp' ),
-					get_theme_file_uri( 'assets/product/bookwell-marketing-patient-' . $screen_language . '-720.webp' ),
+					get_theme_file_uri( 'assets/product/web-ai-home-' . $screen_language . '-1440.webp' ),
+					get_theme_file_uri( 'assets/product/native-ai-home-' . $screen_language . '-720.webp' ),
 				),
 				'offers'              => array(
 					'@type'         => 'Offer',
