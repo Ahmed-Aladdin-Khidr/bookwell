@@ -34,6 +34,11 @@ foreach ( array( 'ar' => '/ar/app/', 'en_US' => '/app/' ) as $bookwell_locale =>
 	$bookwell_switched = switch_to_locale( $bookwell_locale );
 	try {
 		$bookwell_download_page = do_shortcode( '[bookwell_downloads]' );
+		$bookwell_guide_title = 'ar' === $bookwell_locale ? 'Bookwell على آيفون، بالصور' : 'Bookwell on iPhone, in pictures';
+		$bookwell_assert( str_contains( $bookwell_download_page, $bookwell_guide_title ), 'Screenshot guide must use the active WordPress locale.' );
+		$bookwell_assert( 6 === substr_count( $bookwell_download_page, 'loading="lazy"' ), 'All six actual Safari screenshots are required.' );
+		$bookwell_assert( 5 === substr_count( $bookwell_download_page, 'class="iphone-step-target"' ), 'Actual Safari controls must be highlighted.' );
+		$bookwell_assert( ! str_contains( $bookwell_download_page, '.ipa' ), 'Do not advertise an unavailable native iOS download.' );
 		$bookwell_assert( str_contains( $bookwell_download_page, 'href="https://app.bookwell.aladdinpop.com' . $bookwell_path . '"' ), 'Download app navigation must use the separate live origin and scoped locale.' );
 	} finally {
 		if ( $bookwell_switched ) {

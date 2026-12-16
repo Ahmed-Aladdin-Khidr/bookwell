@@ -121,3 +121,67 @@ msgid ""
 msgstr ""
 "حسابك وبيانات عيادتك على المنصة نفسها عبر الشاشات المدعومة. يلزم الاتصال "
 "بالإنترنت."
+
+#: iphone-install-guide.php
+msgid "Open Bookwell in Safari"
+msgstr "افتح Bookwell في Safari"
+
+#: iphone-install-guide.php
+msgid "Use Safari on your iPhone, then open the Bookwell link below."
+msgstr "استخدم متصفح Safari على آيفون، ثم افتح رابط Bookwell أدناه."
+
+#: iphone-install-guide.php
+msgid "Tap the three dots, if needed"
+msgstr "اضغط على النقاط الثلاث عند الحاجة"
+
+#: iphone-install-guide.php
+msgid "If Share is already visible, go to the next step."
+msgstr "إذا كان زر المشاركة ظاهرًا، انتقل إلى الخطوة التالية."
+
+#: iphone-install-guide.php
+msgid "Tap Share"
+msgstr "اضغط على «مشاركة» (Share)"
+
+#: iphone-install-guide.php
+msgid "Look for the square with an arrow pointing up."
+msgstr "ابحث عن علامة المربع وبداخله سهم إلى أعلى."
+
+#: iphone-install-guide.php
+msgid "Tap View More, if shown"
+msgstr "اضغط على «عرض المزيد» (View More) إن ظهر"
+
+#: iphone-install-guide.php
+msgid "This opens the rest of the sharing actions. On some versions, scroll down instead."
+msgstr "يعرض هذا بقية الخيارات. في بعض الإصدارات، مرّر القائمة لأسفل بدلًا من ذلك."
+
+#: iphone-install-guide.php
+msgid "Choose Add to Home Screen"
+msgstr "اختر «إضافة إلى الشاشة الرئيسية»"
+
+#: iphone-install-guide.php
+msgid "Choose the action with the plus symbol."
+msgstr "اختر الأمر الذي تظهر بجانبه علامة زائد."
+
+#: iphone-install-guide.php
+msgid "Tap Add. You’re done!"
+msgstr "اضغط على «إضافة». تم!"
+
+#: iphone-install-guide.php
+msgid "Keep Open as Web App on if shown. Bookwell will appear on your home screen."
+msgstr "اترك «فتح كتطبيق ويب» مفعّلًا إن ظهر. ستجد Bookwell على الشاشة الرئيسية."
+
+#: iphone-install-guide.php
+msgid "Bookwell on iPhone, in pictures"
+msgstr "Bookwell على آيفون، بالصور"
+
+#: iphone-install-guide.php
+msgid "Free, without the App Store. This installs the web app; you need internet to use it."
+msgstr "مجاني، دون App Store. هذه نسخة الويب القابلة للتثبيت؛ يلزم الإنترنت لاستخدامها."
+
+#: iphone-install-guide.php
+msgid "Real iPhone Safari screenshots. Your menu may look slightly different; look for the same button names."
+msgstr "صور فعلية من Safari على آيفون. قد يختلف شكل القائمة قليلًا؛ ابحث عن نفس أسماء الأزرار."
+
+#: iphone-install-guide.php
+msgid "After adding it, tap the Bookwell icon on your home screen to open it."
+msgstr "بعد الإضافة: اضغط على أيقونة Bookwell في الشاشة الرئيسية لفتحه."
