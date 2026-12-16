@@ -46,3 +46,9 @@ python3 tools/build-hosted.py
 Protected CI covers PHP8.1/8.3, actual WordPress workflows, security, accessibility and mobile/desktop Lighthouse budgets. Deployment stages only allowlisted managed files with hash verification and rollback backups; core, wp-config, databases and unrelated sites are preserved. [Hosting runbook](docs/HOSTING.md).
 
 [Earlier implementation notes](docs/history/README-pre-mvp-20261214.md) are retained as a dated historical snapshot; their old disabled/prototype status and domain references are superseded by this release overview.
+
+### Direct clinic campaigns
+
+Published clinics can share `/go/{public-clinic-slug}/` or `/ar/go/{public-clinic-slug}/` on the marketing domain. Android verified App Links open the matching native clinic when installed; other browsers receive the localized downloads page with a direct validated APK button and a fresh published-clinic continuation. iPhone uses the installable web route. Browsers that restrict app opening retain an explicit Open in app CTA. No universal embedded-browser auto-opening claim is made.
+
+`workers/app-links.mjs` serves only the exact Android association endpoint at the edge. The package and release fingerprint are generated from `Release::CERTIFICATE`; normal WordPress routes remain at their existing origin. Deploy this exact route separately and verify real Android domain association plus installed/uninstalled cold/warm handoff before advertising the campaign behavior. Context does not authorize a booking or grant private workspace access.

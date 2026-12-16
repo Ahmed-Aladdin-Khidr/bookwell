@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aladdinpop.bookwell",
+      "sha256_cert_fingerprints": [
+        "54:82:2E:0F:8E:A2:04:95:28:00:45:6F:60:CB:46:88:C0:BA:27:56:86:4B:A1:8A:D9:5A:E3:24:9A:E6:80:A9"
+      ]
+    }
+  }
+]

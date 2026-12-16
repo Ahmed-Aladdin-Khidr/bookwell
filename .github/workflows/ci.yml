@@ -30,7 +30,7 @@ jobs:
       - name: Public social preview policy scope
         run: python3 tools/check-social-preview-policy.py
       - name: Anonymous usage client checks
-        run: node --test tests/usage-client.test.mjs tests/pwa-worker.test.mjs tests/downloads-client.test.mjs tests/account-deletion.test.mjs tests/campaign-links.test.mjs
+        run: node --test tests/usage-client.test.mjs tests/pwa-worker.test.mjs tests/downloads-client.test.mjs tests/account-deletion.test.mjs tests/campaign-links.test.mjs tests/clinic-campaign-client.test.mjs tests/app-link-edge.test.mjs
       - name: Unit tests
         run: vendor/bin/phpunit
       - name: Theme JSON

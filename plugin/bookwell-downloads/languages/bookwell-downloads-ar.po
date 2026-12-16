@@ -1,44 +1,123 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Bookwell downloads 0.1.0\nPO-Revision-Date: 2026-12-12 00:00+0000\nLast-Translator: Ahmed Aladdin\nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+"Project-Id-Version: Bookwell downloads 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-"
+"downloads\n"
+"POT-Creation-Date: 2026-12-12T17:40:22+00:00\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: Ahmed Aladdin\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
 
+msgid "Download Bookwell for Android"
+msgstr "تنزيل Bookwell لأندرويد"
+
+msgid "Continue to your clinic"
+msgstr "تابع إلى عيادتك"
+
+msgid "This clinic could not be verified. You can still get Bookwell below."
+msgstr "تعذر التحقق من هذه العيادة. ما زال بإمكانك تنزيل Bookwell أدناه."
+
+msgid "Checking this clinic’s public page…"
+msgstr "جارٍ التحقق من صفحة العيادة العامة…"
+
+msgid ""
+"Download and install Bookwell, then return here to open your clinic. Your "
+"browser may ask before opening the app."
+msgstr ""
+"نزّل Bookwell وثبّته، ثم عد إلى هذه الصفحة لفتح عيادتك. قد يطلب المتصفح "
+"موافقتك قبل فتح التطبيق."
+
+msgid "Open your clinic in the installed app"
+msgstr "افتح عيادتك في التطبيق المثبّت"
+
+msgid "Continue to your clinic in the browser"
+msgstr "تابع إلى عيادتك في المتصفح"
+
+#. Plugin Name of the plugin
+#: bookwell-downloads.php:3
+msgid "Bookwell release downloads"
+msgstr ""
+
+#. Description of the plugin
+#: bookwell-downloads.php:4
+msgid ""
+"Last-good verified Android downloads and free iOS/web installation guidance."
+msgstr ""
+
+#: bookwell-downloads.php:47
+msgid "Every fifteen minutes"
+msgstr "كل خمس عشرة دقيقة"
+
+#: bookwell-downloads.php:80
 msgid "Download signed Android APK"
 msgstr "تنزيل ملف Android الموقّع"
 
-msgid "Verify the download"
-msgstr "تحقّق من التنزيل"
-
-msgid "The verified Android download is being prepared. Use the web app now."
-msgstr "جارٍ تجهيز تنزيل Android الموثّق. استخدم تطبيق الويب الآن."
-
-msgid "Bookwell downloads"
-msgstr "تنزيل بوكوِل"
-
-msgid "APK installation is outside Google Play. Your Android device may ask you to allow installation from your browser. Install only this signed download; future updates use the same app and signing certificate."
-msgstr "التثبيت خارج Google Play. قد يطلب الجهاز السماح بالتثبيت من المتصفح. ثبّت هذا الملف الموقّع فقط؛ تستخدم التحديثات التطبيق وشهادة التوقيع نفسيهما."
-
-msgid "Installation availability also depends on your device and region’s Android developer-verification requirements. Use the web app if APK installation is unavailable."
-msgstr "يعتمد التثبيت أيضًا على جهازك ومتطلبات التحقق من مطوّري Android في منطقتك. استخدم تطبيق الويب إذا تعذّر تثبيت الملف."
-
-msgid "Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the free installed web app. A public native iOS download is not available."
-msgstr "افتح بوكوِل في Safari، ثم مشاركة، ثم إضافة إلى الشاشة الرئيسية. هذا تطبيق الويب المجاني القابل للتثبيت. لا يتوفر تنزيل عام لتطبيق iOS أصلي."
-
-msgid "Web app"
-msgstr "تطبيق الويب"
-
-msgid "Open Bookwell"
-msgstr "افتح بوكوِل"
-
-msgid "Your account and clinic records stay on the same platform across supported screens. An internet connection is required."
-msgstr "حسابك وبيانات عيادتك على المنصة نفسها عبر الشاشات المدعومة. يلزم الاتصال بالإنترنت."
-
+#. translators: 1: app version, 2: download size in megabytes, 3: minimum Android API level.
+#: bookwell-downloads.php:83
 #, php-format
 msgid "Version %1$s · %2$s MB · Android API %3$s+"
 msgstr "الإصدار %1$s · %2$s ميجابايت · واجهة Android %3$s+"
 
-msgid "Every fifteen minutes"
-msgstr "كل خمس عشرة دقيقة"
+#: bookwell-downloads.php:88
+msgid "Verify the download"
+msgstr "تحقّق من التنزيل"
 
+#: bookwell-downloads.php:90
+msgid "The verified Android download is being prepared. Use the web app now."
+msgstr "جارٍ تجهيز تنزيل Android الموثّق. استخدم تطبيق الويب الآن."
+
+#: bookwell-downloads.php:119
+msgid "Bookwell downloads"
+msgstr "تنزيل بوكوِل"
+
+#: bookwell-downloads.php:122
+msgid ""
+"APK installation is outside Google Play. Your Android device may ask you to "
+"allow installation from your browser. Install only this signed download; "
+"future updates use the same app and signing certificate."
+msgstr ""
+"التثبيت خارج Google Play. قد يطلب الجهاز السماح بالتثبيت من المتصفح. ثبّت هذا "
+"الملف الموقّع فقط؛ تستخدم التحديثات التطبيق وشهادة التوقيع نفسيهما."
+
+#: bookwell-downloads.php:122
+msgid ""
+"Installation availability also depends on your device and region’s Android "
+"developer-verification requirements. Use the web app if APK installation is "
+"unavailable."
+msgstr ""
+"يعتمد التثبيت أيضًا على جهازك ومتطلبات التحقق من مطوّري Android في منطقتك. "
+"استخدم تطبيق الويب إذا تعذّر تثبيت الملف."
+
+#: bookwell-downloads.php:122
 msgid "Android installation requirements"
 msgstr "متطلبات تثبيت Android"
 
+#: bookwell-downloads.php:122
+msgid ""
+"Open Bookwell in Safari, tap Share, then Add to Home Screen. This is the "
+"free installed web app. A public native iOS download is not available."
+msgstr ""
+"افتح بوكوِل في Safari، ثم مشاركة، ثم إضافة إلى الشاشة الرئيسية. هذا تطبيق "
+"الويب المجاني القابل للتثبيت. لا يتوفر تنزيل عام لتطبيق iOS أصلي."
+
+#: bookwell-downloads.php:122
+msgid "Web app"
+msgstr "تطبيق الويب"
+
+#: bookwell-downloads.php:122
+msgid "Open Bookwell"
+msgstr "افتح بوكوِل"
+
+#: bookwell-downloads.php:122
+msgid ""
+"Your account and clinic records stay on the same platform across supported "
+"screens. An internet connection is required."
+msgstr ""
+"حسابك وبيانات عيادتك على المنصة نفسها عبر الشاشات المدعومة. يلزم الاتصال "
+"بالإنترنت."
