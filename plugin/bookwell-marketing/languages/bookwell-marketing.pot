@@ -25,11 +25,11 @@ msgid "Public bilingual platform identity, separate from private clinic records.
 msgstr ""
 
 #: bookwell-marketing.php:41
-msgid "Bookwell | Easy booking with AI"
+msgid "Bookwell AI Assistant | Find your next clinic appointment"
 msgstr ""
 
 #: bookwell-marketing.php:55
-msgid "Bookwell by Ahmed Aladdin brings AI-assisted clinic booking into English and Arabic: editable suggestions, private clinic workspaces, appointments and direct clinic links."
+msgid "Find your next clinic appointment with Bookwell AI Assistant. Review, edit and accept suggestions in English or Arabic. Book on web, Android or iPhone web app."
 msgstr ""
 
 #: bookwell-marketing.php:57
@@ -45,7 +45,7 @@ msgid "Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next
 msgstr ""
 
 #: bookwell-marketing.php:79
-msgid "Bookwell AI-assisted clinic booking by Ahmed Aladdin"
+msgid "Bookwell AI Assistant — editable booking suggestions in English and Arabic"
 msgstr ""
 
 #: bookwell-marketing.php:115

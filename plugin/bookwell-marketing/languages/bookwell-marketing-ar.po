@@ -102,11 +102,11 @@ msgstr "تعرّف على بوكوِل من أحمد علاء الدين لفر�
 msgid "Bookwell marketing setup requires its separate approved host."
 msgstr "يتطلب إعداد تسويق بوكوِل نطاقه المنفصل المعتمد."
 
-msgid "Bookwell | Easy booking with AI"
-msgstr "Bookwell | احجز بسهولة مع الذكاء الاصطناعي"
+msgid "Bookwell AI Assistant | Find your next clinic appointment"
+msgstr "Bookwell | مساعدك الذكي لحجز موعدك القادم"
 
-msgid "Bookwell by Ahmed Aladdin brings AI-assisted clinic booking into English and Arabic: editable suggestions, private clinic workspaces, appointments and direct clinic links."
-msgstr "Bookwell من أحمد علاء الدين يقدّم حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية: اقتراحات قابلة للتعديل، ومساحات عيادات خاصة، ومواعيد وروابط مباشرة للعيادات."
+msgid "Find your next clinic appointment with Bookwell AI Assistant. Review, edit and accept suggestions in English or Arabic. Book on web, Android or iPhone web app."
+msgstr "اعثر على موعدك القادم مع مساعد Bookwell الذكي. راجع الاقتراحات وعدّلها واقبلها بالعربية أو الإنجليزية. احجز عبر الويب أو أندرويد أو تطبيق الويب لآيفون."
 
 msgid "Get Bookwell for free: direct signed Android APK downloads and a screenshot guide to installing the iPhone and iPad web app."
 msgstr "احصل على Bookwell مجانًا: تنزيل APK أندرويد الموقّع مباشرة، ودليل مصوّر لتثبيت تطبيق الويب على آيفون وآيباد."
@@ -114,8 +114,8 @@ msgstr "احصل على Bookwell مجانًا: تنزيل APK أندرويد ا�
 msgid "How Bookwell handles AI providers, requests, clinic permissions, account records, retention, deletion and optional analytics."
 msgstr "كيف يتعامل Bookwell مع مزوّدي الذكاء الاصطناعي والطلبات وصلاحيات العيادات والحسابات والاحتفاظ والحذف والتحليلات الاختيارية."
 
-msgid "Bookwell AI-assisted clinic booking by Ahmed Aladdin"
-msgstr "حجز العيادات بمساعدة الذكاء الاصطناعي في Bookwell من أحمد علاء الدين"
+msgid "Bookwell AI Assistant — editable booking suggestions in English and Arabic"
+msgstr "مساعد Bookwell الذكي — اقتراحات حجز قابلة للتعديل بالعربية والإنجليزية"
 
 msgid "Bookwell in Egypt | AI-assisted clinic booking in Arabic and English"
 msgstr "Bookwell في مصر | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"

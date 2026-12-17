@@ -8,7 +8,7 @@
   if(endpoint.origin!==location.origin)continue;
   endpoint.searchParams.set('clinic',slug);endpoint.searchParams.set('language',panel.dataset.language==='ar'?'ar':'en');
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);
-  fetch(endpoint.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal}).then(async response=>{
+  fetch(endpoint.href,{cache:'no-store',credentials:'same-origin',referrerPolicy:'no-referrer',signal:controller.signal}).then(async response=>{
    if(!response.ok)throw Error('unavailable');
    const data=await response.json();if(data.slug!==slug||typeof data.name!=='string'||!data.name||data.name.length>200)throw Error('invalid_profile');
    status.textContent=data.name;actions.hidden=false;

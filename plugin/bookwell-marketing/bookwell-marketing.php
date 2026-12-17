@@ -38,7 +38,7 @@ add_filter(
 	'document_title_parts',
 	static function ( $parts ) {
 		if ( is_front_page() || is_page( 'ar' ) ) {
-			$parts['title'] = __( 'Bookwell | Easy booking with AI', 'bookwell-marketing' );
+			$parts['title'] = __( 'Bookwell AI Assistant | Find your next clinic appointment', 'bookwell-marketing' );
 			unset( $parts['tagline'] );
 		}
 		$region = regional_context();
@@ -52,7 +52,7 @@ add_filter(
 add_action(
 	'wp_head',
 	static function () {
-		$description = __( 'Bookwell by Ahmed Aladdin brings AI-assisted clinic booking into English and Arabic: editable suggestions, private clinic workspaces, appointments and direct clinic links.', 'bookwell-marketing' );
+		$description = __( 'Find your next clinic appointment with Bookwell AI Assistant. Review, edit and accept suggestions in English or Arabic. Book on web, Android or iPhone web app.', 'bookwell-marketing' );
 		if ( is_page( array( 'downloads', 'ar/downloads' ) ) ) {
 			$description = __( 'Get Bookwell for free: direct signed Android APK downloads and a screenshot guide to installing the iPhone and iPad web app.', 'bookwell-marketing' );
 		} elseif ( is_page( array( 'privacy', 'ar/privacy' ) ) ) {
@@ -76,7 +76,7 @@ add_action(
 			'og:image'            => $preview_image,
 			'og:image:width'      => '1200',
 			'og:image:height'     => '630',
-			'og:image:alt'        => __( 'Bookwell AI-assisted clinic booking by Ahmed Aladdin', 'bookwell-marketing' ),
+			'og:image:alt'        => __( 'Bookwell AI Assistant — editable booking suggestions in English and Arabic', 'bookwell-marketing' ),
 			'twitter:title'       => wp_get_document_title(),
 			'twitter:description' => $description,
 			'twitter:card'        => 'summary_large_image',
