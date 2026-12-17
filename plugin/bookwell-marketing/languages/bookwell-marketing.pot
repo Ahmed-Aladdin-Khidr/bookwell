@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T22:16:32+00:00\n"
+"POT-Creation-Date: 2026-12-16T20:19:48+00:00\n"
 "Project-Id-Version: Bookwell platform marketing 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bookwell-marketing\n"
 "X-Domain: bookwell-marketing\n"
@@ -24,44 +24,64 @@ msgstr ""
 msgid "Public bilingual platform identity, separate from private clinic records."
 msgstr ""
 
-#: bookwell-marketing.php:37
-msgid "Bookwell | Arabic and English clinic management"
-msgstr ""
-
-#: bookwell-marketing.php:51
-msgid "Bookwell by Ahmed Aladdin is an Arabic and English clinic management platform for Egypt, Saudi Arabia and worldwide: appointments, reception check-in and private queues."
-msgstr ""
-
-#: bookwell-marketing.php:53
-msgid "Get Bookwell for free: verified signed Android APK downloads and installable web app instructions for iPhone and iPad. English and Arabic."
+#: bookwell-marketing.php:41
+msgid "Bookwell AI Assistant | Find your next clinic appointment"
 msgstr ""
 
 #: bookwell-marketing.php:55
-msgid "How Bookwell handles accounts, clinic records, retention, deletion, privacy-aware analytics and video call permissions."
+msgid "Find your next clinic appointment with Bookwell AI Assistant. Review, edit and accept suggestions in English or Arabic. Book on web, Android or iPhone web app."
 msgstr ""
 
 #: bookwell-marketing.php:57
+msgid "Get Bookwell for free: direct signed Android APK downloads and a screenshot guide to installing the iPhone and iPad web app."
+msgstr ""
+
+#: bookwell-marketing.php:59
+msgid "How Bookwell handles AI providers, requests, clinic permissions, account records, retention, deletion and optional analytics."
+msgstr ""
+
+#: bookwell-marketing.php:61
 msgid "Contact Ahmed Aladdin about Bookwell, WordPress, mobile apps or your next platform project. Explore the portfolio and send a project enquiry."
 msgstr ""
 
-#: bookwell-marketing.php:73
-msgid "Bookwell clinic management by Ahmed Aladdin"
+#: bookwell-marketing.php:79
+msgid "Bookwell AI Assistant — editable booking suggestions in English and Arabic"
+msgstr ""
+
+#: bookwell-marketing.php:115
+msgid "AI-assisted clinic booking with editable suggestions"
+msgstr ""
+
+#: bookwell-marketing.php:115
+msgid "Patient-first access and separate clinic management"
+msgstr ""
+
+#: bookwell-marketing.php:115
+msgid "Provider and privacy disclosure before sending"
+msgstr ""
+
+#: bookwell-marketing.php:115
+msgid "English and Arabic with right-to-left layouts"
+msgstr ""
+
+#: bookwell-marketing.php:115
+msgid "Direct clinic campaign links"
 msgstr ""
 
 #: regional.php:17
-msgid "Bookwell in Egypt | Clinic management in Arabic and English"
+msgid "Bookwell in Egypt | AI-assisted clinic booking in Arabic and English"
 msgstr ""
 
 #: regional.php:18
-msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone."
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: AI-assisted Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone."
 msgstr ""
 
 #: regional.php:25
-msgid "Bookwell in Saudi Arabia | Arabic and English clinic management"
+msgid "Bookwell in Saudi Arabia | AI-assisted clinic booking in Arabic and English"
 msgstr ""
 
 #: regional.php:26
-msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: AI-assisted Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
 msgstr ""
 
 #: setup.php:35

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 test('platform public pages are bilingual, crawlable and usable at both screen sizes',async({page})=>{
  test.skip(process.env.BOOKWELL_PLATFORM!=='1','Explicit accepted platform migration required');test.setTimeout(90000);
- for(const path of ['/','/ar/','/privacy/','/ar/privacy/','/contact/'])for(const width of [390,1440]){
+ for(const path of ['/','/ar/','/privacy/','/ar/privacy/','/contact/','/ar/contact/'])for(const width of [390,1440]){
   await page.setViewportSize({width,height:900});const response=await page.goto(path,{waitUntil:'load'});expect(response.status()).toBe(200);
   await expect(page.locator('main h1')).toHaveCount(1);await expect(page.locator('meta[name=description]')).toHaveCount(1);await expect(page.locator('link[rel=canonical]')).toHaveCount(1);await expect(page.locator('meta[property="og:title"]')).toHaveCount(1);
   const open=page.locator('header .bw-header-open a');await expect(open).toBeVisible();await expect(open).toHaveAttribute('href','https://app.bookwell.aladdinpop.com'+(path.startsWith('/ar/')?'/ar/app/':'/app/'));const target=await open.boundingBox();expect(target.height).toBeGreaterThanOrEqual(44);
@@ -12,8 +12,8 @@ test('platform public pages are bilingual, crawlable and usable at both screen s
   const socialLinks=page.locator('#contact-aladdin .au-contact-links');await expect(socialLinks.locator('a[href="https://www.linkedin.com/in/ahmed-aladdin-3b52a81ab/"]')).toHaveCount(1);await expect(socialLinks.locator('a[href="https://www.facebook.com/bookwellclinicplatform/"]')).toHaveCount(1);
   const contact=page.locator('#contact-aladdin');await expect(contact).toHaveCount(1);expect(await contact.evaluate(e=>!!e.closest('main'))).toBe(true);
  }
- await page.goto('/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/app/"]')).toHaveCount(2);await expect(page.locator('main')).toContainText('Create your free clinic');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('.bw-product-stage')).toHaveCount(1);await expect(page.locator('.bw-role-card')).toHaveCount(3);await expect(page.locator('.bw-faq-item')).toHaveCount(5);await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
- await page.goto('/ar/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/ar/app/"]')).toHaveCount(2);await expect(page.locator('html')).toHaveAttribute('dir','rtl');await expect(page.locator('main')).toContainText('أنشئ عيادتك مجانًا');
+ await page.goto('/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/app/"]')).toHaveCount(1);await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/app/manage/"]')).toHaveCount(1);await expect(page.locator('main')).toContainText('Start booking with AI');await expect(page.locator('main')).toContainText('not available in this release');await expect(page.locator('main')).not.toContainText('600+ reviews');await expect(page.locator('.bw-product-stage')).toHaveCount(1);await expect(page.locator('.bw-role-card')).toHaveCount(3);await expect(page.locator('.bw-faq-item')).toHaveCount(8);await expect(page.locator('head script[type="application/ld+json"]')).toHaveCount(1);
+ await page.goto('/ar/');await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/ar/app/"]')).toHaveCount(1);await expect(page.locator('.bw-landing a[href="https://app.bookwell.aladdinpop.com/ar/app/manage/"]')).toHaveCount(1);await expect(page.locator('html')).toHaveAttribute('dir','rtl');await expect(page.locator('main')).toContainText('ابدأ الحجز مع المساعد');await expect(page.locator('main')).toContainText('غير متاح في هذا الإصدار');
 
 
 });
