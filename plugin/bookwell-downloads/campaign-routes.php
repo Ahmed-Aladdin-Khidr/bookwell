@@ -48,7 +48,7 @@ function campaign_context(): string {
 		return '';
 	}
 	$language = 'ar' === get_locale() ? 'ar' : 'en';
-	wp_enqueue_script( 'bookwell-clinic-campaign', plugins_url( 'assets/clinic-campaign.js', __FILE__ ), array(), '0.1.0', true );
+	wp_enqueue_script( 'bookwell-clinic-campaign', plugins_url( 'assets/clinic-campaign.js', __FILE__ ), array(), substr( hash_file( 'sha256', __DIR__ . '/assets/clinic-campaign.js' ), 0, 12 ), true );
 	return '<section data-bookwell-clinic-context data-clinic="' . esc_attr( $slug ) . '" data-language="' . esc_attr( $language ) . '" data-endpoint="' . esc_url( rest_url( 'bookwell-downloads/v1/clinic-context' ) ) . '"><h2>' . esc_html__( 'Continue to your clinic', 'bookwell-downloads' ) . '</h2><p data-clinic-status role="status" data-unavailable="' . esc_attr__( 'This clinic could not be verified. You can still get Bookwell below.', 'bookwell-downloads' ) . '">' . esc_html__( 'Checking this clinic’s public page…', 'bookwell-downloads' ) . '</p><div data-clinic-actions hidden><p>' . esc_html__( 'Download and install Bookwell, then return here to open your clinic. Your browser may ask before opening the app.', 'bookwell-downloads' ) . '</p><p><a class="wp-element-button" data-clinic-open-app href="' . esc_url( Campaign_Link::campaign_url( $slug, $language ) ) . '" rel="noopener noreferrer" hidden>' . esc_html__( 'Open your clinic in the installed app', 'bookwell-downloads' ) . '</a></p><p><a class="wp-element-button" href="' . esc_url( Campaign_Link::web_url( $slug, $language ) ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Continue to your clinic in the browser', 'bookwell-downloads' ) . '</a></p></div></section>';
 }
 
