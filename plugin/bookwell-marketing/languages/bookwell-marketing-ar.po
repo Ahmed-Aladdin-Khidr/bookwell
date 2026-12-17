@@ -101,3 +101,45 @@ msgstr "تعرّف على بوكوِل من أحمد علاء الدين لفر�
 #: setup.php:35
 msgid "Bookwell marketing setup requires its separate approved host."
 msgstr "يتطلب إعداد تسويق بوكوِل نطاقه المنفصل المعتمد."
+
+msgid "Bookwell AI Assistant | Find your next clinic appointment"
+msgstr "Bookwell | مساعدك الذكي لحجز موعدك القادم"
+
+msgid "Find your next clinic appointment with Bookwell AI Assistant. Review, edit and accept suggestions in English or Arabic. Book on web, Android or iPhone web app."
+msgstr "اعثر على موعدك القادم مع مساعد Bookwell الذكي. راجع الاقتراحات وعدّلها واقبلها بالعربية أو الإنجليزية. احجز عبر الويب أو أندرويد أو تطبيق الويب لآيفون."
+
+msgid "Get Bookwell for free: direct signed Android APK downloads and a screenshot guide to installing the iPhone and iPad web app."
+msgstr "احصل على Bookwell مجانًا: تنزيل APK أندرويد الموقّع مباشرة، ودليل مصوّر لتثبيت تطبيق الويب على آيفون وآيباد."
+
+msgid "How Bookwell handles AI providers, requests, clinic permissions, account records, retention, deletion and optional analytics."
+msgstr "كيف يتعامل Bookwell مع مزوّدي الذكاء الاصطناعي والطلبات وصلاحيات العيادات والحسابات والاحتفاظ والحذف والتحليلات الاختيارية."
+
+msgid "Bookwell AI Assistant — editable booking suggestions in English and Arabic"
+msgstr "مساعد Bookwell الذكي — اقتراحات حجز قابلة للتعديل بالعربية والإنجليزية"
+
+msgid "Bookwell in Egypt | AI-assisted clinic booking in Arabic and English"
+msgstr "بوكوِل في مصر | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
+
+msgid "Bookwell in Saudi Arabia | AI-assisted clinic booking in Arabic and English"
+msgstr "بوكوِل في السعودية | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
+
+msgid "AI-assisted clinic booking with editable suggestions"
+msgstr "حجز العيادات بمساعدة الذكاء الاصطناعي واقتراحات قابلة للتعديل"
+
+msgid "Patient-first access and separate clinic management"
+msgstr "وصول للمرضى أولًا وإدارة عيادات منفصلة"
+
+msgid "Provider and privacy disclosure before sending"
+msgstr "توضيح المزوّد والخصوصية قبل الإرسال"
+
+msgid "English and Arabic with right-to-left layouts"
+msgstr "العربية والإنجليزية مع تخطيطات من اليمين إلى اليسار"
+
+msgid "Direct clinic campaign links"
+msgstr "روابط مباشرة لحملات العيادات"
+
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: AI-assisted Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone."
+msgstr "استكشف Bookwell من أحمد علاء الدين لفرق العيادات في مصر: حجز بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية، وتسجيل الوصول وطوابير خاصة وفق المنطقة الزمنية للعيادة."
+
+msgid "Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: AI-assisted Arabic and English booking, reception check-in and private queues, with clinic time-zone settings."
+msgstr "استكشف Bookwell من أحمد علاء الدين لفرق العيادات في السعودية: حجز بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية، وتسجيل الوصول وطوابير خاصة وإعدادات المنطقة الزمنية للعيادة."

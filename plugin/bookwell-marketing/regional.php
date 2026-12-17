@@ -14,16 +14,16 @@ defined( 'ABSPATH' ) || exit;
 function regional_context(): ?array {
 	if ( is_page( array( 'egypt', 'ar/egypt' ) ) ) {
 		return array(
-			'title'       => __( 'Bookwell in Egypt | Clinic management in Arabic and English', 'bookwell-marketing' ),
-			'description' => __( 'Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone.', 'bookwell-marketing' ),
+			'title'       => __( 'Bookwell in Egypt | AI-assisted clinic booking in Arabic and English', 'bookwell-marketing' ),
+			'description' => __( 'Explore Bookwell by Ahmed Aladdin for clinic teams in Egypt: AI-assisted Arabic and English appointment booking, reception check-in and private queues, using your clinic time zone.', 'bookwell-marketing' ),
 			'pair'        => array( '/egypt/', '/ar/egypt/' ),
 			'country'     => 'Egypt',
 		);
 	}
 	if ( is_page( array( 'saudi-arabia', 'ar/saudi-arabia' ) ) ) {
 		return array(
-			'title'       => __( 'Bookwell in Saudi Arabia | Arabic and English clinic management', 'bookwell-marketing' ),
-			'description' => __( 'Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: Arabic and English booking, reception check-in and private queues, with clinic time-zone settings.', 'bookwell-marketing' ),
+			'title'       => __( 'Bookwell in Saudi Arabia | AI-assisted clinic booking in Arabic and English', 'bookwell-marketing' ),
+			'description' => __( 'Explore Bookwell by Ahmed Aladdin for clinic teams in Saudi Arabia: AI-assisted Arabic and English booking, reception check-in and private queues, with clinic time-zone settings.', 'bookwell-marketing' ),
 			'pair'        => array( '/saudi-arabia/', '/ar/saudi-arabia/' ),
 			'country'     => 'Saudi Arabia',
 		);

@@ -27,7 +27,7 @@ $bookwell_links = array(
 	),
 	array(
 		'label' => __( 'Contact Aladdin', 'bookwell-platform' ),
-		'url'   => '/contact/',
+		'url'   => $bookwell_ar ? '/ar/contact/' : '/contact/',
 		'kind'  => 'custom',
 	),
 );
