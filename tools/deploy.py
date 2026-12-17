@@ -26,11 +26,25 @@ entrypoints={'wp-content/plugins/bookwell/bookwell.php','wp-content/plugins/alad
 names=sorted((n for n in manifest if n not in ['wordpress-rewrites.conf','cache-policy.json']),key=lambda n:(2 if n=='wp-content/mu-plugins/bookwell-demo.php' else 1 if n in entrypoints else 0,n))
 state={'root':root,'files':{},'status':'inspecting','at':time.time()};staged={};changed=[]
 with ftplib.FTP(timeout=30) as ftp:
- ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)
- if 'wp-config.php' not in ftp.nlst():raise SystemExit('WordPress installation not confirmed')
+ def connect():
+  ftp.close();ftp.connect(settings['host']);ftp.login(settings['user'],settings['pass']);ftp.cwd(root)
+ # The free host randomly stalls data connections: reconnect and repeat. Only for
+ # operations that are safe to repeat (every path below is absolute).
+ def retry(operation,attempts=5):
+  for attempt in range(attempts):
+   try:
+    if attempt:connect()
+    return operation()
+   except (OSError,EOFError,ftplib.error_temp,ftplib.error_reply,ftplib.error_proto) as e:
+    if attempt==attempts-1:raise
+    print(json.dumps({'status':'retrying','attempt':attempt+1,'error':type(e).__name__}),flush=True);time.sleep(2*(attempt+1))
+ def upload(path,content):retry(lambda:ftp.storbinary('STOR '+path,io.BytesIO(content)))
+ retry(connect)
+ if 'wp-config.php' not in retry(ftp.nlst):raise SystemExit('WordPress installation not confirmed')
  def read(path):
-  try:
+  def fetch():
    parts=[];ftp.retrbinary('RETR '+path,parts.append);return b''.join(parts)
+  try:return retry(fetch)
   except ftplib.error_perm as e:
    if str(e).startswith('550'):return None
    raise
@@ -67,7 +81,7 @@ with ftplib.FTP(timeout=30) as ftp:
    path,old,new,prior=cache_change
    temp=path.rsplit('/',1)[0]+'/.bookwell-cache-policy-'+str(time.time_ns())+'.php'
    try:
-    ftp.storbinary('STOR '+temp,io.BytesIO(new))
+    upload(temp,new)
     if sha(read(temp))!=sha(new) or sha(read(path))!=sha(old):raise RuntimeError('Cache policy preflight/readback mismatch')
     ftp.rename(temp,path)
     if sha(read(path))!=sha(new):raise RuntimeError('Cache policy published mismatch')
@@ -84,7 +98,7 @@ with ftplib.FTP(timeout=30) as ftp:
    # the reviewed bytes; the final rename and readback are still hash verified.
    temporary=('bookwell-rewrites-'+str(time.time_ns())+'.tmp') if name=='.htaccess' else str(rel.parent/('.bw-stage-'+str(time.time_ns())+'-'+rel.name+'.tmp'))
    staged[name]=temporary
-   ftp.storbinary('STOR '+root+'/'+temporary,io.BytesIO(payload[name]))
+   upload(root+'/'+temporary,payload[name])
    staged_bytes=read(root+'/'+temporary)
    if staged_bytes is None or sha(staged_bytes)!=manifest[name]:
     raise RuntimeError(f'Staged checksum mismatch: {name}; expected {len(payload[name])} bytes, received {len(staged_bytes) if staged_bytes is not None else "missing"}')
@@ -98,10 +112,10 @@ with ftplib.FTP(timeout=30) as ftp:
   state['status']='uploaded_hash_verified';(backup/'receipt.json').write_text(json.dumps(state,indent=2));print(json.dumps({'status':state['status'],'files':len(names),'root':root}))
  except Exception:
   if cache_change:
-   ftp.storbinary('STOR '+cache_change[0],io.BytesIO(cache_change[1]))
+   upload(cache_change[0],cache_change[1])
   for name in reversed(changed):
    old=backup/name
-   if old.exists():ftp.storbinary('STOR '+root+'/'+name,io.BytesIO(old.read_bytes()))
+   if old.exists():upload(root+'/'+name,old.read_bytes())
    else:ftp.delete(root+'/'+name)
   state['status']='rolled_back';(backup/'receipt.json').write_text(json.dumps(state,indent=2));raise
  finally:
