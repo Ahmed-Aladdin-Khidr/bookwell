@@ -118,10 +118,10 @@ msgid "Bookwell AI Assistant — editable booking suggestions in English and Ara
 msgstr "مساعد Bookwell الذكي — اقتراحات حجز قابلة للتعديل بالعربية والإنجليزية"
 
 msgid "Bookwell in Egypt | AI-assisted clinic booking in Arabic and English"
-msgstr "Bookwell في مصر | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
+msgstr "بوكوِل في مصر | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
 
 msgid "Bookwell in Saudi Arabia | AI-assisted clinic booking in Arabic and English"
-msgstr "Bookwell في السعودية | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
+msgstr "بوكوِل في السعودية | حجز العيادات بمساعدة الذكاء الاصطناعي بالعربية والإنجليزية"
 
 msgid "AI-assisted clinic booking with editable suggestions"
 msgstr "حجز العيادات بمساعدة الذكاء الاصطناعي واقتراحات قابلة للتعديل"
