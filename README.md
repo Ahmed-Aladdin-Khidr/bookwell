@@ -2,6 +2,13 @@
 
 This repository owns editable EN/AR marketing, shared Contact Aladdin integration, download publication, the Bookwell theme and the separate historical Bright Smile Studio. The SaaS UI and API have independent repositories; WordPress is not the application backend.
 
+## AI-assisted booking
+Bookwell adds an AI Assistant to the patient booking journey on web and native mobile. Ask for help, review an editable suggestion, then choose Accept or Reject before the normal booking confirmation. Provider/model and privacy details appear before sending. CTAs follow the UI language; required booking name and phone remain outside AI prompts and analytics.
+
+Clinic owners invite their team with expiring, revocable email-bound invitations. Authorized office assistants can find bookings by phone, confirm ahead or at arrival, enter manual appointments/walk-ins and manage the clinic queue. Patients reserve their selected time immediately. Published clinic links and owner-selected contact numbers help campaign visitors reach the right clinic.
+
+**What’s next?** Staff booking for patients through the AI Assistant. That AI workflow is planned for release two; manual staff booking is available in release one.
+
 ## Try Bookwell
 
 [Website](https://bookwell.aladdinpop.com/) · [Web app / PWA](https://app.bookwell.aladdinpop.com/app/) · [Android downloads](https://bookwell.aladdinpop.com/downloads/) · [Arabic](https://bookwell.aladdinpop.com/ar/) · [Portfolio case study](https://aladdinpop.com/projects/bookwell-clinic-platform/)
